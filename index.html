@@ -414,7 +414,7 @@ label.btn { display: flex; }
 .awaken .btn { width: 100%; margin-top: 6px; }
 
 /* ---------- toast ---------- */
-.toast { position: fixed; left: 50%; top: max(14px, calc(env(safe-area-inset-top, 0px) + 8px)); z-index: 60; transform: translateX(-50%); max-width: 90vw; padding: 10px 16px; text-align: center;
+.toast { position: fixed; left: 50%; top: max(62px, calc(env(safe-area-inset-top, 0px) + 56px)); z-index: 60; transform: translateX(-50%); max-width: 90vw; padding: 10px 16px; text-align: center;
   --c: var(--cut-m); clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c)));
   font: 700 15px var(--display); letter-spacing: .04em; color: var(--hi); background: var(--raised); box-shadow: inset 0 0 0 1.5px var(--cyan);
   animation: toastin .3s cubic-bezier(.2, 1.3, .4, 1); transition: opacity .4s, transform .4s; }
@@ -1076,6 +1076,7 @@ h2 { font-weight: 700; letter-spacing: .06em; text-shadow: none; }
 .chip.c-gold { color: var(--yellow); } .chip.c-ess { color: var(--violet); } .chip.c-scrap { color: var(--mid); }
 /* ---------- final polish ---------- */
 .btn.primary:disabled { background: var(--surface); color: rgba(246, 225, 74, .55); box-shadow: inset 0 0 0 1.5px rgba(246, 225, 74, .35); filter: none; opacity: 1; animation: none; }
+.btn.primary:disabled small { color: rgba(246, 225, 74, .75); opacity: 1; }
 .unique { background: rgba(246, 225, 74, .07); box-shadow: inset 2px 0 0 var(--yellow); color: var(--hi); }
 .roll.perfect i { background: #fff; } .roll.perfect em { color: #fff; }
 
@@ -1481,18 +1482,20 @@ body[data-screen="title"] #app::before { opacity: .9; }
 .btn.cta { min-height: 76px; font-size: 22px; animation: ctaGlow 1.6s ease-in-out infinite; }
 @keyframes ctaGlow { 0%, 100% { filter: drop-shadow(0 0 10px rgba(246, 225, 74, .4)); } 50% { filter: drop-shadow(0 0 26px rgba(246, 225, 74, .9)); } }
 .menu .btn.wide { width: 100%; }
-.menu .btn .new-tag { position: absolute; top: 6px; right: 8px; padding: 1px 6px; font: 800 10px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--bg); background: var(--yellow); }
+.menu .btn .new-tag { position: absolute; top: 4px; right: 6px; padding: 1px 6px; font: 800 10px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--bg); background: var(--yellow); }
 .menu .btn.new-shop { box-shadow: inset 0 0 0 1.5px var(--yellow), 0 0 16px rgba(246, 225, 74, .35); }
+.menu .row2 .btn.new-shop { padding-top: 22px; }
 .npc-teaser { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); text-align: left; }
 .npc-teaser b { display: block; font: 700 13px var(--display); letter-spacing: .04em; color: var(--hi); }
 .npc-teaser small { display: block; font-size: 12px; color: var(--mid); }
-.coach { position: fixed; z-index: 70; transform: translateX(-50%); max-width: min(300px, 86vw); padding: 10px 14px; border-radius: 12px; cursor: pointer;
+.coach { position: fixed; z-index: 70; max-width: min(300px, 86vw); padding: 10px 14px; border-radius: 12px; cursor: pointer;
   background: #fff; color: #14102e; font: 600 14px/1.35 var(--body); text-align: center; box-shadow: 0 0 0 3px var(--cyan), 0 10px 26px rgba(0, 0, 0, .55); animation: coachIn .35s cubic-bezier(.2, 1.4, .4, 1); }
 .coach b { font-weight: 800; }
+.coach .sym { display: inline-flex; width: 1.15em; height: 1.15em; vertical-align: -.2em; }
 .coach::after { content: ""; position: absolute; left: var(--ax, 50%); bottom: -9px; width: 14px; height: 14px; margin-left: -7px; background: #fff; transform: rotate(45deg); box-shadow: 3px 3px 0 0 var(--cyan); }
 .coach.below::after { bottom: auto; top: -9px; box-shadow: -3px -3px 0 0 var(--cyan); }
 .coach { animation: coachIn .35s cubic-bezier(.2, 1.4, .4, 1), coachBob 1.8s ease-in-out .4s infinite; }
-@keyframes coachIn { from { opacity: 0; transform: translateX(-50%) translateY(8px) scale(.9); } }
+@keyframes coachIn { from { opacity: 0; transform: translateY(8px) scale(.9); } }
 @keyframes coachBob { 0%, 100% { margin-top: 0; translate: 0 0; } 50% { translate: 0 -4px; } }
 .coach-target { outline: 3px solid var(--cyan); outline-offset: 4px; animation: coachRing 1.2s ease-in-out infinite; }
 @keyframes coachRing { 0%, 100% { outline-color: rgba(46, 242, 255, .9); } 50% { outline-color: rgba(46, 242, 255, .25); } }
@@ -1552,6 +1555,54 @@ button.offer.stop-offer:active { transform: scale(.98); }
 .screen.rest .door-list.deal:has(> :nth-child(3)) .door.card { min-height: 170px; padding-left: 4px; padding-right: 4px; min-width: 0; }
 .screen.rest .door-list.deal:has(> :nth-child(3)) .door.card small { font-size: 12px; }
 
+/* ---------- v46: encounters, schools, vows, the Daily Rift, run history, new foe stances ---------- */
+.screen.event .floor-head .depth-name { color: var(--yellow); }
+.ev-panel p { margin: 0 0 10px; font: 400 15.5px/1.5 var(--body); color: var(--hi); }
+.ev-panel p:last-child { margin-bottom: 0; }
+.ev-choices { display: grid; gap: 10px; margin-top: 12px; }
+.btn.ev-choice { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: center; gap: 7px; text-align: left; padding: 12px 14px; min-height: 66px; height: auto; }
+.btn.ev-choice > b { font: 800 17px var(--display); letter-spacing: .05em; text-transform: uppercase; }
+.ev-lines { display: flex; flex-wrap: wrap; gap: 6px; }
+.ev-lines span { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; font: 700 13px var(--display); letter-spacing: .02em; text-transform: none;
+  background: rgba(92, 242, 160, .12); color: var(--green); box-shadow: inset 0 0 0 1px rgba(92, 242, 160, .4); }
+.ev-lines .ev-cost { background: rgba(255, 47, 168, .12); color: #ff9bd6; box-shadow: inset 0 0 0 1px rgba(255, 47, 168, .5); }
+.ev-lines .ev-none { background: none; color: var(--low); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.ev-choice > small { flex-basis: auto; color: var(--mag); opacity: 1; }
+.btn.ev-choice:disabled { opacity: .5; }
+.ev-after { margin-top: 12px; }
+.ev-after p { font-style: italic; color: var(--mid); }
+.ev-after .ev-lines { margin-top: 10px; }
+.screen.event > .btn.big { margin-top: 14px; width: 100%; }
+.run-setup .btn { min-width: 0; }
+.town-talk { margin-bottom: 10px; }
+.town-talk .quote { margin: 0; font-size: 14px; line-height: 1.4; }
+.pick-list { display: grid; gap: 8px; }
+.btn.pick { flex-direction: row; flex-wrap: nowrap; justify-content: flex-start; align-items: center; gap: 12px; text-align: left; padding: 10px 12px; min-height: 60px; }
+.btn.pick .pk-ic { flex: 0 0 34px; font-size: 26px; line-height: 1; display: grid; place-items: center; }
+.btn.pick .pk-ic .ic { width: 30px; height: 30px; }
+.btn.pick .pk-txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.btn.pick .pk-txt b { font: 800 15px var(--display); letter-spacing: .05em; text-transform: uppercase; }
+.btn.pick .pk-txt small { flex-basis: auto; text-transform: none; letter-spacing: .01em; font-size: 12.5px; opacity: .85; white-space: normal; }
+.btn.pick.on { box-shadow: inset 0 0 0 2px var(--cyan); background: rgba(46, 242, 255, .1); }
+.btn.pick .pk-on { font-style: normal; font-weight: 900; color: var(--cyan); font-size: 18px; }
+.daily-note { display: grid; gap: 2px; padding: 8px 12px; text-align: center; box-shadow: inset 0 0 0 1px var(--cyan); background: rgba(46, 242, 255, .08); font: 700 14px var(--display); letter-spacing: .04em; color: var(--hi); }
+.daily-note b { color: var(--cyan); text-transform: uppercase; letter-spacing: .1em; margin-right: 6px; }
+.daily-note small { color: var(--mid); font-size: 12px; }
+.hist-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.hist { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; background: rgba(10, 11, 30, .55); box-shadow: inset 3px 0 0 var(--mag); }
+.hist.home { box-shadow: inset 3px 0 0 var(--green); } .hist.left { box-shadow: inset 3px 0 0 var(--low); }
+.hist > b { font: 800 19px var(--display); color: #fff; }
+.hist span { display: grid; gap: 1px; min-width: 0; }
+.hist em { font: 700 14px var(--display); font-style: normal; letter-spacing: .03em; color: var(--hi); }
+.hist small { font-size: 11.5px; color: var(--mid); line-height: 1.35; }
+.hist > i { font: 600 11px var(--display); font-style: normal; color: var(--low); white-space: nowrap; }
+.intent-pod.k-rip { --kc: var(--yellow); } .intent-pod.k-wind { --kc: #ff9a2e; } .intent-pod.k-stun { --kc: var(--green); }
+.foe-say { position: absolute; left: 50%; top: 8%; transform: translateX(-50%); z-index: 9; max-width: 82%; padding: 9px 14px; text-align: center;
+  font: italic 600 15px/1.35 var(--body); color: #fff; background: rgba(10, 11, 30, .92); box-shadow: inset 0 0 0 1.5px var(--mag), 0 0 22px rgba(255, 47, 168, .5);
+  animation: foeSayIn .28s ease-out both; pointer-events: none; }
+.foe-say.out { transition: opacity .3s; opacity: 0; }
+@keyframes foeSayIn { from { opacity: 0; transform: translate(-50%, 8px) scale(.96); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+
 </style>
 <div id="app"></div>
 <div id="modal-root"></div>
@@ -1560,30 +1611,30 @@ button.offer.stop-offer:active { transform: scale(.98); }
 // ---------- Reelforge: static game data ----------
 
 const SYMBOLS = {
-  blade: { glyph: '⚔️', name: 'Blade',   desc: 'Deals damage' },
-  ward:  { glyph: '🛡️', name: 'Ward',    desc: 'Gain block (absorbs damage this turn)' },
-  heart: { glyph: '❤️', name: 'Heart',   desc: 'Heal' },
-  volt:  { glyph: '⚡', name: 'Volt',    desc: 'Gain energy (spend it on respins)' },
-  gem:   { glyph: '💎', name: 'Crystal', desc: 'Gain chips' },
-  void:  { glyph: '💀', name: 'Void',    desc: 'Hurts you for 3 (no combo)' },
-  wild:  { glyph: '🌟', name: 'Wild',    desc: 'Counts as your best symbol on the line' },
-  rift:  { glyph: '🌀', name: 'Rift',    desc: 'Scatter: 3+ anywhere in view opens a Rift Bonus' },
+  blade: { glyph: '⚔️', name: 'Blade',  desc: 'Deals damage' },
+  ward:  { glyph: '🛡️', name: 'Ward',   desc: 'Gain block (absorbs damage this turn)' },
+  heart: { glyph: '❤️', name: 'Heart',  desc: 'Restore HP' },
+  volt:  { glyph: '⚡', name: 'Volt',   desc: 'Gain energy (spend on respins)' },
+  gem:   { glyph: '💎', name: 'Gem',    desc: 'Pay out chips' },
+  void:  { glyph: '💀', name: 'Skull',  desc: 'Cuts you for 3 HP (never combos)' },
+  wild:  { glyph: '🌟', name: 'Wild',   desc: 'Matches your strongest symbol on the line' },
+  rift:  { glyph: '🌀', name: 'Rift',   desc: 'Scatter: 3+ anywhere in view opens a Rift Bonus' },
   // Critical Spin only
-  x2:    { glyph: '×2', name: 'Rend ×2',  desc: 'Doubles the critical spin' },
-  x3:    { glyph: '×3', name: 'Rend ×3',  desc: 'Triples the critical spin' },
-  x5:    { glyph: '×5', name: 'Rend ×5',  desc: 'Quintuples the critical spin' },
-  ash:   { glyph: '·',  name: 'Ash',      desc: 'Nothing' },
+  x2:    { glyph: '×2', name: 'Rend ×2', desc: 'Doubles the Critical Spin' },
+  x3:    { glyph: '×3', name: 'Rend ×3', desc: 'Triples the Critical Spin' },
+  x5:    { glyph: '×5', name: 'Rend ×5', desc: 'Quintuples the Critical Spin' },
+  ash:   { glyph: '·',  name: 'Ash',     desc: 'Dead stop' },
   shatter: { glyph: '✕', name: 'Shatter', desc: 'Nullifies the critical hit' },
 };
 const SYMBOL_ORDER = ['blade', 'ward', 'heart', 'volt', 'gem', 'void', 'wild', 'rift'];
 const BASE_WEIGHTS = { blade: 5.5, ward: 3, heart: 2, volt: 2, gem: 2, void: 3, wild: 0, rift: 1 };
 
-// Reel building (opt-in, Settings): each reel is a strip of stops. A new strip has one stop per BASE_WEIGHTS point.
-// Fights offer a stop to add, campfires retune one (+), the merchant cuts one, elites and bosses jam a skull in.
+// Reel building: each reel is a physical strip of stops. A fresh strip has one stop per BASE_WEIGHTS point.
+// Fights offer a stop to add, braziers retune one (+), brokers cut one, elites and guardians jam a skull in.
 const STOP_TIERS = [
   { name: 'Common', color: '#a6a9d6', stops: ['blade', 'ward', 'heart', 'volt', 'gem'] },
-  { name: 'Tuned', color: '#5dc8ff', stops: ['blade+', 'ward+', 'heart+', 'volt+', 'gem+'] },
-  { name: 'Rare', color: '#ffb84a', stops: ['wild', 'rift'] },
+  { name: 'Tuned',  color: '#5dc8ff', stops: ['blade+', 'ward+', 'heart+', 'volt+', 'gem+'] },
+  { name: 'Rare',   color: '#ffb84a', stops: ['wild', 'rift'] },
 ];
 const STOP_UP_PAY = 0.5;  // a tuned stop on the line pays +50% for its symbol (Volt: +1 ⚡)
 const STRIP_MIN = 8;      // a strip can't be cut shorter than this
@@ -1605,18 +1656,28 @@ const RARITIES = [
 
 const SLOTS = ['weapon', 'armor', 'amulet', 'core'];
 const SLOT_INFO = {
-  weapon: { label: 'Weapon', icon: '🗡️', stat: 'blade', names: ['Runeblade', 'Plasma Saber', 'Ion Halberd', 'Starsteel Axe', 'Arc Rapier', 'Gravity Maul', 'Void Scythe', 'Photon Glaive'],
+  weapon: { label: 'Weapon', icon: '🗡️', stat: 'blade',
+            names: ['Neon Katana', 'Lacquer Tanto', 'Arc Naginata', 'Coil Odachi', 'Shrine Wakizashi', 'Chrome Kusarigama', 'Volt Kanabo', 'Rift Tachi'],
             primary: (il, m) => Math.round((1 + il * 0.4) * m) },
-  armor:  { label: 'Armor',  icon: '🥋', stat: 'hp', names: ['Exo-Plate', 'Mage Robe', 'Nanofiber Cloak', 'Drakescale Mail', 'Chrome Cuirass', 'Runed Carapace'],
+  armor:  { label: 'Armor',  icon: '🥋', stat: 'hp',
+            names: ['Lacquer Haori', 'Wire-Weave Do', 'Shrine Coat', 'Chrome Sode', 'Lantern Yukata', 'Kevlar Jinbaori'],
             // HP accelerates with item level, like enemy damage does, so deep armor keeps one hit from erasing you
             primary: (il, m) => Math.round((6 + il * 2 + 0.07 * il * il) * m) },
-  amulet: { label: 'Amulet', icon: '📿', stat: 'luck', names: ['Moonstone Pendant', 'Quantum Locket', 'Rune Charm', 'Star Compass', 'Oracle Chip'],
+  amulet: { label: 'Amulet', icon: '📿', stat: 'luck',
+            names: ['Brass Omamori', 'Fox Bell', 'Paper Ofuda', 'Jade Netsuke', 'Loaded Token'],
             primary: (il, m) => Math.max(1, Math.round((1 + il * 0.15) * m)) },
-  core:   { label: 'Core',   icon: '🔋', stat: 'crit', names: ['Fusion Core', 'Mana Battery', 'Soul Engine', 'Aether Cell', 'Singularity Heart'],
+  core:   { label: 'Core',   icon: '🔋', stat: 'crit',
+            names: ['Pachinko Coil', 'Neon Capacitor', 'Spirit Cell', 'Shrine Battery', 'Null Dynamo'],
             primary: (il, m) => Math.round((3 + il * 0.6) * m) },
 };
-const SUFFIXES = ['of the Rift', 'of Embers', 'of the Lost Fleet', 'of Starlight', 'of the Deep', 'of Static', 'of Ruin', 'of the Oracle', 'of Gears', 'of Dawn'];
-const LEGEND_NAMES = ['Kessarine', 'Null Halo', 'Ashgrave', 'Vantablade', 'Orrery', 'Wyrmcoil', 'Lumen', 'Hexfire', 'Starbreaker', 'Thornveil'];
+const SUFFIXES = [
+  'of Hikari-chō', 'of the Back Room', 'of Red Lanterns', 'of High Stakes', 'of the Deep',
+  'of Static', 'of the Vault', 'of the Seventh Gate', 'of Brass', 'of Last Call',
+];
+const LEGEND_NAMES = [
+  'Kessarine', 'Null Halo', 'Kagutsuchi', 'Vantablade', 'Orrery',
+  'Orochi Coil', 'Amaterasu', 'Hexfire', 'Housebreaker', "Benten's Edge",
+];
 
 // Stat text formatters
 const STAT_TEXT = {
@@ -1625,10 +1686,10 @@ const STAT_TEXT = {
   heal: v => `+${v} Heal`,
   hp: v => `+${v} HP`,
   crit: v => `+${v}% Crit`,
-  energy: v => `+${v} Start`,
+  energy: v => `+${v} ⚡ Start`,
   luck: v => `+${v} Luck`,
   gold: v => `+${v}% Chip Find`,
-  mf: v => `+${v}% Find`,
+  mf: v => `+${v}% Loot Find`,
   thorns: v => `+${v} Thorns`,
   lifesteal: v => `+${v}% Lifesteal`,
   voltdmg: v => `+${v} Volt damage`,
@@ -1667,17 +1728,16 @@ const AFFIXES = [
 const UNIQUES = [
   { id: 'wildheart', text: 'Wildheart: +1 🌟 Wild on every reel' },
   { id: 'echo',      text: 'Echoing Edge: Blade combos of 3+ strike twice' },
-  { id: 'voideater', text: 'Void Eater: 💀 heals you instead of hurting' },
+  { id: 'voideater', text: 'Void Eater: 💀 Skulls heal you instead of cutting you' },
   { id: 'chrono',    text: 'Chronoloop: your first respin each turn is free' },
   { id: 'starfall',  text: 'Starfall: Jackpots deal 30 bonus damage' },
-  { id: 'aegis',     text: 'Aegis Protocol: keep half your block between turns' },
-  { id: 'gilded',    text: 'Gilded Fate: gems also deal damage equal to the chips they pay' },
-  { id: 'overclock', text: 'Overclock: +2 Start and +1 energy per turn' },
+  { id: 'aegis',     text: 'Aegis Ward: keep half your block between turns' },
+  { id: 'gilded',    text: 'Gilded Fate: Gems also deal damage equal to the chips they pay' },
+  { id: 'overclock', text: 'Overclock: +2 ⚡ Start and +1 energy per turn' },
 ];
 
-// Relics (internally "sigils"): run-only power-ups from merchants and boss hoards.
+// Relics (internally "sigils"): run-only power-ups from brokers and guardian hoards.
 // Tiers unlock with depth so the swingiest effects only appear once you've earned the floor.
-// Higher tiers lean towards build-defining and variance-taming effects rather than raw odds.
 const RELIC_TIERS = [
   { name: 'Common',    floor: 1,  w: 6,    color: '#a6a9d6' },
   { name: 'Uncommon',  floor: 1,  w: 3.2,  color: '#5cf2a0' },
@@ -1687,73 +1747,72 @@ const RELIC_TIERS = [
 ];
 const SIGILS = [
   // ---- Common: small, steady nudges
-  { id: 'whet',     icon: '🔪', name: 'Whetstone Glyph',  r: 0, price: 14, text: '+2 ⚔️ on every reel', mod: { bladeW: 2 } },
-  { id: 'bulwark',  icon: '🧱', name: 'Bulwark Matrix',   r: 0, price: 12, text: '+2 🛡️ on every reel', mod: { wardW: 2 } },
-  { id: 'crystal',  icon: '🔷', name: 'Crystal Lattice',  r: 0, price: 10, text: '+1 💎 on every reel, +40% Chip Find', mod: { gemW: 1, gold: 40 } },
-  { id: 'moss',     icon: '🌿', name: 'Mending Moss',     r: 0, price: 12, text: '+1 ❤️ on every reel, +1 Heal', mod: { heartW: 1, heal: 1 } },
-  { id: 'plug',     icon: '🔆', name: 'Spark Plug',       r: 0, price: 12, text: '+2 Volt damage, +1 Start', mod: { voltdmg: 2, energy: 1 } },
-  { id: 'grip',     icon: '🥊', name: 'Iron Grip',        r: 0, price: 14, text: '+3 Blade', mod: { blade: 3 } },
-  { id: 'quilt',    icon: '🧶', name: 'Quilted Lining',   r: 0, price: 12, text: '+15 Max HP', mod: { hp: 15 } },
-  { id: 'tinder',   icon: '🔥', name: 'Tinderbox',        r: 0, price: 14, text: '+1 Start', mod: { energy: 1 } },
+  { id: 'whet',     icon: '🔪', name: 'Whetstone Slip',   r: 0, price: 14, text: '+2 ⚔️ on every reel', mod: { bladeW: 2 } },
+  { id: 'bulwark',  icon: '🧱', name: 'Lacquer Plate',    r: 0, price: 12, text: '+2 🛡️ on every reel', mod: { wardW: 2 } },
+  { id: 'crystal',  icon: '🔷', name: 'Prism Tray',       r: 0, price: 10, text: '+1 💎 on every reel, +40% Chip Find', mod: { gemW: 1, gold: 40 } },
+  { id: 'moss',     icon: '🌿', name: 'Matcha Talisman',  r: 0, price: 12, text: '+1 ❤️ on every reel, +1 Heal', mod: { heartW: 1, heal: 1 } },
+  { id: 'plug',     icon: '🔆', name: 'Spark Plug',       r: 0, price: 12, text: '+2 Volt damage, +1 ⚡ Start', mod: { voltdmg: 2, energy: 1 } },
+  { id: 'grip',     icon: '🥊', name: 'Iron Wrap',        r: 0, price: 14, text: '+3 Blade', mod: { blade: 3 } },
+  { id: 'quilt',    icon: '🧶', name: 'Padded Haori',     r: 0, price: 12, text: '+15 Max HP', mod: { hp: 15 } },
+  { id: 'tinder',   icon: '🔥', name: 'Matchbook',        r: 0, price: 14, text: '+1 ⚡ Start', mod: { energy: 1 } },
   // ---- Uncommon: archetype seeds
   { id: 'edge',     icon: '🎲', name: "Gambler's Edge",   r: 1, price: 18, text: '+15% Crit', mod: { crit: 15 } },
-  { id: 'exorcist', icon: '🕯️', name: 'Exorcist Chip',    r: 1, price: 20, text: '-1 💀 on every reel', mod: { voidW: -1 } },
-  { id: 'overcharge',icon:'🔌', name: 'Overcharge',       r: 1, price: 20, text: 'Volts deal +4 damage', mod: { voltdmg: 4 } },
-  { id: 'midas',    icon: '👑', name: 'Midas Circuit',    r: 1, price: 18, text: 'Gems pay double chips', flag: 'midas' },
-  { id: 'bloodrune',icon: '🩸', name: 'Blood Rune',       r: 1, price: 22, text: 'Hearts also deal damage equal to the healing', flag: 'bloodrune' },
-  { id: 'lens',     icon: '🔍', name: 'Fortune Lens',     r: 1, price: 22, text: '+60% Find', mod: { mf: 60 } },
-  { id: 'thorn',    icon: '🌵', name: 'Bramble Lattice',  r: 1, price: 18, text: 'Thorns: attackers take 3 per floor depth, per hit', flag: 'bramble' },
-  { id: 'spiked',   icon: '🦔', name: 'Spiked Ward',      r: 1, price: 22, text: 'Wards also deal damage equal to half their block', flag: 'spiked' },
-  { id: 'flask',    icon: '🫙', name: 'Ember Flask',      r: 1, price: 20, text: 'Heal 10% of max HP after every fight', flag: 'flask' },
-  { id: 'ledger',   icon: '📒', name: 'Bounty Ledger',    r: 1, price: 16, text: '+50% Chip Find', mod: { gold: 50 } },
-  // ---- Rare (floor 3+): engines and the first variance tamers
+  { id: 'exorcist', icon: '🕯️', name: 'Salt Seal',        r: 1, price: 20, text: '-1 💀 on every reel', mod: { voidW: -1 } },
+  { id: 'overcharge',icon:'🔌', name: 'Overcharge Coil',  r: 1, price: 20, text: 'Volts deal +4 damage', mod: { voltdmg: 4 } },
+  { id: 'midas',    icon: '👑', name: 'Gilded Hopper',    r: 1, price: 18, text: 'Gems pay double chips', flag: 'midas' },
+  { id: 'bloodrune',icon: '🩸', name: 'Vermilion Seal',   r: 1, price: 22, text: 'Hearts also deal damage equal to their healing', flag: 'bloodrune' },
+  { id: 'lens',     icon: '🔍', name: "Appraiser's Loupe",r: 1, price: 22, text: '+60% Loot Find', mod: { mf: 60 } },
+  { id: 'thorn',    icon: '🌵', name: 'Barbed Wire',      r: 1, price: 18, text: 'Thorns: attackers take 3 per floor depth, per hit', flag: 'bramble' },
+  { id: 'spiked',   icon: '🦔', name: 'Studded Guard',    r: 1, price: 22, text: 'Wards also deal damage equal to half their block', flag: 'spiked' },
+  { id: 'flask',    icon: '🫙', name: 'Warm Sake Flask',  r: 1, price: 20, text: 'Heal 10% of max HP after every fight', flag: 'flask' },
+  { id: 'ledger',   icon: '📒', name: 'House Tab',        r: 1, price: 16, text: '+50% Chip Find', mod: { gold: 50 } },
+  // ---- Rare (floor 3+): engines and variance tamers
   { id: 'echocoil', icon: '🔁', name: 'Echo Coil',        r: 2, price: 30, text: 'First respin each turn is free', flag: 'chrono' },
-  { id: 'leech',    icon: '🦇', name: 'Leech Rune',       r: 2, price: 28, text: '4% Lifesteal', mod: { lifesteal: 4 } },
-  { id: 'siphon',   icon: '🕳️', name: 'Void Siphon',      r: 2, price: 28, text: 'Each skull also gives +1 ⚡', flag: 'siphon' },
+  { id: 'leech',    icon: '🦇', name: 'Vampire Fuse',     r: 2, price: 28, text: '4% Lifesteal', mod: { lifesteal: 4 } },
+  { id: 'siphon',   icon: '🕳️', name: 'Skull Siphon',     r: 2, price: 28, text: 'Each 💀 also gives +1 ⚡', flag: 'siphon' },
   { id: 'lure',     icon: '🧲', name: 'Rift Lure',        r: 2, price: 30, text: '+1 🌀 Rift on every reel', mod: { riftW: 1 } },
   { id: 'steady',   icon: '🎯', name: 'Steady Hand',      r: 2, price: 28, text: 'A strike with no match still deals 4× your Blade damage', flag: 'steady' },
-  { id: 'keel',     icon: '⚓', name: 'Ballast Keel',     r: 2, price: 26, text: 'A miss no longer ends your hot streak', flag: 'keel' },
-  { id: 'anchor',   icon: '🪨', name: 'Anchor Stone',     r: 2, price: 26, text: '+10% Crit. Critical Spins can never Shatter', mod: { crit: 10 }, flag: 'anchor' },
-  { id: 'dynamo',   icon: '⚙️', name: 'Dynamo',           r: 2, price: 30, text: '+1 energy every turn', flag: 'dynamo' },
-  { id: 'chalice',  icon: '🍷', name: 'Crimson Chalice',  r: 2, price: 28, text: 'Overhealing becomes block', flag: 'chalice' },
-  { id: 'aegis',    icon: '🔰', name: 'Aegis Shard',      r: 2, price: 30, text: 'Keep half your block between turns', flag: 'aegis' },
+  { id: 'keel',     icon: '⚓', name: 'Weighted Ballast', r: 2, price: 26, text: 'A miss no longer breaks your hot streak', flag: 'keel' },
+  { id: 'anchor',   icon: '🪨', name: 'House Seal',       r: 2, price: 26, text: '+10% Crit. Critical Spins can never Shatter', mod: { crit: 10 }, flag: 'anchor' },
+  { id: 'dynamo',   icon: '⚙️', name: 'Dynamo',           r: 2, price: 30, text: '+1 ⚡ every turn', flag: 'dynamo' },
+  { id: 'chalice',  icon: '🍷', name: 'Overflow Cup',     r: 2, price: 28, text: 'Overhealing becomes block', flag: 'chalice' },
+  { id: 'aegis',    icon: '🔰', name: 'Aegis Ward',       r: 2, price: 30, text: 'Keep half your block between turns', flag: 'aegis' },
   { id: 'jackpot',  icon: '🎰', name: 'Jackpot Protocol', r: 2, price: 30, text: 'Jackpots score ×3. One symbol short of a jackpot scores ×1.5', flag: 'bigjackpot' },
   // ---- Legendary (floor 6+): build-defining
-  { id: 'twin',     icon: '♊', name: 'Twin Engine',      r: 3, price: 40, text: 'Pairs score like triples', flag: 'twin' },
-  { id: 'seed',     icon: '🌱', name: 'Wildcard Seed',    r: 3, price: 42, text: '+1 🌟 Wild on every reel', mod: { wildW: 1 } },
-  { id: 'tally',    icon: '🪦', name: "Reaper's Tally",   r: 3, price: 36, text: '+1 Blade for each enemy slain after you take it', flag: 'tally' },
-  { id: 'ironwill', icon: '🗿', name: 'Iron Will',        r: 3, price: 40, text: 'Damage past 30% of your max HP in one enemy turn is cut by two-thirds', flag: 'ironwill' },
+  { id: 'twin',     icon: '♊', name: 'Twin Spindle',     r: 3, price: 40, text: 'Pairs score like triples', flag: 'twin' },
+  { id: 'seed',     icon: '🌱', name: 'Wildcard Chip',    r: 3, price: 42, text: '+1 🌟 Wild on every reel', mod: { wildW: 1 } },
+  { id: 'tally',    icon: '🪦', name: 'Debt Tally',       r: 3, price: 36, text: '+1 Blade for each foe slain after taking this', flag: 'tally' },
+  { id: 'ironwill', icon: '🗿', name: 'Iron Will',        r: 3, price: 40, text: 'Enemy turn damage past 30% of your max HP is cut by two-thirds', flag: 'ironwill' },
   { id: 'loaded',   icon: '🧿', name: 'Loaded Reel',      r: 3, price: 42, text: 'Your first reel always lands ⚔️ on the payline', flag: 'loaded' },
-  { id: 'relentless', icon: '🪓', name: "Headsman's Rhythm", r: 3, price: 38, text: 'Each strike on the same foe deals +25% more than the last (up to ×3)', flag: 'relentless' },
-  { id: 'phoenix',  icon: '🪶', name: 'Phoenix Plume',    r: 3, price: 40, text: 'Burns away to save you once: a killing blow leaves you at 30% HP', flag: 'phoenix' },
+  { id: 'relentless', icon: '🪓', name: 'Hot Hand',       r: 3, price: 38, text: 'Each strike on the same foe deals +25% more than the last (up to ×3)', flag: 'relentless' },
+  { id: 'phoenix',  icon: '🪶', name: 'Paper Crane',      r: 3, price: 40, text: 'Burns away to save you once: a killing blow leaves you at 30% HP', flag: 'phoenix' },
   // ---- Mythic (floor 10+): rule-breakers
   { id: 'singular', icon: '🌑', name: 'Singularity',      r: 4, price: 60, text: 'Every match counts one extra symbol', flag: 'singular' },
   { id: 'starforge',icon: '💫', name: 'Starforge',        r: 4, price: 58, text: '+1 🌀 Rift on every reel. Jackpots open a Rift Bonus, and every Rift Bonus gets +2 spins', mod: { riftW: 1 }, flag: 'starforge' },
-  { id: 'fatebind', icon: '🧵', name: 'Fatebinder',       r: 4, price: 56, text: '+25% Crit. Critical Spins always Rend at least ×2', mod: { crit: 25 }, flag: 'fatebind' },
+  { id: 'fatebind', icon: '🧵', name: 'Red Thread',       r: 4, price: 56, text: '+25% Crit. Critical Spins always Rend at least ×2', mod: { crit: 25 }, flag: 'fatebind' },
 ];
 
 // Enemy moves: atk(min,max) multi(min,max,hits) block(amt) buff(amt) curse drain heal(amt)
 const ENEMIES = {
-  goblin:   { name: 'Kappa Scrapper',     icon: '👺', hp: 24, moves: [{ t: 'atk', min: 3, max: 6, w: 3 }, { t: 'block', amt: 5, w: 1 }] },
+  goblin:   { name: 'Kappa Scrapper',   icon: '👺', hp: 24, moves: [{ t: 'atk', min: 3, max: 6, w: 3 }, { t: 'block', amt: 5, w: 1 }] },
   slime:    { name: 'Lantern Obake',    icon: '🦠', hp: 30, moves: [{ t: 'atk', min: 2, max: 5, w: 2 }, { t: 'curse', w: 1 }, { t: 'heal', amt: 5, w: 1 }] },
-  wolf:     { name: 'Steel Okami',       icon: '🐺', hp: 22, moves: [{ t: 'multi', min: 1, max: 3, hits: 3, w: 2 }, { t: 'atk', min: 4, max: 7, w: 1 }] },
-  drone:    { name: 'Oni-Mask Drone',      icon: '🤖', hp: 24, moves: [{ t: 'atk', min: 4, max: 7, w: 2 }, { t: 'drain', w: 1 }, { t: 'block', amt: 6, w: 1 }] },
-  scorpion: { name: 'Mukade Mech', icon: '🦂', hp: 28, moves: [{ t: 'atk', min: 3, max: 9, w: 3 }, { t: 'buff', amt: 2, w: 1 }] },
-  wraith:   { name: 'Yurei Hacker',    icon: '👻', hp: 22, moves: [{ t: 'atk', min: 4, max: 8, w: 2 }, { t: 'curse', w: 1 }, { t: 'drain', w: 1 }] },
-  ogre:     { name: 'Chrome Oni',     icon: '🧌', hp: 40, moves: [{ t: 'atk', min: 6, max: 12, w: 2 }, { t: 'block', amt: 10, w: 1 }, { t: 'buff', amt: 2, w: 1 }] },
-  spider:   { name: 'Tsuchigumo',    icon: '🕷️', hp: 30, moves: [{ t: 'multi', min: 2, max: 4, hits: 3, w: 2 }, { t: 'curse', w: 1 }] },
-  eye:      { name: 'Watcher Eye',     icon: '👁️', hp: 26, moves: [{ t: 'atk', min: 5, max: 10, w: 2 }, { t: 'drain', w: 1 }, { t: 'curse', w: 1 }] },
+  wolf:     { name: 'Steel Okami',      icon: '🐺', hp: 22, moves: [{ t: 'multi', min: 1, max: 3, hits: 3, w: 2 }, { t: 'atk', min: 4, max: 7, w: 1 }] },
+  drone:    { name: 'Oni-Mask Drone',   icon: '🤖', hp: 24, moves: [{ t: 'atk', min: 4, max: 7, w: 2 }, { t: 'drain', w: 1 }, { t: 'block', amt: 6, w: 1 }] },
+  scorpion: { name: 'Mukade Mech',      icon: '🦂', hp: 28, moves: [{ t: 'atk', min: 3, max: 9, w: 3 }, { t: 'buff', amt: 2, w: 1 }, { t: 'riposte', amt: 2, w: 1 }] },
+  wraith:   { name: 'Yurei Hacker',     icon: '👻', hp: 22, moves: [{ t: 'atk', min: 4, max: 8, w: 2 }, { t: 'curse', w: 1 }, { t: 'drain', w: 1 }] },
+  ogre:     { name: 'Chrome Oni',       icon: '🧌', hp: 40, moves: [{ t: 'atk', min: 6, max: 12, w: 2 }, { t: 'block', amt: 10, w: 1 }, { t: 'buff', amt: 2, w: 1 }, { t: 'charge', w: 1 }] },
+  spider:   { name: 'Tsuchigumo',       icon: '🕷️', hp: 30, moves: [{ t: 'multi', min: 2, max: 4, hits: 3, w: 2 }, { t: 'curse', w: 1 }] },
+  eye:      { name: 'Watcher Eye',      icon: '👁️', hp: 26, moves: [{ t: 'atk', min: 5, max: 10, w: 2 }, { t: 'drain', w: 1 }, { t: 'curse', w: 1 }] },
   // elites
-  knight:   { name: 'Rift Samurai',     icon: '🗿', hp: 48, elite: true, moves: [{ t: 'atk', min: 6, max: 10, w: 2 }, { t: 'block', amt: 12, w: 1 }, { t: 'buff', amt: 2, w: 1 }] },
-  gearbeast:{ name: 'Iron Komainu',       icon: '🦏', hp: 54, elite: true, moves: [{ t: 'atk', min: 5, max: 14, w: 3 }, { t: 'drain', w: 1 }] },
-  hexer:    { name: 'Kitsune Hexer',      icon: '🧝', hp: 42, elite: true, moves: [{ t: 'multi', min: 2, max: 4, hits: 3, w: 2 }, { t: 'curse', w: 2 }, { t: 'heal', amt: 8, w: 1 }] },
-  // bosses
-  hydra:    { name: 'Clockwork Orochi', icon: '🐲', hp: 70, boss: true, moves: [{ t: 'multi', min: 2, max: 4, hits: 3, w: 2 }, { t: 'atk', min: 7, max: 12, w: 2 }, { t: 'heal', amt: 10, w: 1 }] },
-  nullmother:{ name: 'The Null Kami', icon: '🦑', hp: 90, boss: true, moves: [{ t: 'atk', min: 7, max: 13, w: 2 }, { t: 'curse', w: 2 }, { t: 'drain', w: 1 }, { t: 'block', amt: 14, w: 1 }] },
-  lich:     { name: 'Bone Shogun',        icon: '🧙', hp: 75, boss: true, moves: [{ t: 'atk', min: 9, max: 16, w: 2 }, { t: 'buff', amt: 3, w: 1 }, { t: 'curse', w: 1 }, { t: 'block', amt: 12, w: 1 }] },
+  knight:   { name: 'Rift Samurai',     icon: '🗿', hp: 48, elite: true, moves: [{ t: 'atk', min: 6, max: 10, w: 2 }, { t: 'block', amt: 12, w: 1 }, { t: 'buff', amt: 2, w: 1 }, { t: 'riposte', amt: 3, w: 1 }] },
+  gearbeast:{ name: 'Iron Komainu',     icon: '🦏', hp: 54, elite: true, moves: [{ t: 'atk', min: 5, max: 14, w: 3 }, { t: 'drain', w: 1 }, { t: 'charge', w: 1 }] },
+  hexer:    { name: 'Kitsune Hexer',    icon: '🧝', hp: 42, elite: true, moves: [{ t: 'multi', min: 2, max: 4, hits: 3, w: 2 }, { t: 'curse', w: 2 }, { t: 'heal', amt: 8, w: 1 }] },
+  // guardians (bosses)
+  hydra:    { name: 'Clockwork Orochi', icon: '🐲', hp: 70, boss: true, moves: [{ t: 'multi', min: 2, max: 4, hits: 3, w: 2 }, { t: 'atk', min: 7, max: 12, w: 2 }, { t: 'heal', amt: 10, w: 1 }, { t: 'riposte', amt: 3, w: 1 }] },
+  nullmother:{ name: 'The Null Kami',   icon: '🦑', hp: 90, boss: true, moves: [{ t: 'atk', min: 7, max: 13, w: 2 }, { t: 'curse', w: 2 }, { t: 'drain', w: 1 }, { t: 'block', amt: 14, w: 1 }] },
+  lich:     { name: 'Bone Shogun',      icon: '🧙', hp: 75, boss: true, moves: [{ t: 'atk', min: 9, max: 16, w: 2 }, { t: 'buff', amt: 3, w: 1 }, { t: 'curse', w: 1 }, { t: 'block', amt: 12, w: 1 }, { t: 'charge', w: 1 }] },
 };
 // Corruptions: deeper floors twist enemies with visible, readable threats.
-// Each one also raises the enemy's loot (magic find) and gold.
 const ENEMY_AFFIXES = [
   { id: 'giant',    name: 'Colossal', icon: '⛰️', floor: 4, text: '+50% HP' },
   { id: 'ironhide', name: 'Ironhide', icon: '🪨', floor: 4, text: 'Gains block equal to 8% of its max HP every turn' },
@@ -1763,38 +1822,36 @@ const ENEMY_AFFIXES = [
   { id: 'hexing',   name: 'Hexing',   icon: '🔮', floor: 7, text: 'Curses your reels as the fight begins, and every 3rd turn' },
   { id: 'swift',    name: 'Swift',    icon: '💨', floor: 8, text: 'Every attack lands one extra hit' },
 ];
-// The Starchart: permanent boons bought in town with Rift Essence (💠).
-// Essence comes from corrupted foes, guardians and new depth records. Half of it survives a death.
+// The Starchart: permanent boons charted in town with Rift Essence (💠).
 const STARS = [
-  { id: 'vigor',    icon: '❤️', name: 'Vigor',            max: 10, base: 5,  step: 5,  text: '+6 Max HP',              stat: { hp: 6 } },
-  { id: 'edge',     icon: '⚔️', name: 'Keen Edge',        max: 10, base: 8,  step: 7,  text: '+1 Blade',        stat: { blade: 1 } },
-  { id: 'guard',    icon: '🛡️', name: 'Stone Guard',      max: 5,  base: 8,  step: 7,  text: '+1 Ward',          stat: { ward: 1 } },
-  { id: 'mend',     icon: '🧪', name: 'Mending',          max: 5,  base: 8,  step: 7,  text: '+1 Heal',       stat: { heal: 1 } },
-  { id: 'precision',icon: '🎯', name: 'Precision',        max: 5,  base: 10, step: 8,  text: '+3% Crit',        stat: { crit: 3 } },
-  { id: 'fortune',  icon: '🍀', name: 'Fortune',          max: 5,  base: 12, step: 10,  text: '+1 Luck (fewer 💀, +3 Find)', stat: { luck: 1 } },
-  { id: 'spark',    icon: '🔥', name: 'Ember Heart',      max: 2,  base: 25, step: 40, text: '+1 Start',     stat: { energy: 1 } },
-  { id: 'heirloom', icon: '🏺', name: 'Heirloom',         max: 1,  base: 30, step: 0,  text: 'Begin every run by choosing 1 of 3 relics' },
-  { id: 'purse',    icon: '👛', name: "Pilgrim's Purse",  max: 2,  base: 20, step: 30, text: '25% of your run chips survive a death' },
-  { id: 'pockets',  icon: '🧷', name: 'Sewn Pockets',     max: 1,  base: 60, step: 0,  text: 'The best item in your bag survives a death' },
-  { id: 'satchel',  icon: '🎒', name: 'Relic Satchel',    max: 2,  base: 50, step: 70, text: '+1 relic slot' },
-  // Capstone: more reels. Each is a huge jump (~a Legendary relic each), so they sit behind depth records.
-  { id: 'astral',   icon: '🌌', name: 'Astral Reel',      max: 2,  base: 150, step: 200, text: '+1 reel in every fight', needs: [10, 14] },
+  { id: 'vigor',    icon: '❤️', name: 'Vigor',           max: 10, base: 5,  step: 5,  text: '+6 Max HP',                         stat: { hp: 6 } },
+  { id: 'edge',     icon: '⚔️', name: 'Keen Edge',       max: 10, base: 8,  step: 7,  text: '+1 Blade',                          stat: { blade: 1 } },
+  { id: 'guard',    icon: '🛡️', name: 'Stone Guard',     max: 5,  base: 8,  step: 7,  text: '+1 Ward',                           stat: { ward: 1 } },
+  { id: 'mend',     icon: '🧪', name: 'Mending',         max: 5,  base: 8,  step: 7,  text: '+1 Heal',                           stat: { heal: 1 } },
+  { id: 'precision',icon: '🎯', name: 'Precision',       max: 5,  base: 10, step: 8,  text: '+3% Crit',                          stat: { crit: 3 } },
+  { id: 'fortune',  icon: '🍀', name: 'Fortune',         max: 5,  base: 12, step: 10, text: '+1 Luck (fewer 💀, +3% Loot Find)', stat: { luck: 1 } },
+  { id: 'spark',    icon: '🔥', name: 'Ember Heart',     max: 2,  base: 25, step: 40, text: '+1 ⚡ Start',                        stat: { energy: 1 } },
+  { id: 'heirloom', icon: '🏺', name: 'Heirloom',        max: 1,  base: 30, step: 0,  text: 'Begin every run by choosing 1 of 3 relics' },
+  { id: 'purse',    icon: '👛', name: 'Hidden Sleeve',   max: 2,  base: 20, step: 30, text: '25% of your run chips survive a fall' },
+  { id: 'pockets',  icon: '🧷', name: 'Sewn Lining',     max: 1,  base: 60, step: 0,  text: 'The best item in your bag survives a fall' },
+  { id: 'satchel',  icon: '🎒', name: 'Relic Satchel',   max: 2,  base: 50, step: 70, text: '+1 relic slot' },
+  // Capstone: more reels.
+  { id: 'astral',   icon: '🌌', name: 'Astral Reel',     max: 2,  base: 150, step: 200, text: '+1 reel in every fight', needs: [10, 14] },
 ];
 // The Mechanic: black-market tuning for the machine itself. Strictly incremental, bought with chips.
-// He tunes odds and payouts, never your stats (that is the Starchart's job). Mk III+ need depth records.
 const MECH_RANKS = ['Mk I', 'Mk II', 'Mk III', 'Mk IV', 'Mk V'];
-const MECH_NEEDS = [0, 0, 7, 10, 13];           // depth record needed to buy each rank
-const MECH_COST = [80, 250, 800, 2500, 8000];   // x the mod's price factor (Mk V is the long-haul chip sink)
+const MECH_NEEDS = [0, 0, 7, 10, 13];
+const MECH_COST = [80, 250, 800, 2500, 8000];
 const MECH_MODS = [
-  { id: 'weights', icon: '⚔️', name: 'Blade Weights', per: 0.25, unit: '⚔️ per reel', text: 'More ⚔️ land on every reel', k: 1.2 },
-  { id: 'filter',  icon: '💀', name: 'Skull Filter',  per: 0.12, unit: '💀 per reel', text: 'Fewer 💀 land on every reel', neg: true, k: 1.1 },
-  { id: 'payline', icon: '🎰', name: 'Payline Tuning', per: 2, unit: '%', text: 'Every winning line pays more', k: 1.3 },
-  { id: 'spring',  icon: '🌟', name: 'Jackpot Spring', per: 6, unit: '%', text: 'Jackpots pay more', k: 0.9 },
-  { id: 'relay',   icon: '🎯', name: 'Crit Relay',     per: 6, unit: '%', text: 'Critical Spins deal more', k: 1 },
-  { id: 'antenna', icon: '🌀', name: 'Rift Antenna',   per: 0.06, unit: '🌀 per reel', text: 'Rift portals land a little more often', k: 0.9 },
-  { id: 'hopper',  icon: '💎', name: 'Coin Hopper',    per: 8, unit: '% chips', text: 'More chips from 💎 and fights', k: 0.7 },
+  { id: 'weights', icon: '⚔️', name: 'Blade Weights',  per: 0.25, unit: '⚔️ per reel', text: 'More ⚔️ land on every reel', k: 1.2 },
+  { id: 'filter',  icon: '💀', name: 'Skull Filter',   per: 0.12, unit: '💀 per reel', text: 'Fewer 💀 land on every reel', neg: true, k: 1.1 },
+  { id: 'payline', icon: '🎰', name: 'Payline Tuning', per: 2,    unit: '%',           text: 'Every winning line pays more', k: 1.3 },
+  { id: 'spring',  icon: '🌟', name: 'Jackpot Spring', per: 6,    unit: '%',           text: 'Jackpots pay more', k: 0.9 },
+  { id: 'relay',   icon: '🎯', name: 'Crit Relay',     per: 6,    unit: '%',           text: 'Critical Spins deal more', k: 1 },
+  { id: 'antenna', icon: '🌀', name: 'Rift Antenna',   per: 0.06, unit: '🌀 per reel', text: 'Rift portals land more often', k: 0.9 },
+  { id: 'hopper',  icon: '💎', name: 'Chip Hopper',    per: 8,    unit: '% chips',     text: 'More chips from 💎 and fights', k: 0.7 },
 ];
-// Waystones: once you have reached a zone, you may begin runs there (with a relic pick and some gold).
+// Waystones: once you have reached a zone, you may begin runs there (with a relic pick and starting chips).
 const WAYSTONES = [4, 7, 10];
 
 // Depth bands set the mood (and the backdrop) as you descend.
@@ -1814,156 +1871,325 @@ const ELITES = ['knight', 'gearbeast', 'hexer'];
 const BOSSES = ['hydra', 'nullmother', 'lich'];
 
 const ROOMS = {
-  fight:    { icon: '⚔️', name: 'Battle',   desc: 'A foe blocks the way' },
-  elite:    { icon: '☠️', name: 'Elite',    desc: 'Dangerous. Better loot.' },
-  treasure: { icon: '🎁', name: 'Treasure', desc: 'A sealed vault' },
-  merchant: { icon: '🛒', name: 'Merchant', desc: 'Buy relics with run chips' },
-  rest:     { icon: '🔥', name: 'Campfire', desc: 'Rest or scavenge' },
-  boss:     { icon: '👑', name: 'Boss',     desc: 'Guardian of the floor' },
-  shrine:   { icon: '🕯️', name: 'A Whispering Stair', desc: 'Something old is listening' },
+  fight:    { icon: '⚔️', name: 'Battle',       desc: 'A House enforcer bars the stair' },
+  elite:    { icon: '☠️', name: 'Elite',        desc: 'Heavy hitter. Richer spoils.' },
+  treasure: { icon: '🎁', name: 'Vault',        desc: 'A sealed payout locker' },
+  merchant: { icon: '🛒', name: 'Broker',       desc: 'Trade run chips for relics' },
+  rest:     { icon: '🔥', name: 'Brazier',      desc: 'Warm coals or risky salvage' },
+  boss:     { icon: '👑', name: 'Guardian',     desc: 'Keeper of the floor' },
+  shrine:   { icon: '🕯️', name: 'Whispering Stair', desc: 'Steps that were never on the map' },
+  event:    { icon: '🏮', name: 'Encounter',    desc: 'A figure waits under the lanterns' },
 };
-const ROOM_WEIGHTS = { fight: 48, elite: 13, treasure: 12, merchant: 14, rest: 13 };
+const ROOM_WEIGHTS = { fight: 46, elite: 13, treasure: 11, merchant: 13, rest: 13, event: 10 };
 const ROOMS_PER_FLOOR = 6;
 
-// The Lab: upgrade levels
+// The Forge: upgrade levels
 const SMITH_COST = [null, { gold: 0, scrap: 0 }, { gold: 60, scrap: 4 }, { gold: 150, scrap: 10 }, { gold: 300, scrap: 18 },
   { gold: 550, scrap: 30 }, { gold: 900, scrap: 45 }, { gold: 1400, scrap: 65 }, { gold: 2100, scrap: 90 }];
 const SMITH_MAX = 8;
 const SMITH_PERKS = {
-  1: 'Upgrade gear up to +2',
+  1: 'Temper gear up to +2',
   2: 'Unlocks Reroll Affix',
   3: 'Extra Reel I: 4 reels in combat',
   4: 'Breakthrough chance up',
-  5: 'Unlocks Refine Rarity',
+  5: 'Unlocks Reforge Rarity',
   6: 'Extra Reel II: 5 reels in combat',
   7: 'Breakthrough chance up',
-  8: 'Grandmaster: refine success +15%',
+  8: 'Masterwork: reforge success +15%',
 };
 
 // Echoes: secret, permanent abilities. Never listed until discovered.
-// Each is used once per fight (Fortune's Debt: once per run).
 const ECHOES = [
-  { id: 'nudge', name: "The Tinker's Thumb", glyph: '⇅', use: 'Nudge any reel one slot up or down.',
-    lore: 'The jackpot was always one notch away. Now your thumb remembers the way.',
-    riddle: 'On five reels, miss a jackpot by a single notch, again and again, and the reels will let you reach.' },
-  { id: 'still', name: 'Stillwater', glyph: '≋', use: "The enemy's next move fizzles.",
-    lore: 'You struck before the world could answer. For a breath, it still cannot.',
-    riddle: 'Deep in the Rift, fell a guardian with your very first strike.' },
-  { id: 'twin', name: 'Twinned Fate', glyph: '◈', use: "One reel becomes a copy of your line's strongest symbol.",
-    lore: 'The star wore another face and the reels believed it. They can be fooled again.',
-    riddle: 'Let a wild star complete a jackpot across all five reels.' },
+  { id: 'nudge', name: "The Tinker's Thumb", glyph: '⇅', use: 'Nudge any reel one stop up or down.',
+    lore: 'Three times the jackpot stopped a millimeter past the brass bar. Now your thumb knows the exact slack in the spindle.',
+    riddle: 'On five reels, fall a single notch short of a jackpot—again, and again, until the spindle yields.' },
+  { id: 'still', name: 'Stillwater', glyph: '≋', use: "The foe's next move fizzles.",
+    lore: 'You ended a guardian before the neon could buzz once. Deep below, the air remembers that hush.',
+    riddle: 'Deep in the Rift, drop a floor guardian on your very first strike.' },
+  { id: 'twin', name: 'Twinned Fate', glyph: '◈', use: "One reel copies your line's strongest symbol.",
+    lore: 'A wild star wore another face across five spinning drums, and the cabinet paid out without noticing the forgery.',
+    riddle: 'Close a five-reel jackpot with a wild star on the line.' },
   { id: 'sight', name: 'Second Sight', glyph: '◉', use: 'This strike, the top and bottom rows pay as well.',
-    lore: 'At the edge of death the machine showed you all three of its rows.',
-    riddle: 'Be struck down to a single heartbeat, and do not fall.' },
-  { id: 'commune', name: 'Void Communion', glyph: '☾', use: 'Every skull on your line becomes a wild star.',
-    lore: 'The void stared through every reel at once. You stared back, and it blinked.',
-    riddle: 'Survive a line of four or more skulls.' },
-  { id: 'starfall', name: 'Starfall Reel', glyph: '✶', use: 'Call down an extra reel for the rest of the fight.',
-    lore: 'Kesh wept at the anvil. Metal that bright opens doors in the sky.',
-    riddle: 'Refine something into myth.' },
-  { id: 'debt', name: "Fortune's Debt", glyph: '♆', use: 'Once per run: the next item you find is at least Epic.',
-    lore: 'You gave the Rift a legend. It does not forget a debt.',
-    riddle: 'Give a legend you have upgraded to +5 or more to the salvage pile.' },
+    lore: 'At one heartbeat from the dark, the lacquered glass went clear and showed you all three rows humming at once.',
+    riddle: 'Take a blow that leaves you on a single point of life, and stay upright.' },
+  { id: 'commune', name: 'Void Communion', glyph: '☾', use: 'Every skull on your payline becomes a wild star.',
+    lore: 'Four death-heads lined up under the glass and bit to the bone. When you did not drop, they turned their teeth outward.',
+    riddle: 'Walk away from a full line of four or more skulls.' },
+  { id: 'starfall', name: 'Starfall Reel', glyph: '✶', use: 'Summon an extra reel for the rest of the fight.',
+    lore: 'Kesh held her hammer still as the mythic steel cooled. Metal forged that bright cuts a new slot in the cabinet.',
+    riddle: 'Reforge a piece of gear all the way into myth.' },
+  { id: 'debt', name: "Fortune's Debt", glyph: '♆', use: 'Once per run: the next gear drop is at least Epic.',
+    lore: 'You fed a tempered legend back to the scrap bin. The Rift keeps immaculate books—and hates owing anyone.',
+    riddle: 'Break down a Legendary or Mythic piece tempered to +5 or higher.' },
 ];
 
 // Rift Bonus modes: chosen by a wheel when 3+ Rift scatters are in view at strike.
-// Each rewrites the reel weights for a few free spins; the enemy cannot act, and the bonus ends on your turn.
 const BONUS_MODES = [
-  { id: 'storm',    name: 'Blade Storm',  w: 3, color: '#ff9a8a', text: 'The reels fill with blades and wild stars.',
+  { id: 'storm',    name: 'Blade Storm',  w: 3, color: '#ff9a8a', text: 'Reels flood with Blades and Wild stars.',
     weights: { blade: 10, ward: 1, heart: 0.5, volt: 1, gem: 0.5, void: 0, wild: 1.5, rift: 0.35 } },
-  { id: 'vault',    name: 'Gilded Vault', w: 2, color: '#ffd36b', text: 'Crystals everywhere. Chips pay double and strike the enemy too.',
+  { id: 'vault',    name: 'Gilded Vault', w: 2, color: '#ffd36b', text: 'Gems everywhere. Chips pay double and strike the foe.',
     weights: { blade: 3, ward: 0.5, heart: 0.5, volt: 0.5, gem: 10, void: 0, wild: 1.5, rift: 0.35 } },
-  { id: 'sanctum',  name: 'Sanctuary',    w: 2, color: '#8fe3a6', text: 'Hearts and wards. Every heal also strikes.',
+  { id: 'sanctum',  name: 'Sanctuary',    w: 2, color: '#8fe3a6', text: 'Hearts and Wards surge. Every heal also strikes.',
     weights: { blade: 3, ward: 5, heart: 6, volt: 0.5, gem: 0.5, void: 0, wild: 1.2, rift: 0.35 } },
-  { id: 'engine',   name: 'Storm Engine', w: 2, color: '#ffe27a', text: 'Volts surge. Each one deals 6 extra damage.',
+  { id: 'engine',   name: 'Storm Engine', w: 2, color: '#ffe27a', text: 'Volts overload. Each one hits for +6 damage.',
     weights: { blade: 3, ward: 0.5, heart: 0.5, volt: 9, gem: 0.5, void: 0, wild: 1, rift: 0.35 } },
-  { id: 'starfall', name: 'Starfall',     w: 1, color: '#d9b8ff', text: 'Wild stars rain down and stick in place until the bonus ends.',
+  { id: 'starfall', name: 'Starfall',     w: 1, color: '#d9b8ff', text: 'Wild stars lock onto the payline until the bonus ends.',
     weights: { blade: 5, ward: 2, heart: 1.5, volt: 1.5, gem: 1.5, void: 0, wild: 3, rift: 0.35 } },
 ];
 
-// Critical hits trigger a Critical Spin: every reel spins again on these damage-only weights.
-// Bonus damage = your strike x (share of blades/wilds on the line, +0.6 for a full line) x Rend multipliers (cap x10).
-// No blades but a Rend? Bonus = strike x 0.5 x (rend - 1). A Shatter on the line nullifies the critical:
-// its weight is set per spin so the whole line shatters ~8% of the time at any reel count.
-// Tuned by simulation: mean bonus ~1.0-1.2x strike (old flat crit was +1x), ~9% of crits pay under 0.25x, 2-5% pay 3x+.
+// Critical hits trigger a Critical Spin on damage-only weights.
 const CRIT_WEIGHTS = { blade: 8, wild: 1.5, x2: 1.6, x3: 0.5, x5: 0.12, ash: 4 };
 const CRIT_SHATTER = 0.08;
 const REND = { x2: 2, x3: 3, x5: 5 };
 
 // ---------- Story: the Chronicle ----------
-// The prologue plays once. Chapters unlock as your depth record grows; each one pops as a card the
-// first time you reach its floor, and every unlocked chapter can be re-read from the town.
 const PROLOGUE = [
   { art: 'story_parlor', kicker: 'Hikari-chō, the pachinko district', title: 'The Lucky Lantern',
-    text: ['At the back of the Lucky Lantern stands an old lacquer cabinet the regulars call the Reelforge.', 'Ten years ago it paid out three void stars. The floor split open, and the Rift came up through the tiles.'] },
-  { art: 'story_rift', kicker: 'Beneath the city', title: 'The Rift',
-    text: ['A stair of ten thousand torii gates, falling forever.', 'Everything the city ever lost to the House ends up somewhere down there.'] },
-  { art: 'story_ronin', kicker: 'You', title: 'The marker',
-    text: ['Someone in your family sat down at the Reelforge and didn\'t get up until it was too late.', 'When they couldn\'t pay, the House took the family name as collateral. The debt passed down to you.'] },
-  { art: 'story_kami', kicker: 'The House', title: 'Spin. Strike. Descend.',
-    text: ['The House plays fair, in its way: every spin pays out in steel, and every guardian holds a piece of what you owe.', 'Win enough, deep enough, and you can pay it off and take your name back.'] },
+    text: ['At the far end of the Lucky Lantern sits cabinet nine—red lacquer, humming spindles, brass plate worn smooth by a thousand palms. The regulars call it the Reelforge.', 'Ten winters ago, its reels stopped on three black skulls. The linoleum split from wall to wall, and neon mist rolled up from beneath the parlor.'] },
+  { art: 'story_rift', kicker: 'Beneath the tiles', title: 'The Rift',
+    text: ['Below the broken floor, crimson torii gates wind down a spiral pit into violet light.', 'Every lost wager in Hikari-chō—watches, deeds, wedding bands, blood oaths—falls down that stairwell into the House vaults.'] },
+  { art: 'story_ronin', kicker: 'Your inheritance', title: 'The Marker',
+    text: ['Your father sat down at cabinet nine and played until his tray ran dry. When he had nothing left to stake, he signed over the family name.', 'By morning the brass plate on your door was blank, the shrine register had a burnt hole where your surname stood, and the marker was folded inside your coat.'] },
+  { art: 'story_kami', kicker: 'House rules', title: 'Win Back Your Name',
+    text: ['The Null Kami behind the velvet rope honors every wager: pull the lever, fight with whatever lands on the payline, and keep whatever you carry back up the stair.', 'Clear the ledger, chip by chip, and the House will slide your name back across the felt.'] },
 ];
 const CHAPTERS = [
   { floor: 1, art: 'stage0', title: 'The Torii Stair', next: 'Reach the Pachinko Halls (floor 4)',
-    text: ['The gates go down further than the city goes up.', 'Lantern-faced things watch from the eaves, and they laugh whenever the reels come up skulls.'] },
+    text: ['Rainwater drips from Hikari-chō\'s gutters onto vermilion beams that descend far deeper than any subway line.', 'Lantern-faced spirits perch along the eaves, clicking wooden clappers whenever your reels land on skulls.'] },
   { floor: 4, art: 'stage1', title: 'The Pachinko Halls', next: 'Find the Shrine Vaults (floor 7)',
-    text: ['Down here the machines still play themselves, rattling silver into the dark.', 'A family name crackles over the speakers, followed by a balance. It\'s yours.'] },
+    text: ['Past the last torii gate, the stair opens onto an endless polished aisle of glowing cabinets playing themselves in the dark, raining silver bearings into empty trays.', 'Through the overhead intercom, a dealer\'s chime reads out an overdue account number—followed by your father\'s initials.'] },
   { floor: 7, art: 'stage2', title: 'The Shrine Vaults', next: 'Break into the Rift Abyss (floor 10)',
-    text: ['This is where the House keeps its collateral: names, sealed in paper jars, row after row.', 'One jar hums as you pass. Your family\'s name is written on the lid.'] },
+    text: ['Cold blue vapor pools across wet stone between towering cyan vault lockers, each door sealed with a vermilion prayer slip.', 'One locker near the back hums at the pitch of cabinet nine. Behind the frosted glass, a paper seal bears the missing characters of your surname.'] },
   { floor: 10, art: 'stage3', title: 'The Rift Abyss', next: 'Open the family ledger in town · Go deeper (floor 13)',
-    text: ['No floor, no ceiling. Only reels, turning in the void like slow planets.', 'A voice like a dealer\'s: "Welcome to the high-roller tables. Your account is open. The ledger is waiting in town."'] },
-  { floor: 13, art: 'story_jiro', title: 'Jiro\'s confession', next: 'Find the family marker (floor 16)',
-    text: ['A memory surfaces between floors: Jiro, years ago, kneeling behind the Reelforge with a screwdriver.', '"Just a little tuning," he said. "It\'ll always pay." It did. Just not to your family.'] },
-  { floor: 16, art: 'story_ronin', title: 'The family marker', next: 'Reach the House (floor 20)',
-    text: ['Deep in the vaults, the jars crack open on their own. Inside yours is a marker, signed in a hand you know.', 'The ink is old, and the interest is still running. You fold it into your pocket.'] },
-  { floor: 20, art: 'story_kami', title: 'The House', next: 'Settle the ledger in town. The House never closes.',
-    text: ['At the bottom there is only a table, and the Null Kami dealing.', '"You made it to the table," it says, tapping your marker. "Settle the last of it and the name is yours again."', 'The Rift keeps going down. So, it seems, do you.'] },
+    text: ['The ceiling tears away into a shattered temple courtyard under a swollen crimson moon, monoliths hanging motionless in magenta lightning.', 'A crisp croupier\'s bell rings from nowhere. "High-roller floor," a polite voice announces. "Your family ledger is open at the front desk."'] },
+  { floor: 13, art: 'story_jiro', title: "Jiro's Confession", next: 'Find the family marker (floor 16)',
+    text: ['Pinned inside a wrecked cabinet\'s service hatch, you find an old receipt stamped with Jiro\'s grease-smudged thumbprint—dated the night your father sat down at cabinet nine.', 'He hadn\'t rigged the machine to lose. He\'d rigged it to run hot enough to keep a desperate man in the chair until dawn, taking a cut from the pit boss for every extra hour.'] },
+  { floor: 16, art: 'story_ronin', title: 'The Family Marker', next: 'Reach the House Table (floor 20)',
+    text: ['At the foot of the lower vaults, the seal on your family\'s locker finally splits. Inside lies a single linen slip—not a loan, but a chain of double-or-nothing extensions.', 'The ink is ten years dry, yet the House stamp at the bottom is still warm. You tuck it inside your haori and head for the bottom floor.'] },
+  { floor: 20, art: 'story_kami', title: 'The House Table', next: 'Settle the ledger in town. The table never closes.',
+    text: ['Below the blood moon waits a single green-felt table lit by two teal lanterns. Behind it sits the Null Kami, chrome fingers resting beside three spinning brass drums.', '"Twenty floors without folding," it murmurs behind its white mask, tapping your marker with a red chip. "Settle the final balance upstairs, and the ink comes off the books."'] },
 ];
-// The family ledger: a late-game chip sink. Each payment buys back a little of the family's standing
-// (+2% chips per payment); deeper records unlock larger payments, and the last one needs floor 20.
+// The family ledger: a late-game chip sink. Each payment buys back standing (+2% chips per payment).
 const LEDGER = [
-  { needs: 10, cost: 200,  memo: 'Interest, three months overdue. The clerk barely looks up.' },
-  { needs: 10, cost: 400,  memo: 'A pawned watch, bought back. It still runs.' },
-  { needs: 10, cost: 800,  memo: 'The bar tab at the Lucky Lantern. The bartender pours you one on the house.' },
-  { needs: 16, cost: 4000, memo: 'Back rent on the old apartment. The landlord says your family used to laugh a lot.' },
-  { needs: 16, cost: 7000, memo: 'A loan from a friend who never asked for it back. You pay it anyway.' },
-  { needs: 16, cost: 12000, memo: 'The first marker. The handwriting is steadier than the rest.' },
-  { needs: 18, cost: 25000, memo: 'The second marker. "Just one more spin," scrawled in the margin.' },
-  { needs: 18, cost: 45000, memo: 'The third marker. The signature trails off.' },
-  { needs: 18, cost: 80000, memo: 'The penalty for paying late. The House always gets its cut.' },
-  { needs: 20, cost: 150000, memo: 'The last chip on the felt. Paid in full.' },
+  { needs: 10, cost: 200,    memo: 'Three months of overdue vigorish. The cage clerk stamps it without lifting her eyes.' },
+  { needs: 10, cost: 400,    memo: 'Your father\'s Seiko, bought out of the glass case. The second hand still sweeps smooth.' },
+  { needs: 10, cost: 800,    memo: 'The back-room tab at the Lucky Lantern. The barkeep sets down a cold glass and walks away.' },
+  { needs: 16, cost: 4000,   memo: 'Back rent on the fourth-floor walk-up. The landlord hands over a brass key he kept ten years.' },
+  { needs: 16, cost: 7000,   memo: 'An envelope owed to your aunt, who never once brought it up. Paid with interest.' },
+  { needs: 16, cost: 12000,  memo: 'The first marker. The brushwork is steady, almost hopeful.' },
+  { needs: 18, cost: 25000,  memo: 'The second marker. "One hot streak," penciled along the margin.' },
+  { needs: 18, cost: 45000,  memo: 'The third marker. The signature trails off into an inkblot.' },
+  { needs: 18, cost: 80000,  memo: 'Compounded House penalty—ten winters of silence priced by the hour.' },
+  { needs: 20, cost: 150000, memo: 'The last red stack on the green felt. Marked PAID IN FULL.' },
 ];
 const LEDGER_PCT = 2;
 const EPILOGUE = [
-  { art: 'story_kami', kicker: 'Paid in full', title: 'Double or nothing?',
-    text: ['The Null Kami counts the last stack twice, then slides the marker back across the felt.', 'Your name sits on your tongue again, and somewhere in Hikari-chō a family photo makes sense.', '"Double or nothing?" it asks. The reels are still turning. The Rift is still open.'] },
+  { art: 'story_kami', kicker: 'Paid in full', title: 'Double or Nothing?',
+    text: ['The Null Kami riffles the final stack twice with chrome knuckles, burns the marker in a blue flare, and slides an unmarked brass nameplate across the felt.', 'Upstairs in Hikari-chō, the blank space on your door fills with ink, and a framed family photograph on a dusty shelf suddenly makes sense again.', 'Behind the Noh mask, the dealer tilts its head toward the spinning drums. "Clean slate, honored guest. Care to play one more hand—for yourself?"'] },
 ];
-// The people of Hikari-chō: each one is trapped somewhere in the Rift. Reach their floor and they come home,
-// opening their shop in town. (The ledger opens on its own at floor 10.)
+// Rescued townsfolk: each is trapped in the Rift and returns to Hikari-chō once reached.
 const NPCS = [
-  { id: 'kesh', floor: 2, art: 'story_kesh', view: 'forge', name: 'Old Kesh', role: 'Rift Engineer', shop: 'The Lab',
+  { id: 'kesh', floor: 2, art: 'story_kesh', view: 'forge', name: 'Old Kesh', role: 'Rift-Smith', shop: 'The Forge',
     kicker: 'Floor 2 · Rescued', title: 'Old Kesh',
-    text: ['Chained to a torii gate, an old engineer hammers blades for the House to work off her own marker.', 'You break the chain. "Bring me scrap," she says, "and I\'ll make your steel sing." She heads home to set up the Lab.'],
-    teaser: 'Someone is hammering steel on floor 2.' },
-  { id: 'jiro', floor: 4, art: 'story_jiro', view: 'mechanic', name: 'Jiro', role: 'Back-Alley Mechanic', shop: 'The Mechanic',
+    text: ['Shackled to a vermilion pillar beside a portable coal hearth, a white-haired smith hammers cyan steel for the House to work off her own marker.', 'You snap the padlock cleanly. She tests the balance of your blade with a brass prosthetic hand and grunts. "Soft edge. Bring me Rift scrap and I\'ll temper it right."'],
+    teaser: 'Hammer blows echo from a torii pillar on floor 2.' },
+  { id: 'jiro', floor: 4, art: 'story_jiro', view: 'mechanic', name: 'Jiro', role: 'Parlor Mechanic', shop: 'The Mechanic',
     kicker: 'Floor 4 · Rescued', title: 'Jiro',
-    text: ['Wedged inside a pachinko cabinet, a wiry man is still tinkering with the reels.', '"Get me out and I\'ll tune your machine," he grins. "Nobody knows these cabinets like I do." He won\'t meet your eye.'],
-    teaser: 'A voice rattles inside the machines on floor 4.' },
-  { id: 'hoshi', floor: 7, art: 'story_hoshi', view: 'stars', name: 'Hoshi', role: 'Star-reader', shop: 'The Starchart',
-    kicker: 'Floor 7 · Rescued', title: 'Hoshi',
-    text: ['Sealed in a paper jar in the Shrine Vaults, a shrine maiden reads the stars through the lid.', 'You crack the seal. "The Rift leaks essence," she says. "Bring it to me and I\'ll chart your fortune."'],
-    teaser: 'Something glows in the jars on floor 7.' },
+    text: ['Wired by the wrists to a row of runaway cabinets, a hooded mechanic with a glowing magenta eye is still popping a brass reel drum loose with his boot.', 'You cut the cabling. He bites down on his toothpick, flashes a nervous grin, and avoids your eyes. "Owe you one, kid. Bring me chips upstairs—nobody knows these spindles like I do."'],
+    teaser: 'A wrench clangs inside the cabinet aisle on floor 4.' },
+  { id: 'hoshi', floor: 5, art: 'story_hoshi', view: 'stars', name: 'Hoshi', role: 'Star-Reader', shop: 'The Starchart',
+    kicker: 'Floor 5 · Rescued', title: 'Hoshi',
+    text: ['Locked inside a confiscated shrine cabinet off the Pachinko Halls, a miko in red-and-white robes balances a brass armillary sphere while glowing star-slips drift around her shoulders.', 'When you pry the warded glass open, she bows with quiet precision. "The Rift bleeds starlight onto every deep floor. Carry that essence home, and I will chart your stars."'],
+    teaser: 'Blue star-slips glow behind a locked cabinet on floor 5.' },
 ];
 const ZONE_LINES = [
-  { line: 'Ten thousand gates, and every lantern is watching.' },
-  { line: 'The machines play themselves here.', rule: 'Foes are corrupted' },
-  { line: 'Where the House keeps its winnings.', rule: 'Corruptions grow nastier' },
-  { line: 'Only the reels remain.', rule: 'Brutal foes · Mythic gear drops' },
+  { line: 'Vermilion gates drop into neon mist. Every paper lantern is counting your steps.' },
+  { line: 'Empty cabinets rattle silver bearings down a mirrored aisle.', rule: 'Foes carry corruptions' },
+  { line: 'Cold blue vapor curls from rows of sealed collateral lockers.', rule: 'Corruptions grow nastier' },
+  { line: 'Broken eaves hang beneath a crimson moon. High-roller stakes begin.', rule: 'Brutal foes · Mythic gear drops' },
 ];
 const BOSS_LINES = {
-  hydra: ['Eight heads. One appetite. And your family\'s account is overdue.', 'Every chip you\'ve won, I counted first. Every chip you owe, I counted twice.'],
-  nullmother: ['Sit down. The table is always open, and your family\'s seat is still warm.', 'Everyone comes down here to win something back. Nobody leaves even.'],
-  lich: ['Your family\'s marker. Still unpaid.', 'I bet an army on red. Now I collect for the house that took it.'],
+  hydra: [
+    'Eight brass jaws, one ledger. Your father\'s balance is ten years past due.',
+    'Every chip you pocketed on the way down—I heard it clink before you did.',
+  ],
+  nullmother: [
+    'Please, take a seat. Your family\'s chair has been kept warm for a decade.',
+    'Everyone descends believing they are the exception. The felt absorbs them all the same.',
+  ],
+  lich: [
+    'I staked a garrison on a single pull and lost the war. Let us see what your name is worth.',
+    'Steel bends, banners burn, and only the House keeps its cut. Draw.',
+  ],
+};
+// Escalating dialogue when meeting guardians in the Abyss (floor 10+) or at the Floor 20 House Table.
+const BOSS_LINES_DEEP = {
+  hydra: 'High-roller floor, little debtor. Up here the gears bite through bone as easily as brass.',
+  nullmother: 'Still standing beneath the crimson moon. Most guests cash out their courage three floors up.',
+  lich: 'You have walked farther down this stair than my best captains. Show me if your reels hold under blood moonlight.',
+};
+const BOSS_LINE_FLOOR20 = 'Twenty floors deep, and you brought your marker to the felt yourself. Show the House your hand.';
+
+// ---- Schools: the style you carry into a run. Each one opens at a depth record. ----
+const SCHOOLS = [
+  { id: 'wanderer', icon: '🎴', name: 'The Wanderer',          needs: 0, text: 'Begin each run with a random Common relic', mod: {} },
+  { id: 'edge',     icon: '⚔️', name: 'School of the Edge',    needs: 2, text: '+2 ⚔️ on every reel', mod: { bladeW: 2 } },
+  { id: 'gate',     icon: '🛡️', name: 'School of the Gate',    needs: 3, text: '+2 🛡️ on every reel · +8 Max HP', mod: { wardW: 2, hp: 8 } },
+  { id: 'dice',     icon: '🎲', name: 'School of the Dice',    needs: 5, text: '+1 🌟 and +1 💀 on every reel · +50% Chip Find', mod: { wildW: 1, voidW: 1, gold: 50 } },
+  { id: 'current',  icon: '⚡', name: 'School of the Current', needs: 7, text: '+2 ⚡ on every reel · +2 ⚡ Start', mod: { voltW: 2, energy: 2 } },
+];
+// ---- Vows: stackable hardships you swear before a run. Each one pays. ----
+const VOW_NEEDS = 7, VOW_GOLD = 20, VOW_MF = 15, VOW_SCORE = 20;
+const VOWS = [
+  { id: 'iron',   icon: '⛰️', name: 'Vow of Iron',     text: 'Foes have 25% more HP' },
+  { id: 'blood',  icon: '🩸', name: 'Vow of Blood',    text: 'Foes hit 20% harder' },
+  { id: 'ash',    icon: '🔥', name: 'Vow of Ash',      text: 'Braziers heal half as much' },
+  { id: 'skulls', icon: '💀', name: 'Vow of Skulls',   text: '+1 💀 on every reel' },
+  { id: 'toll',   icon: '🪙', name: 'Vow of the Toll', text: 'Brokers charge 50% more' },
+];
+// ---- Encounters: a room with a choice instead of a fight. Every outcome is stated up front. ----
+// Optional minFloor gates zone-flavored encounters to deeper bands.
+const EVENTS = [
+  { id: 'marker', title: 'The Marker Collector',
+    text: ['Beneath a flickering red bulb, a clerk in a blank paper mask counts casino chips with dry, clicking fingers.', '"Short on stake?" he asks, sliding a fresh linen slip across the step. "Just your thumbprint. House credit clears instantly."'],
+    choices: [
+      { label: 'Take the advance', eff: { gold: 45, skull: 1 }, after: 'Two heavy crimson stamps bite through the paper. Inside your cabinet, a black skull clicks onto the spindle.' },
+      { label: 'Keep walking', eff: {}, after: 'He tucks the brush behind his ear. "Your father said no the first night, too."' },
+    ] },
+  { id: 'vending', title: 'The Vending Shrine',
+    text: ['A humming vending machine wired with braided shimenawa rope glows in a tiled alcove. Cold cans and wrapped charms gleam behind spiderwebbed glass.', 'A hand-lettered sticker warns: EXACT CHANGE · NO PRAYERS REFUNDED.'],
+    choices: [
+      { label: 'Buy plum tonic', eff: { gold: -20, hpPct: 30 }, after: 'A frosty aluminum can clunks into the tray. It tastes of tart ume, iron, and neon static—and knits your bruised ribs.' },
+      { label: 'Buy a wrapped charm', eff: { gold: -45, relic: 0 }, after: 'A brass spiral whirs behind the glass and drops three silk-wrapped parcels into the chute.' },
+      { label: 'Walk past', eff: {}, after: 'The compressor sighs down a half-step as you leave its hum behind.' },
+    ] },
+  { id: 'oni', title: 'The Sleeping Oni',
+    text: ['A hulking Chrome Oni snores across the landing, one massive piston-arm curled around a volcanic whetstone the size of a temple lantern.'],
+    choices: [
+      { label: 'Draw your blade across it', eff: { edge: 1, hpPct: -15 }, after: 'Three bright passes wake a blue singing edge. The fourth sparks off his horn—he backhands you down six steps and rolls straight back to sleep.' },
+      { label: 'Slip around him', eff: {}, after: 'As you pass, his vent-jaw mutters a six-digit account balance in his sleep.' },
+    ] },
+  { id: 'fortune', title: 'The Omikuji Rack',
+    text: ['A cedar rack of folded paper fortunes shivers in a warm draft rising from the lower floors.', 'Good fortunes are pocketed; the cursed ones are knotted tight to the slats like pale moths.'],
+    choices: [
+      { label: 'Shake the bronze cylinder', eff: { gold: -15, luck: 1 }, after: 'Stick forty-seven: "Small Blessing—watch the center line." You tuck the slip beneath your collar.' },
+      { label: 'Burn a cursed slip', eff: { gold: -30, voidW: -1 }, after: 'You touch a match to a double-knotted fortune. It curls into violet ash, taking a weight off your reels.' },
+      { label: 'Leave the rack', eff: {}, after: 'The paper slips settle back into stillness as your footsteps fade.' },
+    ] },
+  { id: 'pilgrim', title: 'The Tired Climber',
+    text: ['A woman in a torn parlor jacket leans against a stone lantern, her empty chip tray wedged under one knee.', '"Came down for my brother\'s watch," she says, staring up the endless crimson beams. "Lost count of the floors two days ago."'],
+    choices: [
+      { label: 'Share your med-wrap', eff: { hpPct: -15, relic: 0 }, after: 'She drinks, exhales slowly, and unclasps her belt pouch. "Pick one. I\'m done playing—I\'m climbing back to the street."' },
+      { label: 'Mark the way up', eff: { gold: 10 }, after: 'You point out the lift-gate marker behind you. She presses a handful of warm chips into your palm and starts climbing.' },
+    ] },
+  { id: 'cabinet', title: 'The Hungry Cabinet',
+    text: ['One lacquered machine stands unplugged in the dark, yet its marquee still breathes amber light. Its payout tray is brimful, and the glass is warm as skin.'],
+    choices: [
+      { label: 'Feed the slot', eff: { gold: -25, maxHp: 6 }, after: 'The chips vanish with a soft purr. Three brass bells chime inside the glass, and the chute exhales warm cedar smoke into your palms—leaving your pulse deep and steady.' },
+      { label: 'Scoop the tray', eff: { gold: 30, hpPct: -10 }, after: 'The chrome lip snaps shut across your knuckles before you pull free, spilling a bright fistful of chips into your sleeve.' },
+      { label: 'Leave it running', eff: {}, after: 'Ten paces down the stair, its siren wails a solo jackpot to an empty room.' },
+    ] },
+  { id: 'tinker', title: 'The Stray Tuner',
+    text: ['A teenage runaway with a jewelers\' screwdriver tucked behind her ear taps the side of your cabinet and listens to the bearings.', '"One adjustment, free of charge," she says. "I don\'t owe the House a yen, and I like messing up their margins."'],
+    choices: [
+      { label: 'Tune the strike drums', eff: { bladeW: 1 }, build: { pick: 'tune' }, after: 'Her fingers blur inside the latch. "Balanced your center stops. If a pit boss asks, you never saw me."' },
+      { label: 'Clear a fouled stop', eff: { voidW: -1 }, build: { pick: 'cut' }, after: 'She pries a black, tar-slick skull tooth out of the gear track and flicks it over the railing.' },
+    ] },
+  // ---- Additional Hikari-chō & deeper-zone encounters ----
+  { id: 'noodle', title: 'The Midnight Broth Cart',
+    text: ['Tucked under a dry torii eave, a steam-fogged ramen cart runs off a sputtering neon battery. The silent cook ladles golden yuzu broth without looking up.'],
+    choices: [
+      { label: 'Order a hot bowl', eff: { gold: -20, hpPct: 25, maxHp: 4 }, after: 'Ginger, smoke, and salt burn the Rift chill straight out of your chest.' },
+      { label: 'Ask about the floor ahead', eff: { luck: 1 }, after: 'He taps the counter twice with his ladle and slides over a lucky five-yen coin on red string.' },
+      { label: 'Move on', eff: {}, after: 'The scent of scallion and sesame follows you down the next flight.' },
+    ] },
+  { id: 'pawn', title: 'The Brass-Grate Pawnbroker', minFloor: 2,
+    text: ['A brass teller\'s grate is bricked straight into the stair wall. Behind it, a pair of gloved hands polishes antique charms beside a balancing scale.'],
+    choices: [
+      { label: 'Stake vitality for a charm', eff: { hpPct: -20, relic: 1 }, after: 'A brass needle pricks your thumb onto the ledger paper. The drawer slides open on three uncommon pieces.' },
+      { label: 'Pawn your lucky trim', eff: { gold: 35 }, after: 'She snips a gold tassel from your sleeve, weighs it once, and pushes a neat stack of chips through the slot.' },
+      { label: 'Step back', eff: {}, after: 'The brass shutter clicks shut before you turn away.' },
+    ] },
+  { id: 'fox', title: 'The Nine-Wire Fox', minFloor: 4,
+    text: ['Perched atop a dead jackpot marquee, a chrome-furred kitsune braids live neon cables between its claws. Its nine tail-wires spark gold.', '"Care to juice the cabinet, debtor? Hotter blades—for a little extra teeth on the wheel."'],
+    choices: [
+      { label: 'Take the hot wire', eff: { bladeW: 2, skull: 1 }, after: 'Blue sparks leap from its paw into your casing. The blade drums hum loud enough to vibrate your teeth.' },
+      { label: 'Buy off its mischief', eff: { gold: -35, voidW: -1 }, after: 'The fox catches your chips mid-air, laughs like rattling glass marbles, and yanks a cursed wire clean out of your machine.' },
+      { label: 'Walk past', eff: {}, after: 'Its optic eyes follow you down the mirrored aisle until the neon swallows it.' },
+    ] },
+  { id: 'locker', title: 'Locker 404', minFloor: 7,
+    text: ['One cyan collateral locker stands ajar, spilling frost across the wet paving stones. Inside, a velvet box pulses beside a drift of loose parlor chips, ringed by biting ward-static.'],
+    choices: [
+      { label: 'Reach through the static', eff: { hpPct: -20, relic: 2 }, after: 'Frost-blue arcs sear your forearm, but your fingers close around three rare charms hidden under the tray.' },
+      { label: 'Sweep the loose chips', eff: { gold: 40 }, after: 'You scoop the spilled chips from the frost without crossing the ward-line.' },
+      { label: 'Close the door', eff: {}, after: 'The seal clicks back into place with a low, relieved chime.' },
+    ] },
+  { id: 'pitboss', title: 'The Side Table', minFloor: 10,
+    text: ['Under the blood moon, a lone Noh-masked dealer shuffles three ivory dice on a folding stool. "No House ledger here," it purrs. "Just a private side wager between professionals."'],
+    choices: [
+      { label: 'Bleed for sharper steel', eff: { hpPct: -20, edge: 2 }, after: 'The dealer drags a crimson token along the flat of your blade. The edge drinks the color and glows hot.' },
+      { label: 'Take the dirty stake', eff: { gold: 70, skull: 1 }, after: 'Heavy high-roller chips drop into your palm—alongside a cold shiver down your reels.' },
+      { label: 'Decline politely', eff: {}, after: 'The dealer bows one millimeter. "Discipline is rare on floor ten."' },
+    ] },
+];
+// ---- Boss voices ----
+const BOSS_TAUNTS = { // spoken once, when a guardian drops below half HP
+  hydra: 'Sever one brass throat—compound interest sprouts two more!',
+  nullmother: 'A charming run of cards. Enjoy the warmth while the shoe still favors you.',
+  lich: 'Hah! There is iron in that draw. I held a hand like yours once, before the fire.',
+};
+const BOSS_FALLS = {
+  hydra: 'The gears… miss a count…',
+  nullmother: 'Very well. Collect your winnings. Your chair remains reserved.',
+  lich: 'Debt… answered. Pass through, ronin.',
+};
+// What the rescued townsfolk say about your last run. {foe} and {floor} are filled in.
+const TOWN_TALK = {
+  kesh: { art: 'kesh', name: 'Old Kesh',
+    fell: [
+      '"{foe} on floor {floor}? Let me see the edge. Hmm—nicked, not snapped. Bring scrap and we\'ll grind it true."',
+      '"Floor {floor} chewed you up, not your steel. Keep your temper cool and feed the forge."',
+      '"Dropped by {foe}. Good. Means you\'re pushing deep enough to find metal worth hammering."',
+    ],
+    home: [
+      '"Back from floor {floor} with both hands and a full sack. Knowing when to step off the stair is half the craft."',
+      '"Floor {floor} and upright. Dump that salvage on the bench—let\'s see what the deep coughed up."',
+      '"Good haul off floor {floor}. Hot iron waits for nobody, so pick a blade."',
+    ],
+    record: [
+      '"Floor {floor}. I worked ten years in chains for the House and never heard of a debtor walking back from there."',
+      '"New mark—floor {floor}. Keep that pace and I\'ll need hotter coals just to keep up with you."',
+    ] },
+  jiro: { art: 'mechanic', name: 'Jiro',
+    fell: [
+      '"{foe} clipped you on floor {floor}?" He shifts his toothpick. "Hey, the spindles ran true—I balanced \'em myself. Mostly."',
+      '"Floor {floor} is brutal, kid. Remember: cabinets don\'t hold grudges. Pit bosses do. Big difference."',
+      '"Ouch—{foe}. Look, toss a few chips on the counter and we\'ll weight those drums so next time you draw first."',
+    ],
+    home: [
+      '"Walked out of floor {floor} ahead of the House? Smart. Knowing when to cash out was always my weak spot."',
+      '"Floor {floor}, pockets jingling. Don\'t let those chips get cold—I\'ve got fresh black-market springs under the bench."',
+      '"Ha! Look at that haul from floor {floor}. You\'re starting to read the reels like a real parlor shark."',
+    ],
+    record: [
+      '"Floor {floor}?" Jiro stops chewing his toothpick. "Seriously? Even the House repair crews don\'t go past that landing without an escort."',
+      '"You hit floor {floor} on my tuning? Damn, kid—maybe this old cabinet\'s finally paying back the right family."',
+    ] },
+  hoshi: { art: 'hoshi', name: 'Hoshi',
+    fell: [
+      '"The armillary caught {foe}\'s shadow on floor {floor}. It did not show you rising again—yet here you stand beneath my lanterns."',
+      '"You fell on floor {floor}, and still half your starlight followed you up the stairs. Essence remembers who carried it."',
+      '"Floor {floor} asked more than flesh could pay. Bring what essence survived, and we shall bend the next constellation in your favor."',
+    ],
+    home: [
+      '"You carried unbroken starlight up from floor {floor}. The paper charts brighten as you cross the threshold."',
+      '"Floor {floor}, and safely home. The stars favor a gambler who knows the weight of a full palm."',
+      '"Your aura smells of ozone and high vaults. Sit a moment—let us read what floor {floor} left upon your sleeves."',
+    ],
+    record: [
+      '"Floor {floor}. None of my temple slips map the sky that far beneath Hikari-chō. I must ink a new chart tonight."',
+      '"A new depth—floor {floor}. Even the sealed vaults shifted when you crossed that threshold."',
+    ] },
 };
 
 'use strict';
@@ -2228,6 +2454,13 @@ const UI_ICONS = (() => {
     astral: s(`<circle cx="12" cy="12" r="9.5" fill="#1e1840" stroke="#2a1f3d" stroke-width="1.5"/><path d="M12 12 C12 9.6 15 9 16.2 11 C17.6 13.6 14.4 16.6 11 15.6 C6.8 14.4 6.6 8.4 11 7 C15.6 5.6 20 9 19.4 13.6" stroke="#b98cff" stroke-width="1.5" fill="none" stroke-linecap="round"/><g fill="#fff6d0"><circle cx="12" cy="12" r="1.3"/><circle cx="6.5" cy="8" r=".7"/><circle cx="17" cy="17" r=".8"/><circle cx="7.6" cy="16.6" r=".5"/><circle cx="17.4" cy="6.4" r=".6"/></g>`),
     drain: s(`<path d="M12 21.5 L4 9 L9 9 L9 2.5 L15 2.5 L15 9 L20 9 Z" fill="#e2576a" stroke="#2a1f3d" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 6 L10.5 10 L12.6 10 L11.4 14.5 L14 9 L11.8 9 Z" fill="#ffe27a"/>`),
     overcharge: s(`<path d="M8 2.5 L8 7 M14 2.5 L14 7" stroke="#2a1f3d" stroke-width="2.4" stroke-linecap="round"/><path d="M8 2.5 L8 7 M14 2.5 L14 7" stroke="#d8d2e4" stroke-width="1" stroke-linecap="round"/><path d="M5 7 L17 7 L17 11 C17 14 14.8 16 11 16 C7.2 16 5 14 5 11 Z" fill="#7c7898" stroke="#2a1f3d" stroke-width="1.5"/><path d="M11 16 L11 18.5 C11 20.5 13 21.5 15 21.5" stroke="#2a1f3d" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M19.5 9 L16.8 13.5 L19 13.5 L17.4 18 L21.6 12.4 L19.4 12.4 L21 9 Z" fill="#ffe27a" stroke="#2a1f3d" stroke-width="1" stroke-linejoin="round"/>`),
+    lantern: s(`<path d="M12 1.8 L12 4" stroke="#0a0b1e" stroke-width="1.6" stroke-linecap="round"/><rect x="8.2" y="3.6" width="7.6" height="2.4" rx=".8" fill="#2a1f3d" stroke="#0a0b1e" stroke-width="1.2"/><ellipse cx="12" cy="12" rx="7.2" ry="6.4" fill="#ff4b5c" stroke="#0a0b1e" stroke-width="1.5"/><path d="M12 5.8 L12 18.2 M8.6 6.6 C6.8 10 6.8 14 8.6 17.4 M15.4 6.6 C17.2 10 17.2 14 15.4 17.4" stroke="#0a0b1e" stroke-width=".9" fill="none" opacity=".5"/><ellipse cx="12" cy="12" rx="2.6" ry="3.4" fill="#ffe27a" opacity=".9"/><rect x="8.6" y="17.8" width="6.8" height="2.2" rx=".8" fill="#2a1f3d" stroke="#0a0b1e" stroke-width="1.2"/><path d="M12 20.2 L12 22.6" stroke="#f6e14a" stroke-width="1.8" stroke-linecap="round"/>`),
+    fence: s(`<path d="M4 20 L15.5 8.5 L18.5 5.5 L19 9 L16.5 11 L5.5 21.5 Z" fill="#d8d2e4" stroke="#0a0b1e" stroke-width="1.4" stroke-linejoin="round"/><path d="M3.2 17 L7 20.8" stroke="#0a0b1e" stroke-width="2.8" stroke-linecap="round"/><path d="M3.2 17 L7 20.8" stroke="#ffb84a" stroke-width="1.3" stroke-linecap="round"/><path d="M6 9.4 C6 4.6 11 2.8 14.2 5" fill="none" stroke="#0a0b1e" stroke-width="3.2" stroke-linecap="round"/><path d="M6 9.4 C6 4.6 11 2.8 14.2 5" fill="none" stroke="#f6e14a" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 7.4 L6 11 L9 7.6 Z" fill="#f6e14a" stroke="#0a0b1e" stroke-width="1.1" stroke-linejoin="round"/>`),
+    windup: s(`<g fill="none" stroke="#0a0b1e" stroke-width="4.6" stroke-linecap="round"><path d="M9 3.5 C9 7 7 9 3.5 9"/><path d="M15 3.5 C15 7 17 9 20.5 9"/><path d="M9 20.5 C9 17 7 15 3.5 15"/><path d="M15 20.5 C15 17 17 15 20.5 15"/></g><g fill="none" stroke="#ff7a2e" stroke-width="2.4" stroke-linecap="round"><path d="M9 3.5 C9 7 7 9 3.5 9"/><path d="M15 3.5 C15 7 17 9 20.5 9"/><path d="M9 20.5 C9 17 7 15 3.5 15"/><path d="M15 20.5 C15 17 17 15 20.5 15"/></g>`),
+    dizzy: s(`<path d="M12 12 C12 10.5 14 10.5 14 12.3 C14 14.6 10.2 15 9.6 12.2 C9 9 13 6.6 16 9 C19.4 11.8 17.4 18 12 18.2 C6.6 18.4 4 13 6 8.4" fill="none" stroke="#0a0b1e" stroke-width="3.6" stroke-linecap="round"/><path d="M12 12 C12 10.5 14 10.5 14 12.3 C14 14.6 10.2 15 9.6 12.2 C9 9 13 6.6 16 9 C19.4 11.8 17.4 18 12 18.2 C6.6 18.4 4 13 6 8.4" fill="none" stroke="#f6e14a" stroke-width="1.8" stroke-linecap="round"/><path d="M19 1.8 L19.9 4.1 L22.2 5 L19.9 5.9 L19 8.2 L18.1 5.9 L15.8 5 L18.1 4.1 Z" fill="#fff" stroke="#0a0b1e" stroke-width=".8" stroke-linejoin="round"/>`),
+    card: s(`<rect x="6" y="2.8" width="12" height="18.4" rx="1.8" fill="#eef0ff" stroke="#0a0b1e" stroke-width="1.5" transform="rotate(-8 12 12)"/><circle cx="11.6" cy="9.6" r="3.3" fill="#ff4b5c" stroke="#0a0b1e" stroke-width="1"/><path d="M7.8 16.6 C9.4 14.8 10.6 17.6 12.2 16 C13.8 14.4 15 17.2 16.6 15.4" fill="none" stroke="#1aa9c9" stroke-width="1.6" stroke-linecap="round"/>`),
+    calendar: s(`<rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="#eef0ff" stroke="#0a0b1e" stroke-width="1.5"/><path d="M3.5 7 C3.5 5.9 4.4 5 5.5 5 L18.5 5 C19.6 5 20.5 5.9 20.5 7 L20.5 9.5 L3.5 9.5 Z" fill="#ff2fa8" stroke="#0a0b1e" stroke-width="1.5"/><path d="M8 3 L8 6.6 M16 3 L16 6.6" stroke="#0a0b1e" stroke-width="2" stroke-linecap="round"/><path d="M8.2 15 L10.8 17.4 L15.8 12.4" fill="none" stroke="#0a0b1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`),
+    chart: s(`<rect x="3.5" y="12" width="4.4" height="8.5" fill="#2ef2ff" stroke="#0a0b1e" stroke-width="1.4"/><rect x="9.8" y="7" width="4.4" height="13.5" fill="#f6e14a" stroke="#0a0b1e" stroke-width="1.4"/><rect x="16.1" y="3.5" width="4.4" height="17" fill="#ff2fa8" stroke="#0a0b1e" stroke-width="1.4"/>`),
     tome: s(`<path d="M3.5 5.5 C6.5 4 9.5 4 12 5.8 C14.5 4 17.5 4 20.5 5.5 L20.5 19 C17.5 17.6 14.5 17.6 12 19.4 C9.5 17.6 6.5 17.6 3.5 19 Z" fill="#fbf1e1" stroke="#2a1f3d" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 5.8 L12 19.4" stroke="#2a1f3d" stroke-width="1.2"/><path d="M5.8 8.6 C7.4 8 8.8 8 10 8.6 M5.8 11.4 C7.4 10.8 8.8 10.8 10 11.4 M14 8.6 C15.2 8 16.6 8 18.2 8.6 M14 11.4 C15.2 10.8 16.6 10.8 18.2 11.4" stroke="#b07a4c" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M15.4 17.6 L15.4 22 L16.8 20.8 L18.2 22 L18.2 17.4" fill="#e2576a" stroke="#2a1f3d" stroke-width=".9"/>`),
   };
 })();
@@ -2236,7 +2469,7 @@ const UI_ICONS = (() => {
 const ICON_FOR = {
   '🪙': 'gold', '💠': 'essence', '🔩': 'scrap', '🎒': 'bag', '🔥': 'flame', '🎯': 'crit', '🍀': 'luck', '💪': 'str', '🎰': 'reels',
   '🔊': 'sound', '🔇': 'mute', '💾': 'save', '🔨': 'forge', '✨': 'star', '🔒': 'lock', '🗑': 'trash', '📋': 'copy', '📂': 'chest', '⬇️': 'down',
-  '🧪': 'potion', '🎁': 'chest', '🛒': 'purse', '👑': 'crown', '🕯️': 'candle',
+  '🧪': 'potion', '🎁': 'chest', '🛒': 'purse', '👑': 'crown', '🕯️': 'candle', '🏮': 'lantern', '🤺': 'fence', '💢': 'windup', '😵': 'dizzy', '🎴': 'card', '🗓️': 'calendar', '📊': 'chart',
   '❤️': 'sym:heart', '⚡': 'sym:volt', '🛡️': 'sym:ward', '⚔️': 'sym:blade', '🗡️': 'sym:blade', '💀': 'sym:void', '☠️': 'sym:void',
   '💎': 'sym:gem', '💚': 'sym:heart',
   '🔌': 'overcharge', '🔦': 'lens', '📖': 'tome', '🔪': 'whet', '🧱': 'wall', '🔷': 'crystal', '🌿': 'sprig', '🔆': 'plug', '🥊': 'gauntlet', '🧶': 'quilt', '🎲': 'die', '🩸': 'blood', '🔍': 'lens', '🌵': 'bramble', '🦔': 'spikeball', '🫙': 'jar', '📒': 'ledger', '🔁': 'coil', '🦇': 'bat', '🕳️': 'vortex', '🧲': 'magnet', '⚓': 'anchor', '🪨': 'rock', '⚙️': 'gear', '🍷': 'goblet', '🔰': 'aegis', '♊': 'twins', '🌱': 'sprout', '🪦': 'grave', '🗿': 'idol', '🧿': 'evileye', '🪓': 'axe', '🪶': 'feather', '🌑': 'void', '💫': 'comet', '🧵': 'spool', '⛰️': 'mountain', '😤': 'horns', '🧛': 'fangs', '🔮': 'orb', '💨': 'wind', '🏺': 'urn', '👛': 'purse', '🧷': 'pin', '🌌': 'astral', '🔻': 'drain', '🥋': 'art:armor', '📿': 'art:amulet', '🔋': 'art:core', '🌟': 'sym:wild', '🌀': 'sym:rift',
@@ -3412,74 +3645,117 @@ const PUPPETS = (() => {
 })();
 
 'use strict';
-// ---------- Reelforge: tiny WebAudio synth ----------
+// ---------- Reelforge: warm neon-parlor WebAudio synth ----------
 const Sfx = (() => {
-  let ctx = null, muted = false;
+  let ctx = null, master = null, bus = null, ambGain = null, muted = false;
   const ac = () => {
-    if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); }
+    if (!ctx) {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      ctx = new C();
+      // Warm lowpass filter tames harsh square/saw harmonics into analog neon-synth tone
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = 3400; lp.Q.value = 0.7;
+      master = ctx.createGain();
+      master.gain.value = muted ? 0 : 0.9;
+      lp.connect(master).connect(ctx.destination);
+      bus = lp;
+      startAmbient(ctx, lp);
+    }
     if (ctx.state === 'suspended') ctx.resume();
     return ctx;
   };
-  function tone(freq, dur = 0.08, type = 'square', vol = 0.06, when = 0, slide = 0) {
-    if (muted) return; const a = ac(); if (!a) return;
+  function startAmbient(a, dest) {
+    // Subtle late-night neon parlor drone (D2 + A2 fifth with slow filter breath)
+    try {
+      const flt = a.createBiquadFilter();
+      flt.type = 'lowpass'; flt.frequency.value = 320;
+      ambGain = a.createGain(); ambGain.gain.value = muted ? 0.0001 : 0.016;
+      const o1 = a.createOscillator(), o2 = a.createOscillator(), lfo = a.createOscillator(), lfoG = a.createGain();
+      o1.type = 'sine'; o1.frequency.value = 73.42;        // D2
+      o2.type = 'triangle'; o2.frequency.value = 110.2;  // slightly detuned A2
+      lfo.type = 'sine'; lfo.frequency.value = 0.11;
+      lfoG.gain.value = 110;
+      lfo.connect(lfoG).connect(flt.frequency);
+      o1.connect(flt); o2.connect(flt);
+      flt.connect(ambGain).connect(dest);
+      o1.start(); o2.start(); lfo.start();
+    } catch (e) { /* ignore if audio graph restricted */ }
+  }
+  function tone(freq, dur = 0.08, type = 'triangle', vol = 0.06, when = 0, slide = 0) {
+    if (muted) return; const a = ac(); if (!a || !bus) return;
     const t = a.currentTime + when;
     const o = a.createOscillator(), g = a.createGain();
     o.type = type; o.frequency.setValueAtTime(freq, t);
     if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, freq + slide), t + dur);
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + Math.min(0.005, dur * 0.2));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(bus); o.start(t); o.stop(t + dur + 0.02);
   }
-  function noise(dur = 0.15, vol = 0.12, when = 0) {
-    if (muted) return; const a = ac(); if (!a) return;
+  function noise(dur = 0.15, vol = 0.12, when = 0, cutoff = 1800) {
+    if (muted) return; const a = ac(); if (!a || !bus) return;
     const t = a.currentTime + when;
     const buf = a.createBuffer(1, Math.floor(a.sampleRate * dur), a.sampleRate);
-    const d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
-    const src = a.createBufferSource(), g = a.createGain(); src.buffer = buf; g.gain.value = vol;
-    src.connect(g).connect(a.destination); src.start(t);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 1.4);
+    const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    src.buffer = buf; f.type = 'bandpass'; f.frequency.value = cutoff; f.Q.value = 0.8; g.gain.value = vol;
+    src.connect(f).connect(g).connect(bus); src.start(t);
   }
+  // Pentatonic-leaning neon chime scale (D minor / Miyako-bushi adjacent feel for wins)
   const notes = [523, 659, 784, 1047, 1319, 1568];
   return {
-    setMuted(m) { muted = m; },
-    unlock() { ac(); },
-    click() { tone(900, 0.03, 'square', 0.03); },
-    tick() { tone(1400 + Math.random() * 300, 0.02, 'square', 0.015); },
-    press() { tone(260, 0.03, 'triangle', 0.05); },
-    button() { tone(140, 0.07, 'square', 0.07, 0, -50); noise(0.04, 0.08); tone(1250, 0.05, 'square', 0.025, 0.03); },
-    ratchet(k) { tone(1900 + k * 180, 0.018, 'square', 0.035); tone(700, 0.025, 'triangle', 0.04, 0.008); },
-    leverCatch() { tone(150, 0.07, 'triangle', 0.12, 0, -40); noise(0.05, 0.07); },
-    leverRelease() { tone(170, 0.26, 'triangle', 0.07, 0, 260); noise(0.06, 0.05); tone(95, 0.09, 'sine', 0.14, 0.16); },
-    stop() { tone(180, 0.07, 'triangle', 0.08, 0, -60); },
-    hit(big) { noise(big ? 0.3 : 0.15, big ? 0.2 : 0.12); tone(big ? 110 : 160, 0.15, 'sawtooth', 0.06, 0, -80); },
-    hurt() { tone(220, 0.2, 'sawtooth', 0.07, 0, -150); noise(0.12, 0.08); },
-    block() { tone(330, 0.1, 'triangle', 0.08); tone(440, 0.1, 'triangle', 0.05, 0.05); },
-    heal() { [0, 1, 2].forEach(i => tone(notes[i] * 1.5, 0.12, 'sine', 0.05, i * 0.06)); },
-    coin() { tone(1319, 0.06, 'square', 0.04); tone(1760, 0.12, 'square', 0.04, 0.06); },
-    win(level) { const n = Math.min(notes.length, 2 + level); for (let i = 0; i < n; i++) tone(notes[i], 0.14, 'square', 0.045, i * 0.07); },
-    jackpot() { for (let k = 0; k < 3; k++) notes.forEach((f, i) => tone(f, 0.1, 'square', 0.04, k * 0.45 + i * 0.07)); },
-    crit() { tone(1800, 0.05, 'square', 0.05); noise(0.25, 0.15, 0.03); },
-    rarityTick(i) { tone(400 + i * 40, 0.03, 'triangle', 0.03); },
-    rarity(r) {
-      if (r <= 1) { tone(660, 0.12, 'triangle', 0.06); return; }
-      const n = 2 + r; for (let i = 0; i < n; i++) tone(notes[i % 6] * (i >= 6 ? 2 : 1), 0.16, r >= 4 ? 'sawtooth' : 'square', 0.04, i * 0.08);
-      if (r >= 4) tone(2093, 0.6, 'sine', 0.05, n * 0.08);
+    setMuted(m) {
+      muted = m;
+      if (ctx && master) master.gain.setTargetAtTime(m ? 0 : 0.9, ctx.currentTime, 0.04);
+      if (ctx && ambGain) ambGain.gain.setTargetAtTime(m ? 0.0001 : 0.016, ctx.currentTime, 0.08);
     },
-    forge(master) { noise(0.08, 0.15); tone(1200, 0.25, 'triangle', 0.06, 0.02); if (master) tone(2400, 0.4, 'sine', 0.05, 0.15); },
-    fail() { tone(300, 0.15, 'sawtooth', 0.06, 0, -200); },
+    unlock() { ac(); },
+    click() { tone(880, 0.03, 'triangle', 0.04); },
+    tick() { tone(1320 + Math.random() * 260, 0.018, 'triangle', 0.02); },
+    press() { tone(240, 0.035, 'triangle', 0.06, 0, -40); },
+    button() { tone(140, 0.07, 'triangle', 0.09, 0, -50); noise(0.04, 0.08, 0, 1200); tone(1220, 0.05, 'sine', 0.03, 0.025); },
+    ratchet(k) { tone(1800 + k * 170, 0.018, 'triangle', 0.04); tone(660, 0.025, 'triangle', 0.045, 0.008); },
+    leverCatch() { tone(150, 0.07, 'triangle', 0.13, 0, -40); noise(0.05, 0.07, 0, 900); },
+    leverRelease() { tone(170, 0.26, 'triangle', 0.08, 0, 260); noise(0.06, 0.05, 0, 1400); tone(95, 0.09, 'sine', 0.15, 0.16); },
+    stop() { tone(180, 0.075, 'triangle', 0.09, 0, -60); },
+    hit(big) { noise(big ? 0.28 : 0.15, big ? 0.22 : 0.13, 0, big ? 900 : 1400); tone(big ? 108 : 155, 0.16, 'sawtooth', 0.065, 0, -80); },
+    hurt() { tone(210, 0.2, 'sawtooth', 0.07, 0, -145); noise(0.12, 0.09, 0, 800); },
+    block() { tone(330, 0.1, 'triangle', 0.085); tone(495, 0.12, 'sine', 0.055, 0.045); },
+    heal() { [0, 1, 2].forEach(i => tone(notes[i] * 1.5, 0.15, 'sine', 0.055, i * 0.06)); },
+    coin() { tone(1319, 0.06, 'triangle', 0.05); tone(1760, 0.13, 'sine', 0.055, 0.055); },
+    win(level) { const n = Math.min(notes.length, 2 + level); for (let i = 0; i < n; i++) tone(notes[i], 0.16, 'triangle', 0.055, i * 0.065); },
+    jackpot() { for (let k = 0; k < 3; k++) notes.forEach((f, i) => tone(f, 0.12, 'triangle', 0.05, k * 0.42 + i * 0.065)); },
+    crit() { tone(1760, 0.055, 'triangle', 0.06); noise(0.24, 0.16, 0.03, 2200); },
+    rarityTick(i) { tone(420 + i * 40, 0.03, 'triangle', 0.035); },
+    rarity(r) {
+      if (r <= 1) { tone(660, 0.12, 'triangle', 0.065); return; }
+      const n = 2 + r; for (let i = 0; i < n; i++) tone(notes[i % 6] * (i >= 6 ? 2 : 1), 0.18, r >= 4 ? 'sawtooth' : 'triangle', 0.045, i * 0.075);
+      if (r >= 4) tone(2093, 0.65, 'sine', 0.055, n * 0.075);
+    },
+    forge(master) { noise(0.08, 0.14, 0, 2600); tone(1240, 0.28, 'triangle', 0.065, 0.02); if (master) tone(2480, 0.45, 'sine', 0.055, 0.14); },
+    fail() { tone(290, 0.16, 'sawtooth', 0.06, 0, -190); },
     awaken() {
       [131, 196, 262, 330, 392].forEach((f, i) => tone(f, 2.2, 'sine', 0.05, i * 0.12));
-      [1568, 2093, 2637, 3136].forEach((f, i) => tone(f, 0.5, 'triangle', 0.02, 0.7 + i * 0.15));
+      [1568, 2093, 2637, 3136].forEach((f, i) => tone(f, 0.55, 'triangle', 0.025, 0.7 + i * 0.15));
     },
-    tension() { if (muted) return; const a = ac(); if (!a) return; const t = a.currentTime;
+    tension() {
+      if (muted) return; const a = ac(); if (!a || !bus) return; const t = a.currentTime;
       const o = a.createOscillator(), g = a.createGain(); o.type = 'sawtooth';
       o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(440, t + 1.0);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.035, t + 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.05);
-      o.connect(g).connect(a.destination); o.start(t); o.stop(t + 1.1); },
-    stopNote(n) { tone(180, 0.07, 'triangle', 0.08, 0, -60); const f = [0, 523, 659, 784, 1047, 1319, 1568][Math.min(6, n)];
-      tone(f, 0.18, 'square', 0.05); tone(f * 1.5, 0.22, 'triangle', 0.03, 0.04); },
-    riftLand() { tone(196, 0.12, 'sine', 0.06); tone(784, 0.25, 'sine', 0.04, 0.03, 400); },
-    bonus() { [262, 330, 392, 523, 659, 784, 1047].forEach((f, i) => tone(f, 0.2, 'square', 0.04, i * 0.06)); tone(131, 1.2, 'sawtooth', 0.04); },
-    awakenSmall() { [392, 523, 784].forEach((f, i) => tone(f, 0.6, 'sine', 0.05, i * 0.06)); },
-    death() { [400, 300, 200, 120].forEach((f, i) => tone(f, 0.3, 'sawtooth', 0.06, i * 0.2)); },
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.038, t + 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.05);
+      o.connect(g).connect(bus); o.start(t); o.stop(t + 1.1);
+    },
+    stopNote(n) {
+      tone(180, 0.07, 'triangle', 0.085, 0, -60);
+      const f = [0, 523, 659, 784, 1047, 1319, 1568][Math.min(6, n)];
+      tone(f, 0.18, 'triangle', 0.06); tone(f * 1.5, 0.22, 'sine', 0.035, 0.04);
+    },
+    riftLand() { tone(196, 0.12, 'sine', 0.065); tone(784, 0.25, 'sine', 0.045, 0.03, 400); },
+    bonus() { [262, 330, 392, 523, 659, 784, 1047].forEach((f, i) => tone(f, 0.22, 'triangle', 0.05, i * 0.06)); tone(131, 1.2, 'sawtooth', 0.04); },
+    awakenSmall() { [392, 523, 784].forEach((f, i) => tone(f, 0.6, 'sine', 0.055, i * 0.06)); },
+    death() { [392, 294, 220, 131].forEach((f, i) => tone(f, 0.32, 'sawtooth', 0.06, i * 0.2)); },
   };
 })();
 
@@ -3489,7 +3765,17 @@ const Sfx = (() => {
 const SAVE_KEY = 'reelforge.save.v1';
 
 // ---- RNG helpers ----
-const rnd = () => Math.random();
+// A Daily Rift run draws from its own seeded stream (the state is saved with the run), so everyone gets the same Rift that day.
+let seedRun = null;
+const rnd = () => {
+  if (!seedRun) return Math.random();
+  let t = (seedRun.rng = (seedRun.rng + 0x6D2B79F5) | 0);
+  t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+function bindSeed(st) { seedRun = st && st.run && st.run.daily ? st.run : null; }
+function dailyKey(d = new Date()) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function seedOf(str) { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h | 0; }
 const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1));
 const pick = arr => arr[Math.floor(rnd() * arr.length)];
 function pickW(arr, wf) {
@@ -3503,9 +3789,9 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 // ---- State ----
 function newState() {
   const st = { v: 1, armorV2: true, mods: {}, gold: 0, scrap: 0, smith: 1, stash: [], equipped: { weapon: null, armor: null, amulet: null, core: null },
-    best: 0, runs: 0, muted: false, nextId: 1, run: null, seenHelp: false, seenIntro: false, chapters: [], rescued: [], tut: {}, echoes: {}, feats: { nearMiss: 0 }, awaken: [], essence: 0, stars: {} };
-  const w = makeItem(st, 'weapon', 1, 0); w.name = 'Rusted Runeblade'; w.base.val = 1;
-  const a = makeItem(st, 'armor', 1, 0); a.name = 'Patched Exo-Vest'; a.base.val = 8;
+    best: 0, runs: 0, muted: false, nextId: 1, run: null, seenHelp: false, seenIntro: false, chapters: [], rescued: [], tut: {}, echoes: {}, feats: { nearMiss: 0 }, awaken: [], essence: 0, stars: {}, school: 'wanderer', vows: [], history: [], daily: null, last: null };
+  const w = makeItem(st, 'weapon', 1, 0); w.name = 'Chipped Katana'; w.base.val = 1;
+  const a = makeItem(st, 'armor', 1, 0); a.name = 'Frayed Haori'; a.base.val = 8;
   st.equipped.weapon = w; st.equipped.armor = a;
   return st;
 }
@@ -3520,6 +3806,7 @@ function migrateState(s) {
   s.echoes = s.echoes || {}; s.feats = s.feats || { nearMiss: 0 }; s.awaken = s.awaken || []; s.essence = s.essence || 0; s.stars = s.stars || {};
   // Armor HP curve v2: bring armor you already own up to the new curve (never lower).
   if (!s.mods) s.mods = {}; if (!s.chapters) s.chapters = [];
+  if (!s.school) s.school = 'wanderer'; if (!s.vows) s.vows = []; if (!s.history) s.history = [];
   // Rescues and the tutorial arrived later: a hero who's already been there keeps everything they had.
   if (!s.rescued) s.rescued = NPCS.filter(n => (s.best || 0) >= n.floor).map(n => n.id);
   if (!s.tut) s.tut = (s.runs || 0) > 0 ? { done: true } : {};
@@ -3653,6 +3940,11 @@ function calcStats(st) {
     if (sg.mod) for (const k in sg.mod) s[k] += sg.mod[k];
     if (sg.flag) flags.add(sg.flag);
   }
+  if (st.run) {
+    const sc = SCHOOLS.find(x => x.id === st.run.school); if (sc) for (const k in sc.mod) s[k] += sc.mod[k];
+    const b = st.run.boons; if (b) for (const k in b) s[k] += b[k];   // encounter boons: blade, hp, luck, bladeW, voidW
+    const vows = st.run.vows || []; s.gold += VOW_GOLD * vows.length; s.mf += VOW_MF * vows.length; if (vows.includes('skulls')) s.voidW += 1;
+  }
   // The Mechanic's tuning (machine odds and payouts)
   const mk = id => { const m = MECH_MODS.find(x => x.id === id); return ((st.mods && st.mods[id]) || 0) * m.per; };
   s.bladeW += mk('weights'); s.voidW -= mk('filter'); s.riftW += mk('antenna'); s.gold += mk('hopper') + LEDGER_PCT * ledgerPaid(st);
@@ -3685,13 +3977,24 @@ function reelWeights(s, curse = 0) {
 function rollSymbol(w) { return pickW(Object.keys(w), k => w[k]); }
 
 // ---- Run & rooms ----
-function startRun(st, startFloor = 1) {
-  const s = calcStats(st);
+function schoolOpen(st, sc) { return st.best >= sc.needs; }
+function schoolOf(st) { const sc = SCHOOLS.find(x => x.id === st.school); return sc && schoolOpen(st, sc) ? sc : SCHOOLS[0]; }
+function vowsOpen(st) { return st.best >= VOW_NEEDS; }
+function restHeal(st) { return Math.round(calcStats(st).maxHp * 0.35 * ((st.run.vows || []).includes('ash') ? 0.5 : 1)); }
+function startRun(st, startFloor = 1, opts = {}) {
+  if (opts.daily) startFloor = 1;
   if (startFloor > 1 && !waystones(st).includes(startFloor)) startFloor = 1;
   st.runs++;
+  const school = schoolOf(st).id, vows = vowsOpen(st) ? (st.vows || []).filter(v => VOWS.some(x => x.id === v)) : [];
+  st.run = { school, vows, sigils: [] };   // enough for calcStats to see the school before the run is built
+  const s = calcStats(st);
   st.run = { floor: startFloor, room: 0, hp: s.maxHp, gold: startFloor > 1 ? 12 * startFloor : 0, scrap: 0, bag: [], sigils: [], kills: 0,
     screen: 'doors', doors: [], combat: null, merchant: null, pendingLoot: [], current: null, log: [],
-    echoesLeft: unknownEchoes(st).length > 0, essence: 0, startFloor };
+    echoesLeft: unknownEchoes(st).length > 0, essence: 0, startFloor, school, vows, boons: { blade: 0, hp: 0, luck: 0, bladeW: 0, voidW: 0 }, bestAtStart: st.best, plain: st.best < 1 };
+  if (opts.daily) { st.run.daily = opts.daily; st.run.rng = seedOf('reelforge:' + opts.daily); }
+  bindSeed(st);
+  // The Wanderer travels light but never empty-handed (once there are schools to choose between).
+  if (school === 'wanderer' && st.best >= SCHOOLS[1].needs) takeRelic(st, pick(SIGILS.filter(x => x.r === 0)).id);
   st.run.doors = genDoors(st.run);
   // Heirloom, or a deep start: open with a relic pick (deep starts pick from that depth).
   const picks = startFloor > 1 ? 1 : (st.stars.heirloom ? 1 : 0);
@@ -3756,6 +4059,7 @@ function rollRoom(run, row, avoid) {
   for (let g = 0; g < 40; g++) {
     const t = pickW(Object.keys(ROOM_WEIGHTS), k => ROOM_WEIGHTS[k]);
     if (row === 0 && (t === 'rest' || (run.floor === 1 && t === 'elite'))) continue;
+    if (t === 'event' && run.plain) continue;
     if (avoid && avoid.includes(t) && t !== 'fight') continue;
     return t;
   }
@@ -3791,7 +4095,7 @@ function genMap(run) {
   out.forEach((row, r) => {
     row.forEach(n => {
       const parents = r ? out[r - 1].filter(p => p.next.includes(n.lane)).map(p => p.t) : [];
-      n.t = rollRoom(run, r, parents.filter(t => t === 'rest' || t === 'merchant' || t === 'treasure'));
+      n.t = rollRoom(run, r, parents.filter(t => t === 'rest' || t === 'merchant' || t === 'treasure' || t === 'event'));
     });
     if (!row.some(n => n.t === 'fight') && rnd() < 0.6) row[Math.floor(rnd() * row.length)].t = 'fight';
     if (r === ROOMS_PER_FLOOR - 1 && row.length > 1 && !row.some(n => n.t === 'rest')) row[Math.floor(rnd() * row.length)].t = 'rest';
@@ -3849,19 +4153,34 @@ function scoreRun(st, run, home) {
     ['Chips carried', Math.floor(run.gold / 10), 1, run.gold],
   ].filter(r => r[1] > 0).map(([label, n, per, shown]) => ({ label, n: shown != null ? shown : n, pts: n * per }));
   if (home) rows.push({ label: 'Made it home', n: 0, pts: 25 });
+  const nv = (run.vows || []).length;
+  if (nv) rows.push({ label: 'Vows sworn', n: nv, pts: Math.round(rows.reduce((a, r) => a + r.pts, 0) * VOW_SCORE * nv / 100) });
   const total = rows.reduce((a, r) => a + r.pts, 0), best = st.bestScore || 0;
   st.bestScore = Math.max(best, total);
   return { rows, total, newBest: total > best, best: Math.max(best, total), bestHit: t.bestHit };
+}
+// Every run leaves a line in the history (newest first), and gives the town something to talk about.
+function logRun(st, run, how, sum) {
+  const foe = how !== 'home' && run.combat && run.combat.enemy ? run.combat.enemy.name : null;
+  const h = { t: Date.now(), how, floor: run.floor, room: Math.min(run.room + 1, ROOMS_PER_FLOOR + 1), foe, kills: run.kills, score: sum.score.total,
+    school: run.school || 'wanderer', build: !!run.strips, daily: run.daily || null, vows: (run.vows || []).length, from: run.startFloor || 1 };
+  st.history = [h, ...(st.history || [])].slice(0, 30);
+  st.last = { how, floor: run.floor, foe, record: run.floor > (run.bestAtStart || 0) && run.floor > 1 };
+  if (run.daily) {
+    const d = st.daily && st.daily.key === run.daily ? st.daily : { key: run.daily, floor: 0, score: 0, tries: 0 };
+    d.tries++; d.floor = Math.max(d.floor, run.floor); d.score = Math.max(d.score, sum.score.total); st.daily = d; sum.daily = d;
+  }
 }
 function extract(st) {
   const run = st.run;
   const summary = { gold: run.gold, scrap: run.scrap, items: run.bag.slice(), floor: run.floor, kills: run.kills, essence: run.essence || 0, score: scoreRun(st, run, true) };
   st.gold += run.gold; st.scrap += run.scrap; st.stash.push(...run.bag); st.essence += summary.essence;
   st.best = Math.max(st.best, run.floor);
-  st.run = null;
+  logRun(st, run, 'home', summary);
+  st.run = null; bindSeed(st);
   return summary;
 }
-function die(st) {
+function die(st, quit) {
   const run = st.run;
   const summary = { gold: run.gold, scrap: run.scrap, items: run.bag.slice(), floor: run.floor, kills: run.kills, essence: run.essence || 0, score: scoreRun(st, run, false) };
   // What survives a fall: half the essence, plus whatever the Starchart protects.
@@ -3869,7 +4188,8 @@ function die(st) {
   summary.goldKept = Math.floor(run.gold * 0.25 * starRank(st, 'purse')); st.gold += summary.goldKept;
   if (starRank(st, 'pockets') && run.bag.length) { const best = run.bag.slice().sort((a, b) => itemScore(b) - itemScore(a))[0]; st.stash.push(best); summary.saved = best; summary.items = run.bag.filter(x => x !== best); }
   st.best = Math.max(st.best, run.floor);
-  st.run = null;
+  logRun(st, run, quit ? 'left' : 'fell', summary);
+  st.run = null; bindSeed(st);
   return summary;
 }
 
@@ -3938,7 +4258,8 @@ function startCombat(st, kind, foe) {
   const def = ENEMIES[id];
   // Past floor 5 enemies hit progressively harder (on top of the base curve).
   const f1 = fl - 1, deep = Math.max(0, fl - 5), ab = abyssScale(fl);
-  const hpScale = (1 + 0.45 * f1 + 0.09 * f1 * f1) * ab.hp, dmgScale = (1 + 0.3 * f1 + 0.05 * f1 * f1 + 0.04 * deep * deep) * ab.dmg;
+  const vows = run.vows || [];
+  const hpScale = (1 + 0.45 * f1 + 0.09 * f1 * f1) * ab.hp * (vows.includes('iron') ? 1.25 : 1), dmgScale = (1 + 0.3 * f1 + 0.05 * f1 * f1 + 0.04 * deep * deep) * ab.dmg * (vows.includes('blood') ? 1.2 : 1);
   const affixes = rollEnemyAffixes(fl, kind);
   const maxHp = Math.round(def.hp * hpScale * (affixes.includes('giant') ? 1.5 : 1));
   const w = reelWeights(s);
@@ -3993,17 +4314,25 @@ function rollEnemyAffixes(fl, kind) {
   return out;
 }
 function hasAffix(e, id) { return !!(e.affixes && e.affixes.includes(id)); }
+const CHARGE_MULT = 1.8, CHARGE_BREAK = 0.12;
+function atkRange(e, m, k = 1) {
+  // Deep down, blows land nearer their top end: more danger, fewer lucky low rolls.
+  const rage = hasAffix(e, 'frenzied') ? 1 + 0.12 * (e.rage || 0) : 1;
+  const lift = Math.max(0, Math.min(0.5, 0.07 * ((e.floor || 1) - 5)));
+  const lo = m.min + (m.max - m.min) * lift;
+  return { min: Math.round(lo * e.dmgScale * rage * k) + e.str, max: Math.round(m.max * e.dmgScale * rage * k) + e.str, hits: (m.hits || 1) + (hasAffix(e, 'swift') ? 1 : 0) };
+}
 function chooseIntent(e) {
   const def = ENEMIES[e.id];
-  const m = pickW(def.moves, x => x.w);
+  // A wind-up decides the next move: the heavy blow, or a stagger if you broke it.
+  if (e.next) { const nx = e.next; e.next = null; if (nx.t === 'stun') return { t: 'stun' }; return { t: 'atk', charged: true, ...atkRange(e, def.moves.find(x => x.t === 'atk'), CHARGE_MULT) }; }
+  let m = pickW(def.moves, x => x.w);
+  if ((m.t === 'charge' || m.t === 'riposte') && e.intent && e.intent.t === m.t) m = def.moves.find(x => x.t === 'atk') || m; // never the same stance twice running
   const it = { t: m.t };
-  if (m.t === 'atk' || m.t === 'multi') {
-    // Deep down, blows land nearer their top end: more danger, fewer lucky low rolls.
-    const rage = hasAffix(e, 'frenzied') ? 1 + 0.12 * (e.rage || 0) : 1;
-    const lift = Math.max(0, Math.min(0.5, 0.07 * ((e.floor || 1) - 5)));
-    const lo = m.min + (m.max - m.min) * lift;
-    it.min = Math.round(lo * e.dmgScale * rage) + e.str; it.max = Math.round(m.max * e.dmgScale * rage) + e.str; it.hits = (m.hits || 1) + (hasAffix(e, 'swift') ? 1 : 0);
-  }
+  if (m.t === 'atk' || m.t === 'multi') Object.assign(it, atkRange(e, m));
+  // Riposte: this turn, every blade you strike with cuts you. Charge: deal enough damage this turn or eat a heavy blow next turn.
+  if (m.t === 'riposte') it.amt = Math.max(1, Math.round(m.amt * e.dmgScale));
+  if (m.t === 'charge') { it.need = Math.max(4, Math.round(e.maxHp * CHARGE_BREAK)); it.big = atkRange(e, def.moves.find(x => x.t === 'atk'), CHARGE_MULT); }
   if (m.t === 'block' || m.t === 'heal') it.amt = Math.round(m.amt * e.hpScale);
   if (m.t === 'buff') it.amt = m.amt;
   return it;
@@ -4017,6 +4346,9 @@ function intentText(it) {
     case 'curse': return { icon: '💀', text: 'Curse' };
     case 'drain': return { icon: '🔻', text: 'Drain 2 ⚡' };
     case 'heal': return { icon: '💚', text: `${it.amt}` };
+    case 'riposte': return { icon: '🤺', text: `Riposte ${it.amt}/⚔️` };
+    case 'charge': return { icon: '💢', text: `Winding up` };
+    case 'stun': return { icon: '😵', text: 'Staggered' };
   }
   return { icon: '?', text: '' };
 }
@@ -4031,7 +4363,7 @@ function newTurn(st) {
     if (s.flags.has('dynamo')) fire(st, 'dynamo');
     c.energy = Math.min(BASE.maxEnergy, c.energy + BASE.energyPerTurn + (s.flags.has('overclock') ? 1 : 0) + (s.flags.has('dynamo') ? 1 : 0));
   }
-  c.phase = 'ready'; c.held = c.reels.map(() => false); c.respins = 0;
+  c.phase = 'ready'; c.held = c.reels.map(() => false); c.respins = 0; c.turnDealt = 0;
   const e = c.enemy;
   e.rage = c.turn - 1;
   if (hasAffix(e, 'ironhide')) e.block += Math.round(e.maxHp * 0.08);
@@ -4190,6 +4522,8 @@ function resolveSpin(st) {
   const over = run.hp + res.heal - s.maxHp;
   if (over > 0 && s.flags.has('chalice')) { c.block += over; res.chalice = over; fire(st, 'chalice'); }
   run.hp = Math.min(s.maxHp, run.hp + res.heal) - res.selfDmg;
+  c.turnDealt = (c.turnDealt || 0) + res.dealt;
+  if (e.intent && e.intent.t === 'riposte' && !c.bonus) { const nb = c.reels.filter(r => r.mid === 'blade').length; if (nb) { res.riposte = nb * e.intent.amt; run.hp -= res.riposte; } }
   if (hasAffix(e, 'barbed') && res.dealt > 0) { res.barbed = Math.min(Math.ceil(res.dealt * 0.06), Math.ceil(s.maxHp * 0.15)); run.hp -= res.barbed; }
   if (phoenixSave(st)) res.phoenix = true;
   c.phase = 'resolved';
@@ -4239,6 +4573,7 @@ function enemyAct(st) {
   else if (it.t === 'curse') c.curse += 1;
   else if (it.t === 'drain') c.energy = Math.max(0, c.energy - 2);
   else if (it.t === 'heal') e.hp = Math.min(e.maxHp, e.hp + it.amt);
+  else if (it.t === 'charge') { const broke = (c.turnDealt || 0) >= it.need; e.next = { t: broke ? 'stun' : 'atk' }; ev.t = broke ? 'broken' : 'charge'; }
   if (run.hp === 1 && ev.hits.length) discoverEcho(st, 'sight');
   if (ev.ironwill) fire(st, 'ironwill');
   if (phoenixSave(st)) ev.phoenix = true;
@@ -4269,6 +4604,63 @@ function winCombat(st) {
   if (kind === 'boss') run.relicOffer = rollRelics(st, 3, 1, 2);
   if (run.strips) run.stopOffer = rollStopOffer(st, kind);
   return { gold, items, healed, essence };
+}
+
+// ---- Encounters ----
+function eventGold(st, g) { return Math.round(g * (1 + 0.25 * (st.run.floor - 1)) / 5) * 5; }
+function eventEff(st, ch) { return st.run.strips && ch.build ? ch.build : ch.eff; }
+function rollEvent(st) {
+  const run = st.run, seen = run.eventsSeen || (run.eventsSeen = []);
+  const eligible = EVENTS.filter(e => !e.minFloor || e.minFloor <= run.floor);
+  let pool = eligible.filter(e => !seen.includes(e.id));
+  if (!pool.length) { seen.length = 0; pool = eligible; }
+  const bandFloor = DEPTH_BANDS[depthBand(run.floor)].floor;
+  const ev = pickW(pool, e => (e.minFloor && e.minFloor >= bandFloor) ? 2 : 1);
+  seen.push(ev.id);
+  run.event = { id: ev.id, done: null };
+  return ev;
+}
+// What a choice does, as short lines: { t, bad } (bad = a price you pay).
+function eventLines(st, eff) {
+  const mh = calcStats(st).maxHp, out = [], hp = p => Math.max(1, Math.round(mh * Math.abs(p) / 100));
+  if (eff.gold < 0) out.push({ t: `Pay ${eventGold(st, -eff.gold)} 🪙`, bad: true });
+  if (eff.hpPct < 0) out.push({ t: `Lose ${hp(eff.hpPct)} HP`, bad: true });
+  if (eff.skull) out.push({ t: st.run.strips ? 'A 💀 is jammed into one reel' : '+1 💀 on every reel this run', bad: true });
+  if (eff.gold > 0) out.push({ t: `+${eventGold(st, eff.gold)} 🪙` });
+  if (eff.hpPct > 0) out.push({ t: `Heal ${hp(eff.hpPct)} HP` });
+  if (eff.maxHp) out.push({ t: `+${eff.maxHp} max HP this run` });
+  if (eff.edge) out.push({ t: `+${eff.edge} ⚔️ damage this run` });
+  if (eff.luck) out.push({ t: `+${eff.luck} 🍀 Luck this run` });
+  if (eff.bladeW) out.push({ t: `+${eff.bladeW} ⚔️ on every reel this run` });
+  if (eff.voidW < 0) out.push({ t: `${eff.voidW} 💀 on every reel this run` });
+  if (eff.relic != null) out.push({ t: eff.relic > 0 ? `Choose 1 of 3 ${RELIC_TIERS[eff.relic].name}+ relics` : 'Choose 1 of 3 relics' });
+  if (eff.pick === 'tune') out.push({ t: `Tune a stop: it pays +${STOP_UP_PAY * 100}%` });
+  if (eff.pick === 'cut') out.push({ t: 'Cut any one stop from a reel' });
+  return out;
+}
+function canEvent(st, ch) {
+  const run = st.run, eff = eventEff(st, ch);
+  if (eff.gold < 0 && run.gold < eventGold(st, -eff.gold)) return false;
+  if (eff.pick === 'tune') return run.strips.some(s => s.some(canTune));
+  if (eff.pick === 'cut') return run.strips.some((_, i) => canCut(st, i));
+  return true;
+}
+function chooseEvent(st, i) {
+  const run = st.run, ev = EVENTS.find(e => e.id === run.event.id), ch = ev.choices[i];
+  if (!ch || run.event.done != null || !canEvent(st, ch)) return null;
+  const eff = eventEff(st, ch), b = run.boons || (run.boons = { blade: 0, hp: 0, luck: 0, bladeW: 0, voidW: 0 }), out = { ch, eff };
+  if (eff.gold) run.gold += eff.gold > 0 ? eventGold(st, eff.gold) : -eventGold(st, -eff.gold);
+  if (eff.maxHp) { b.hp += eff.maxHp; run.hp += eff.maxHp; }
+  if (eff.edge) b.blade += eff.edge;
+  if (eff.luck) b.luck += eff.luck;
+  if (eff.bladeW) b.bladeW += eff.bladeW;
+  if (eff.voidW) b.voidW += eff.voidW;
+  if (eff.skull) { if (run.strips) out.jam = jamSkull(st); else b.voidW += eff.skull; }
+  const mh = calcStats(st).maxHp;
+  if (eff.hpPct) run.hp = eff.hpPct > 0 ? Math.min(mh, run.hp + Math.round(mh * eff.hpPct / 100)) : Math.max(1, run.hp - Math.max(1, Math.round(mh * -eff.hpPct / 100)));
+  if (eff.relic != null) run.relicOffer = rollRelics(st, 3, eff.relic);
+  run.event.done = i; run.event.pick = eff.pick || null;
+  return out;
 }
 
 // ---- Merchant ----
@@ -4303,7 +4695,8 @@ function rollRelics(st, n, minR = 0, boost = 0) {
   }
   return out;
 }
-function relicPrice(st, id) { return Math.round(SIGILS.find(x => x.id === id).price * (1 + 0.25 * (st.run.floor - 1))); }
+function tollMult(st) { return (st.run.vows || []).includes('toll') ? 1.5 : 1; }
+function relicPrice(st, id) { return Math.round(SIGILS.find(x => x.id === id).price * (1 + 0.25 * (st.run.floor - 1)) * tollMult(st)); }
 function takeRelic(st, id, replace) {
   const run = st.run;
   if (replace) run.sigils = run.sigils.filter(x => x !== replace);
@@ -4517,7 +4910,7 @@ function canCut(st, i) { return playerStrip(st, i).length > STRIP_MIN; }
 function cutStop(st, i, j) { if (!canCut(st, i) || !playerStrip(st, i)[j]) return null; const x = playerStrip(st, i).splice(j, 1)[0]; st.run.cuts = (st.run.cuts || 0) + 1; return x; }
 function canTune(x) { return !!x && !stopUp(x) && TUNABLE.includes(stopSym(x)); }
 function tuneStop(st, i, j) { const s = playerStrip(st, i); if (!canTune(s[j])) return false; s[j] = stopSym(s[j]) + '+' + (stopTag(s[j]) ? '@' + stopTag(s[j]) : ''); return true; }
-function cutPrice(st) { return 30 + 20 * (st.run.cuts || 0) + 4 * st.run.floor; }
+function cutPrice(st) { return Math.round((30 + 20 * (st.run.cuts || 0) + 4 * st.run.floor) * tollMult(st)); }
 // Elites and bosses jam a skull into one of your reels for the rest of the run.
 function jamSkull(st) { const i = Math.floor(rnd() * calcStats(st).reels); addStop(st, i, 'void@c'); return i; }
 
@@ -4593,32 +4986,34 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const save = () => saveState(st);
 const glyph = sym => `<span class="sym">${symbolSvg(sym)}</span>`;
-const EMOJI_SYM = { '⚔️': 'blade', '🛡️': 'ward', '❤️': 'heart', '💎': 'gem', '💀': 'void', '🌟': 'wild', '🌀': 'rift' };
+const EMOJI_SYM = { '⚔️': 'blade', '🛡️': 'ward', '❤️': 'heart', '⚡': 'volt', '💎': 'gem', '💀': 'void', '🌟': 'wild', '🌀': 'rift' };
 // Keywords: tap any highlighted term for a one-line definition (Slay the Spire's keyword tooltips, built for touch).
 const KEYWORDS = {
   'Blade': 'Damage for each ⚔️ in a winning line.',
   'Ward': 'Block for each 🛡️ in a winning line.',
-  'Block': 'Soaks enemy damage before it reaches your HP. Most of it fades at the start of your next turn.',
+  'Block': 'Soaks enemy damage before it reaches your HP. Fades completely at the start of your next turn.',
   'Heal': 'HP restored for each ❤️ in a winning line.',
   'Crit': 'Chance that a damaging strike triggers a Critical Spin for bonus damage.',
-  'Luck': 'Fewer 💀 on your reels, and +3% Find per point.',
-  'Chip Find': 'More chips from 💎 lines.',
-  'Find': 'Better odds of rarer loot.',
+  'Luck': 'Fewer 💀 on your reels, and +3% Loot Find per point.',
+  'Chip Find': 'More chips from 💎 lines, battles, and vaults.',
+  'Loot Find': 'Better odds of rarer gear drops.',
+  'Find': 'Better odds of rarer gear drops.',
   'Start': 'Energy you begin each fight with. Energy pays for respins.',
   'Energy': 'Pays for respins. You gain 1 each turn, up to 9.',
-  'Thorns': 'Damage dealt back each time an enemy hits you.',
+  'Thorns': 'Damage dealt back each time a foe hits you.',
   'Lifesteal': 'Heals you for a share of the damage you deal.',
   'Volt damage': 'Damage for each ⚡ in a winning line.',
+  'Skull': 'Cuts you for 3 HP on the middle line and never combos.',
   'Wild': '🌟 counts as whichever symbol makes the best line.',
   'Rift Bonus': 'Three or more 🌀 anywhere on the reels open a round of free spins.',
-  'Jackpot': 'Every reel on the middle line matches. Pays double.',
-  'Critical Spin': 'A bonus spin after a crit: blades on it add damage.',
+  'Jackpot': 'Every reel on the middle line matches (except 💀). Pays double.',
+  'Critical Spin': 'A bonus spin after a crit: blades and Rends on it add damage.',
   'Rend': 'Critical Spin symbols that multiply its damage.',
   'Curse': 'Adds 💀 to your reels for the rest of the fight.',
-  'Streak': 'Strikes that land a match in a row multiply your damage, block, heal and chips.',
+  'Streak': 'Strikes that land a match in a row multiply your damage, block, heal, and chips.',
 };
 const KW_RE = new RegExp(`\\b(${Object.keys(KEYWORDS).sort((a, b) => b.length - a.length).join('|')})s?\\b`, 'g');
-const glyphs = t => t.replace(/⚔️|🛡️|❤️|💎|💀|🌟|🌀/g, m => glyph(EMOJI_SYM[m]));
+const glyphs = t => t.replace(/⚔️|🛡️|❤️|⚡|💎|💀|🌟|🌀/g, m => glyph(EMOJI_SYM[m]));
 const rich = t => glyphs(t.replace(KW_RE, (m, k) => `<span class="kw" data-kw="${k}">${m}</span>`));
 function showKeyword(el) {
   document.querySelectorAll('.kw-tip').forEach(x => x.remove());
@@ -4801,21 +5196,21 @@ function savesModal(keepCode) {
     const info = sm ? `${sm.best ? `Deepest floor ${sm.best}` : 'Not yet descended'} · ${sm.runs} run${sm.runs === 1 ? '' : 's'}${sm.essence ? ` · 💠${sm.essence}` : ''}${sm.floor ? ` · <b class="in-run">in the Rift, floor ${sm.floor}</b>` : ''}${sm.savedAt ? ` · ${ago(sm.savedAt)}` : ''}` : 'Empty';
     const confirmDel = ui.confirm === 'del' + n;
     const btns = n === cur ? '<span class="slot-tag">Playing</span>'
-      : `<button class="btn small ${sm ? 'primary' : ''}" data-act="slot" data-n="${n}">${sm ? (sm.floor ? 'Resume' : 'Play') : 'New hero'}</button>
+      : `<button class="btn small ${sm ? 'primary' : ''}" data-act="slot" data-n="${n}">${sm ? (sm.floor ? 'Resume' : 'Play') : 'New ronin'}</button>
          ${sm ? `<button class="btn small ${confirmDel ? 'danger' : 'ghost'}" data-act="delSlot" data-n="${n}">${confirmDel ? 'Delete forever?' : '🗑'}</button>` : ''}`;
-    return `<div class="slot-card ${n === cur ? 'cur' : ''} ${sm ? '' : 'empty'}"><div class="slot-txt"><b>Hero ${n}</b><small>${info}</small></div><div class="slot-btns">${btns}</div></div>`;
+    return `<div class="slot-card ${n === cur ? 'cur' : ''} ${sm ? '' : 'empty'}"><div class="slot-txt"><b>Ronin ${n}</b><small>${info}</small></div><div class="slot-btns">${btns}</div></div>`;
   }).join('');
   const confirmImp = ui.confirm === 'imp';
   openModal(`<h2>Saves</h2>
-    <p class="hint">Your game saves itself after every move, even mid-fight. Close the tab and you pick up where you left off.</p>
+    <p class="hint">Your game saves automatically after every move, even mid-fight. Close the tab and you pick up right where you left off.</p>
     ${storageOk ? '' : '<p class="hint warn-txt">This browser is not keeping saves (private mode or storage blocked). Copy a save code before you leave.</p>'}
     <div class="slot-list">${cards}</div>
-    <h3>Move a hero</h3>
-    <p class="hint">A save code carries Hero ${cur} to another browser or device. Keep it somewhere safe as a backup.</p>
+    <h3>Move a save</h3>
+    <p class="hint">A save code carries Ronin ${cur} to another browser or device. Keep one handy as a backup.</p>
     <div class="${window.top === window ? 'row2' : ''}"><button class="btn" data-act="copyCode">📋 Copy save code</button>${window.top === window ? '<button class="btn" data-act="downloadSave">⬇️ Save to file</button>' : ''}</div>
     <textarea id="import-code" class="save-code" rows="3" placeholder="Paste a save code here to load it" spellcheck="false" autocomplete="off">${code.replace(/</g, '&lt;')}</textarea>
     <div class="row2"><label class="btn">📂 Open save file<input type="file" id="import-file" accept=".json,.txt,application/json,text/plain" hidden></label>
-      <button class="btn danger" data-act="importCode" ${parseCode(code) ? '' : 'disabled'}>${confirmImp ? `Replace Hero ${cur}?` : `Load into Hero ${cur}`}</button></div>
+      <button class="btn danger" data-act="importCode" ${parseCode(code) ? '' : 'disabled'}>${confirmImp ? `Replace Ronin ${cur}?` : `Load into Ronin ${cur}`}</button></div>
     <p class="hint center">Build ${window.BUILD || 'dev'}</p>`, 'saves-modal');
 }
 function switchSlot(n, fresh) {
@@ -4843,6 +5238,7 @@ function closeModal() {
 // ---------- screens ----------
 // Screens fade in only when the screen itself changes, never on in-place updates.
 function render() {
+  bindSeed(st);
   setTimeout(checkAwaken, 0);
   const key = ui.title ? 'title' : st.run ? st.run.screen : ui.view;
   document.body.dataset.screen = key;
@@ -4851,6 +5247,7 @@ function render() {
   const bgArt = typeof SPRITE_SRC !== 'undefined' ? (ui.title ? SPRITE_SRC.story_parlor : st.run ? SPRITE_SRC['stage' + depthBand(st.run.floor)] : SPRITE_SRC.town) : null;
   if (bgArt && ui.bgArt !== bgArt) { ui.bgArt = bgArt; document.body.style.setProperty('--world', `url('${bgArt}')`); document.body.classList.add('painted-world'); }
   document.querySelectorAll('.kw-tip').forEach(x => x.remove());
+  if (key !== ui.lastScreen) { const fl = document.getElementById('fx-layer'); if (fl) fl.innerHTML = ''; }
   renderScreen();
   setTimeout(coach, 60);
   const scr = document.querySelector('#app > .screen');
@@ -4874,6 +5271,7 @@ function renderScreen() {
     case 'loot': return renderLoot();
     case 'cleared': return renderCleared();
     case 'shrine': return renderShrine();
+    case 'event': return renderEvent();
     default: return renderDoors();
   }
 }
@@ -4890,7 +5288,7 @@ function renderTown() {
   const seen = st.seenShops || [];
   const tile = (v, cls, label, sub, ready) => `<button class="btn ${cls} ${ready ? 'ready' : ''} ${seen.includes(v) ? '' : 'new-shop'}" data-act="view" data-v="${v}">${label}<small>${sub}</small>${seen.includes(v) ? '' : '<b class="new-tag">New</b>'}</button>`;
   const tiles = [];
-  if (hasNpc(st, 'kesh')) tiles.push(tile('forge', '', '🔨 The Lab', `Lab level ${st.smith}`));
+  if (hasNpc(st, 'kesh')) tiles.push(tile('forge', '', '🔨 The Forge', `Forge level ${st.smith}`));
   if (!fresh || st.stash.length) tiles.push(tile('armory', '', '🎒 Armory', `${st.stash.length} in stash${st.stash.some(isUpgrade) ? ' · <b class="up-note">▲ upgrade</b>' : ''}`));
   if (hasNpc(st, 'hoshi')) tiles.push(tile('stars', 'star-btn', '✨ Starchart', `Boons · 💠 ${st.essence}`, STARS.some(sr => starRank(st, sr.id) < sr.max && starUnlocked(st, sr) && st.essence >= starCost(sr, starRank(st, sr.id)))));
   if (hasNpc(st, 'jiro')) tiles.push(tile('mechanic', 'mech-btn', '🔧 The Mechanic', MECH_MODS.some(m => canBuyMod(st, m.id)) ? 'Tuning for sale' : 'Machine tuning', MECH_MODS.some(m => canBuyMod(st, m.id))));
@@ -4899,17 +5297,19 @@ function renderTown() {
   $('#app').innerHTML = `<div class="screen town ${fresh ? 'fresh' : ''}">${townTop()}
     <div class="logo"><div class="logo-reels">${['blade', 'wild', 'gem'].map(k => `<span class="sym logo-badge">${symArt(k)}</span>`).join('')}</div>
       <h1 class="neon-sign">Reel<span>forge</span></h1>${chronicleHtml()}</div>
-    ${fresh ? '' : `<section class="panel"><h3>Your hero</h3>${statChips(s)}
+    ${fresh ? '' : `<section class="panel"><h3>Your loadout</h3>${statChips(s)}
       <div class="gear-strip">${SLOTS.map(sl => { const it = st.equipped[sl];
         return it ? `<button class="gear-tile" style="--rc:${RARITIES[it.r].color}" data-act="itemInfo" data-id="${it.id}"><span class="gt-icon">${ICON_ART[sl]}</span><b>PWR ${itemScore(it)}</b><small>${SLOT_INFO[sl].label}</small></button>`
           : `<div class="gear-tile empty"><span class="gt-icon">${ICON_ART[sl]}</span><b>—</b><small>${SLOT_INFO[sl].label}</small></div>`; }).join('')}</div></section>`}
+    ${townTalkHtml()}
     <div class="menu">
-      <button class="btn primary big ${fresh ? 'cta' : ''}" data-act="startRun">Descend into the Rift${fresh ? '<small>Your first fight is waiting</small>' : waystones(st).length ? '<small>Waystones open to deeper floors</small>' : ''}</button>
+      <button class="btn primary big ${fresh ? 'cta' : ''}" data-act="startRun">Descend into the Rift${fresh ? '<small>Cabinet nine is humming</small>' : waystones(st).length ? '<small>Waystones open to deeper floors</small>' : ''}</button>
+      ${runSetupHtml()}
       ${rows.join('')}
-      ${!fresh && nextNpc ? `<div class="npc-teaser"><span>🔒</span><span><b>${nextNpc.teaser}</b><small>Reach floor ${nextNpc.floor} to find out who.</small></span></div>` : ''}
+      ${!fresh && nextNpc ? `<div class="npc-teaser"><span>🔒</span><span><b>${nextNpc.teaser}</b><small>Reach floor ${nextNpc.floor} to free them.</small></span></div>` : ''}
       ${ledgerBtnHtml()}
     </div>
-    ${fresh ? '' : `<p class="tip">${st.best ? `Deepest floor reached: <b>${st.best}</b><br>` : ''}Your bag is lost if you fall. Equipped gear is always safe.</p>`}
+    ${fresh ? '' : `<p class="tip">${st.best ? `Deepest floor reached: <b>${st.best}</b><br>` : ''}Fall in the Rift and your bag stays behind. Equipped gear always returns.</p>`}
   </div>`;
 }
 
@@ -4923,9 +5323,9 @@ function renderStars() {
   }).join('');
   $('#app').innerHTML = `<div class="screen stars">${townTop()}
     <div class="screen-head"><button class="back" data-act="view" data-v="town">‹ Town</button><h2>The Starchart</h2></div>
-    ${typeof SPRITE_SRC !== 'undefined' && SPRITE_SRC.hoshi ? `<section class="panel mech-head"><div class="mech-portrait" style="background-image:url('${SPRITE_SRC.hoshi}')"></div><div><h3>Hoshi, Star-reader</h3><p class="quote">${st.essence ? '"The Rift leaks its light, and you carry it home. Spend it on the stars."' : '"Bring me essence from the deep floors and I\'ll chart your fortune."'}</p></div></section>` : ''}
+    ${typeof SPRITE_SRC !== 'undefined' && SPRITE_SRC.hoshi ? `<section class="panel mech-head"><div class="mech-portrait" style="background-image:url('${SPRITE_SRC.hoshi}')"></div><div><h3>Hoshi, Star-Reader</h3><p class="quote">${st.essence ? '"Starlight clings to your sleeves. Place it on the brass rings and let us bend the next descent."' : '"Bring me Rift Essence from the deep floors and I will ink a constellation in your name."'}</p></div></section>` : ''}
     <section class="panel star-list">${rows}</section>
-    <p class="tip">Rift Essence 💠 comes from corrupted foes and guardians near the edge of your record, and from every new depth record. Return home to keep all of it; fall, and half still finds its way back.</p>
+    <p class="tip">Rift Essence 💠 drops from corrupted foes and guardians near your depth record, and from every new floor reached. Return home to keep all of it; fall, and half still follows you upstairs.</p>
     <p class="hint center">${st.best ? `Deepest floor: ${st.best}. ` : ''}${WAYSTONES.map(f => st.best >= f ? `Waystone ${f} ✓` : `Waystone ${f}: reach floor ${f}`).join(' · ')}</p>
   </div>`;
 }
@@ -4961,31 +5361,31 @@ function renderMechanic() {
   $('#app').innerHTML = `<div class="screen stars mechanic">${townTop()}
     <div class="screen-head"><button class="back" data-act="view" data-v="town">‹ Town</button><h2>The Mechanic</h2></div>
     <section class="panel mech-head">${art ? `<div class="mech-portrait" style="background-image:url('${art}')"></div>` : `<div class="smith-portrait">🔧</div>`}
-      <div><h3>Jiro, Back-Alley Mechanic</h3><p class="quote">${mechQuote()}</p></div></section>
+      <div><h3>Jiro, Parlor Mechanic</h3><p class="quote">${mechQuote()}</p></div></section>
     <section class="panel star-list">${rows}</section>
     ${backRoomHtml()}
-    <p class="tip">Tuning is permanent and only ever adds. It changes the machine's odds and payouts, never your stats. Higher marks need a deeper record: Mk III floor 7, Mk IV floor 10, Mk V floor 13.</p>
+    <p class="tip">Tuning is permanent and only ever helps. It weights the cabinet's odds and payouts without touching your gear. Higher marks need a deeper record: Mk III floor 7, Mk IV floor 10, Mk V floor 13.</p>
   </div>`;
 }
 function backRoomHtml() {
   const cLock = st.best < CRATE_NEEDS, cc = crateCost(st), maxed = mechMaxed(st), od = st.overdrive || 0, oc = overdriveCost(st);
-  return `<section class="panel star-list back-room"><h3>The back room</h3>
+  return `<section class="panel star-list back-room"><h3>Under the counter</h3>
     <div class="star-row mech-row"><span class="star-icon">🔩</span>
-      <div class="star-txt"><b>Scrap crate</b><small>+${CRATE_SCRAP} scrap for the Lab. Each crate costs a little more.<span class="star-ba">You have 🔩${st.scrap}${st.crates ? ` · ${st.crates} bought` : ''}</span></small></div>
+      <div class="star-txt"><b>Scrap crate</b><small>+${CRATE_SCRAP} scrap for Kesh's Forge. Each crate costs a bit more.<span class="star-ba">You have 🔩${st.scrap}${st.crates ? ` · ${st.crates} bought` : ''}</span></small></div>
       <button class="btn small" data-act="buyCrate" ${cLock || st.gold < cc ? 'disabled' : ''}>${cLock ? `🔒 Floor ${CRATE_NEEDS}` : `🪙${cc}`}</button></div>
     <div class="star-row mech-row ${maxed ? '' : 'dim'}"><span class="star-icon">⚙️</span>
-      <div class="star-txt"><b>Overdrive${od ? ` <em class="mk">Lv ${od}</em>` : ''}</b><small>Every winning line pays 1% more, per level. No limit.<span class="star-ba">${maxed ? `+${od}% → <b>+${od + 1}%</b>` : 'Unlocks when every mod is Mk V'}</span></small></div>
+      <div class="star-txt"><b>Overdrive${od ? ` <em class="mk">Lv ${od}</em>` : ''}</b><small>Every winning line pays 1% more, per level. No cap.<span class="star-ba">${maxed ? `+${od}% → <b>+${od + 1}%</b>` : 'Unlocks when every mod is Mk V'}</span></small></div>
       <button class="btn small" data-act="buyOverdrive" ${!maxed || st.gold < oc ? 'disabled' : ''}>${maxed ? `🪙${oc}` : '🔒 Mk V all'}</button></div>
   </section>`;
 }
 function mechQuote() {
   const total = MECH_MODS.reduce((t, m) => t + modRank(st, m.id), 0);
-  if (total >= MECH_MODS.length * MECH_RANKS.length) return '"Nothing left to tune. That machine is the sweetest thing in the Rift."';
-  if (st.best < 7) return '"Factory reels, huh? Bring me chips and I\'ll make them sing. The good parts come from deeper down."';
-  if (st.best < 10) return '"Mk III parts. Pulled them off a shrine cabinet. Don\'t ask which one."';
-  if (st.best < 13) return '"You\'ve been in the Abyss. Mk IV stuff, fresh off the black market."';
-  if (st.best < 16) return '"Mk V. Nobody else down here has these. Nobody else came back."';
-  return '"Yeah. I rigged the cabinet your family played. Every chip I take off you goes into fixing what I broke."';
+  if (total >= MECH_MODS.length * MECH_RANKS.length) return '"Every spring, relay, and weight maxed out. That cabinet purrs sweeter than anything in Hikari-chō."';
+  if (st.best < 7) return '"Factory-stock spindles? No wonder the House eats you alive. Slide some chips over and I\'ll balance the drums."';
+  if (st.best < 10) return '"Mk III bearings—lifted off a Shrine Vault cabinet while the pit boss blinked. Don\'t ask for a warranty."';
+  if (st.best < 13) return '"Abyss-grade Mk IV coils. Half the back alley would kill for these, and the other half already tried."';
+  if (st.best < 16) return '"Mk V—hand-milled under the blood moon. Only one crew ever salvaged parts this deep, and you\'re looking at what\'s left of \'em."';
+  return '"Yeah—I tuned cabinet nine the night your father sat down. House parts aren\'t free, kid, and they don\'t take apologies. Every chip on this counter goes into undoing what my screwdriver started."';
 }
 function renderArmory() {
   const sorted = st.stash.slice().sort((a, b) => b.r - a.r || itemScore(b) - itemScore(a));
@@ -5013,23 +5413,23 @@ function renderForge() {
     panel = `<section class="panel forge-sel">${itemCard(it)}${maxed ? '' : upgradePreview(it)}
       <div class="forge-actions">
         <button class="btn primary" data-act="forgeUp" ${maxed || !canPay(st, upC) ? 'disabled' : ''}>
-          ${maxed ? `Max +${smithMaxUpg(st)} (level up the Lab)` : `Upgrade to +${it.upg + 1}<small>${costHtml(upC)} · ${masterChance(st)}% breakthrough (+2)</small>`}</button>
+          ${maxed ? `Max +${smithMaxUpg(st)} (upgrade the Forge)` : `Temper to +${it.upg + 1}<small>${costHtml(upC)} · ${masterChance(st)}% breakthrough (+2)</small>`}</button>
         ${st.smith >= 2 ? it.affixes.map((a, i) => `<button class="btn" data-act="forgeReroll" data-i="${i}" ${canPay(st, rrC) ? '' : 'disabled'}>
-            Reroll “${STAT_TEXT[a.id](a.val)}”<small>${costHtml(rrC)}</small></button>`).join('') : '<p class="hint">Lab level 2 unlocks affix rerolls.</p>'}
+            Reroll “${STAT_TEXT[a.id](a.val)}”<small>${costHtml(rrC)}</small></button>`).join('') : '<p class="hint">Forge level 2 unlocks affix rerolls.</p>'}
         ${st.smith >= 5 ? (it.r < RARITIES.length - 1 ? `<button class="btn" data-act="forgeReforge" ${canPay(st, rfC) ? '' : 'disabled'}>
-            Refine to ${RARITIES[it.r + 1].name}<small>${costHtml(rfC)} · ${reforgeChance(st, it)}% chance</small></button>` : '') : '<p class="hint">Lab level 5 unlocks rarity refining.</p>'}
+            Reforge to ${RARITIES[it.r + 1].name}<small>${costHtml(rfC)} · ${reforgeChance(st, it)}% chance</small></button>` : '') : '<p class="hint">Forge level 5 unlocks rarity reforging.</p>'}
         ${sel.where === 'stash' ? `<button class="btn danger" data-act="salvage" data-id="${it.id}">Salvage<small>+🔩${salvageValue(it).scrap} +🪙${salvageValue(it).gold}</small></button>` : ''}
       </div></section>`;
   }
   const all = [...SLOTS.map(s => st.equipped[s]).filter(Boolean), ...st.stash.slice().sort((a, b) => b.r - a.r || itemScore(b) - itemScore(a))];
   $('#app').innerHTML = `<div class="screen forge">${townTop()}
-    <div class="screen-head"><button class="back" data-act="view" data-v="town">‹ Town</button><h2>The Lab</h2></div>
+    <div class="screen-head"><button class="back" data-act="view" data-v="town">‹ Town</button><h2>The Forge</h2></div>
     <section class="panel smith">
-      <div class="smith-head">${typeof SPRITE_SRC !== 'undefined' && SPRITE_SRC.kesh ? `<div class="mech-portrait" style="background-image:url('${SPRITE_SRC.kesh}')"></div>` : `<div class="smith-portrait">${ICON_ART.smith}</div>`}<div><h3>Old Kesh, Rift Engineer</h3>
-        <div class="smith-lv">Level ${st.smith} / ${SMITH_MAX} · upgrades to +${smithMaxUpg(st)}</div></div></div>
+      <div class="smith-head">${typeof SPRITE_SRC !== 'undefined' && SPRITE_SRC.kesh ? `<div class="mech-portrait" style="background-image:url('${SPRITE_SRC.kesh}')"></div>` : `<div class="smith-portrait">${ICON_ART.smith}</div>`}<div><h3>Old Kesh, Rift-Smith</h3>
+        <div class="smith-lv">Level ${st.smith} / ${SMITH_MAX} · tempers to +${smithMaxUpg(st)}</div></div></div>
       <p class="quote">${keshQuote()}</p>
       <ul class="perks">${perks}</ul>
-      ${next ? `<button class="btn primary" data-act="smithUp" ${canPay(st, next) ? '' : 'disabled'}>Upgrade the Lab to level ${st.smith + 1}<small>${costHtml(next)}</small></button>` : '<p class="hint">The Lab is fully upgraded.</p>'}
+      ${next ? `<button class="btn primary" data-act="smithUp" ${canPay(st, next) ? '' : 'disabled'}>Upgrade the Forge to level ${st.smith + 1}<small>${costHtml(next)}</small></button>` : '<p class="hint">The Forge is at full heat.</p>'}
     </section>
     ${panel}
     <section class="panel"><h3>${sel ? 'Choose another item' : 'Choose an item to work on'}</h3>
@@ -5037,8 +5437,8 @@ function renderForge() {
   </div>`;
 }
 
-const ROOM_SUIT = { fight: '♠', elite: '♣', boss: '♠', treasure: '♦', merchant: '♦', rest: '♥', shrine: '♥' };
-const ROOM_RANK = { fight: '7', elite: 'J', boss: 'K', treasure: 'A', merchant: 'Q', rest: '3', shrine: '?' };
+const ROOM_SUIT = { fight: '♠', elite: '♣', boss: '♠', treasure: '♦', merchant: '♦', rest: '♥', shrine: '♥', event: '♣' };
+const ROOM_RANK = { fight: '7', elite: 'J', boss: 'K', treasure: 'A', merchant: 'Q', rest: '3', shrine: '?', event: '9' };
 // The floor map: every room on this floor, the paths between them, and where you can go next.
 function floorMapHtml(run) {
   const m = run.map; if (!m || m.floor !== run.floor) return '';
@@ -5092,6 +5492,87 @@ function depthInfo() {
         ${dr.mythic ? row('Mythics', 'drop here', 'myth') : row('Mythics', 'floor 10+', 'dim')}</div>
     </div>
     <h3 class="dp-odds-h">Each drop, with your Find</h3><div class="dp-odds">${oddsRow}</div>`, 'depth-modal');
+}
+// ---------- Encounters ----------
+function renderEvent() {
+  const run = st.run, ev = EVENTS.find(e => e.id === (run.event && run.event.id));
+  if (!ev) { run.event = null; finishRoom(st); save(); return renderScreen(); }
+  const done = run.event.done != null, ch = done ? ev.choices[run.event.done] : null;
+  const lines = eff => eventLines(st, eff).map(l => `<span class="${l.bad ? 'ev-cost' : 'ev-gain'}">${l.t}</span>`).join('') || '<span class="ev-none">Nothing changes</span>';
+  const body = done
+    ? `<section class="panel ev-panel ev-after"><p>${ch.after}</p><div class="ev-lines">${lines(eventEff(st, ch))}</div></section>
+       <button class="btn primary big" data-act="eventDone">${run.event.pick === 'tune' ? 'Choose a stop to tune' : run.event.pick === 'cut' ? 'Choose a stop to cut' : run.relicOffer && run.relicOffer.length ? 'See the relics' : 'Continue'}</button>`
+    : `<div class="ev-choices">${ev.choices.map((c, i) => { const ok = canEvent(st, c), eff = eventEff(st, c);
+        return `<button class="btn ev-choice" data-act="eventPick" data-i="${i}" ${ok ? '' : 'disabled'}><b>${c.label}</b><span class="ev-lines">${lines(eff)}</span>${ok ? '' : `<small>${eff.gold < 0 ? 'Not enough chips' : 'Nothing to work on'}</small>`}</button>`; }).join('')}</div>`;
+  $('#app').innerHTML = `<div class="screen event">${runTop()}
+    <div class="floor-head"><div class="depth-name">Encounter</div><h2>${ev.title}</h2></div>
+    <section class="panel ev-panel">${ev.text.map(t => `<p>${t}</p>`).join('')}</section>${body}</div>`;
+}
+// ---------- Schools, vows, the Daily Rift, run history ----------
+function runTagsText(run) {
+  const sc = SCHOOLS.find(x => x.id === run.school) || SCHOOLS[0], nv = (run.vows || []).length;
+  return [sc.name, nv ? `${nv} vow${nv > 1 ? 's' : ''}` : '', run.strips ? 'Reel building' : '', run.daily ? 'Daily Rift' : ''].filter(Boolean).join(' · ');
+}
+function runSetupHtml() {
+  if (st.best < SCHOOLS[1].needs) return '';
+  const sc = schoolOf(st), nv = vowsOpen(st) ? st.vows.length : 0, d = st.daily && st.daily.key === dailyKey() ? st.daily : null;
+  const fresh = SCHOOLS.some(x => x.needs > 0 && schoolOpen(st, x) && !(st.seenSchools || []).includes(x.id));
+  const buildOn = prefs.reelMode === 'build';
+  return `<div class="row2 run-setup"><button class="btn ${fresh ? 'new-shop' : ''}" data-act="schools">${sc.icon} ${sc.name.replace('School of the ', '').replace('The ', '')}<small>${sc.id === 'wanderer' ? 'Wanderer' : 'Your school'} · change</small>${fresh ? '<b class="new-tag">New</b>' : ''}</button>
+    ${vowsOpen(st) ? `<button class="btn" data-act="vows">🔥 Vows<small>${nv ? `${nv} sworn · +${VOW_GOLD * nv}% chips` : 'None sworn'}</small></button>`
+      : `<button class="btn" data-act="daily">🗓️ Daily Rift<small>${d ? `Today: floor ${d.floor}` : 'New Rift today'}</small></button>`}</div>
+    <div class="${vowsOpen(st) ? 'row2 ' : ''}run-setup">${vowsOpen(st) ? `<button class="btn" data-act="daily">🗓️ Daily Rift<small>${d ? `Today: floor ${d.floor}` : 'Same Rift for all'}</small></button>` : ''}
+      <button class="btn ${vowsOpen(st) ? '' : 'wide '}${buildOn ? 'ready' : ''}" data-act="toggleBuild">🎰 ${buildOn ? 'Reel Builder' : 'Classic Reels'}<small>${buildOn ? 'Build strips · tap for classic' : 'Tap to build custom strips'}</small></button></div>`;
+}
+function schoolsModal() {
+  st.seenSchools = SCHOOLS.filter(x => schoolOpen(st, x)).map(x => x.id); save();
+  const cur = schoolOf(st).id;
+  openModal(`<h2>Choose your school</h2><p class="hint">Your school shapes your reels for the whole run. Deeper records open more.</p>
+    <div class="pick-list">${SCHOOLS.map(sc => { const open = schoolOpen(st, sc);
+      return `<button class="btn pick ${cur === sc.id ? 'on' : ''}" data-act="pickSchool" data-id="${sc.id}" ${open ? '' : 'disabled'}><span class="pk-ic">${open ? sc.icon : '🔒'}</span><span class="pk-txt"><b>${sc.name}</b><small>${open ? rich(sc.text) : `Reach floor ${sc.needs}`}</small></span>${cur === sc.id ? '<i class="pk-on">✓</i>' : ''}</button>`; }).join('')}</div>
+    <button class="btn" data-act="closeModal">Close</button>`, 'pick-modal');
+}
+function vowsModal() {
+  const n = st.vows.length;
+  openModal(`<h2>Swear a vow</h2><p class="hint">Each vow makes the Rift harder and pays for it: <b>+${VOW_GOLD}% Chip Find, +${VOW_MF}% Find and +${VOW_SCORE}% score</b>. They stack.</p>
+    <div class="pick-list">${VOWS.map(v => { const on = st.vows.includes(v.id);
+      return `<button class="btn pick ${on ? 'on' : ''}" data-act="toggleVow" data-id="${v.id}"><span class="pk-ic">${v.icon}</span><span class="pk-txt"><b>${v.name}</b><small>${rich(v.text)}</small></span>${on ? '<i class="pk-on">✓</i>' : ''}</button>`; }).join('')}</div>
+    <p class="hint center">${n ? `${n} sworn: +${VOW_GOLD * n}% Chip Find · +${VOW_MF * n}% Find · +${VOW_SCORE * n}% score` : 'No vows sworn. The Rift is as it was.'}</p>
+    <button class="btn primary" data-act="closeModal">Done</button>`, 'pick-modal');
+}
+function dailyModal() {
+  const key = dailyKey(), d = st.daily && st.daily.key === key ? st.daily : null;
+  openModal(`<h2>Daily Rift</h2><p class="hint center">${new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
+    <p>One Rift a day, the same for everyone: the same paths, foes, encounters and offers. Start from floor 1 with your own gear and see who gets deepest.</p>
+    ${d ? `<div class="chips"><span class="chip">Best floor ${d.floor}</span><span class="chip">${d.score} pts</span><span class="chip">${d.tries} ${d.tries === 1 ? 'try' : 'tries'}</span></div>` : '<p class="hint center">You haven\'t entered today.</p>'}
+    <div class="row2"><button class="btn" data-act="closeModal">Not now</button><button class="btn primary" data-act="dailyGo">${d ? 'Try again' : 'Enter'}</button></div>`, 'daily-modal');
+}
+function dailyNote(sum) {
+  const d = sum.daily; if (!d) return '';
+  return `<div class="daily-note"><b>Daily Rift</b> floor ${sum.floor} · ${sum.score.total} pts<small>Today's best: floor ${d.floor} · ${d.score} pts · ${d.tries} ${d.tries === 1 ? 'try' : 'tries'}</small></div>`;
+}
+function townTalkHtml() {
+  const L = st.last, who = (st.rescued || []).filter(id => TOWN_TALK[id]);
+  if (!L || !who.length || L.how === 'left') return '';
+  const t = TOWN_TALK[who[st.runs % who.length]], set = L.record ? t.record : L.how === 'home' ? t.home : t.fell;
+  const line = set[st.runs % set.length].replace(/\{foe\}/g, L.foe || 'The Rift').replace(/\{floor\}/g, L.floor);
+  const src = typeof SPRITE_SRC !== 'undefined' && SPRITE_SRC[t.art];
+  return `<section class="panel mech-head town-talk">${src ? `<div class="mech-portrait" style="background-image:url('${src}')"></div>` : ''}<div><h3>${t.name}</h3><p class="quote">${line}</p></div></section>`;
+}
+function historyModal() {
+  const H = st.history || [], fell = H.filter(h => h.how === 'fell');
+  const top = (arr, f) => { const m = {}; arr.forEach(x => { const k = f(x); if (k != null) m[k] = (m[k] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1])[0]; };
+  const tf = top(fell, h => h.floor), tk = top(fell, h => h.foe ? h.foe.replace(/^(The )?(Colossal|Ironhide|Frenzied|Vampiric|Barbed|Hexing|Swift) /, '$1') : null);
+  const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? `${Math.max(1, m)}m ago` : m < 1440 ? `${Math.round(m / 60)}h ago` : `${Math.round(m / 1440)}d ago`; };
+  const rows = H.map(h => { const sc = SCHOOLS.find(x => x.id === h.school) || SCHOOLS[0];
+    const what = h.how === 'home' ? 'Came home' : h.how === 'left' ? 'Abandoned' : h.foe ? `Fell to ${h.foe}` : 'Fell';
+    const tags = [sc.id !== 'wanderer' ? sc.name.replace('School of the ', '') : '', h.vows ? `${h.vows} vow${h.vows > 1 ? 's' : ''}` : '', h.build ? 'Reel building' : '', h.daily ? 'Daily' : '', h.from > 1 ? `from floor ${h.from}` : ''].filter(Boolean).join(' · ');
+    return `<li class="hist ${h.how}"><b>F${h.floor}</b><span><em>${what}</em><small>Room ${Math.min(h.room, ROOMS_PER_FLOOR + 1)} of ${ROOMS_PER_FLOOR + 1} · ${h.kills} slain · ${h.score} pts${tags ? ` · ${tags}` : ''}</small></span><i>${ago(h.t)}</i></li>`; }).join('');
+  openModal(`<h2>Run history</h2>
+    <div class="chips"><span class="chip">${H.length} run${H.length === 1 ? '' : 's'}</span><span class="chip">${H.filter(h => h.how === 'home').length} came home</span><span class="chip">${fell.length} fell</span></div>
+    ${fell.length >= 3 ? `<p class="hint">You fall most often on <b>floor ${tf[0]}</b> (${tf[1]} of ${fell.length})${tk ? `, and most often to <b>${tk[0]}</b> (${tk[1]})` : ''}.</p>` : ''}
+    <ul class="hist-list">${rows || '<li class="hint">No runs yet.</li>'}</ul>
+    <button class="btn" data-act="closeModal">Close</button>`, 'hist-modal');
 }
 function renderDoors() {
   const run = st.run;
@@ -5155,6 +5636,8 @@ function strikePreview(st) {
   const dealt = Math.max(0, dmg - (e.block || 0));
   const barbed = hasAffix(e, 'barbed') && dealt > 0 ? Math.min(Math.ceil(dealt * 0.06), Math.ceil(s.maxHp * 0.15)) : 0;
   self += barbed;
+  const ripN = spun && it.t === 'riposte' && !c.bonus ? c.reels.filter(r => r.mid === 'blade').length : 0;
+  const rip = ripN * (it.amt || 0); self += rip;
   if (s.lifesteal && dealt) heal += Math.round(dealt * s.lifesteal / 100);
   const enemyAfter = Math.max(0, e.hp - dealt), lethal = spun && enemyAfter <= 0;
   const myBlock = c.block + blk, hpAfterStrike = Math.max(0, Math.min(s.maxHp, run.hp + heal) - self);
@@ -5164,7 +5647,7 @@ function strikePreview(st) {
     inMin = Math.max(0, it.min * hits - myBlock); inMax = Math.max(0, it.max * hits - myBlock);
   }
   const healEff = Math.max(0, Math.min(s.maxHp, run.hp + heal) - run.hp), eBlockAfter = Math.max(0, (e.block || 0) - dmg);
-  return { spun, dmg, dealt, blk, heal, healEff, nrg, gold, eBlockAfter, self, barbed, enemyAfter, lethal, myBlock, hpAfterStrike, inMin, inMax,
+  return { spun, dmg, dealt, blk, heal, healEff, nrg, gold, eBlockAfter, self, barbed, rip, enemyAfter, lethal, myBlock, hpAfterStrike, inMin, inMax,
     hpMin: Math.max(0, hpAfterStrike - inMax), hpMax: Math.max(0, hpAfterStrike - inMin), crit: s.crit };
 }
 // A health bar with projected changes painted on top: loss (striped) and gain (green).
@@ -5200,15 +5683,21 @@ function statDeltaHtml(item) {
 }
 function intentPod(e, pv) {
   const it = e.intent, t = intentText(it), rng = (a, b) => a === b ? `${a}` : `${a}‒${b}`;
-  const kind = { atk: 'atk', multi: 'atk', block: 'def', buff: 'buff', curse: 'hex', drain: 'hex', heal: 'heal' }[it.t] || 'atk';
+  const kind = { atk: 'atk', multi: 'atk', block: 'def', buff: 'buff', curse: 'hex', drain: 'hex', heal: 'heal', riposte: 'rip', charge: 'wind', stun: 'stun' }[it.t] || 'atk';
   const hits = it.hits || 1, str = e.str || 0;
   let big, sub, danger = false;
   if (pv.lethal) { big = 'Lethal'; sub = 'Your strike kills it'; }
   else if (kind === 'atk') {
     big = pv.inMax === 0 ? 'Blocked' : `${rng(pv.inMin, pv.inMax)} dmg`;
     sub = `${hits > 1 ? `${hits} hits · ` : ''}you drop to ${rng(pv.hpMin, pv.hpMax)}`;
+    if (it.charged) sub = `Heavy blow · ${sub}`;
     if (pv.hpMax <= 0) { danger = true; sub = 'Will kill you'; } else if (pv.hpMin <= 0) { danger = true; sub = 'Can kill you'; }
-  } else if (kind === 'def') { big = `+${it.amt} block`; sub = `Absorbs your next ${it.amt} dmg`; }
+  }
+  else if (kind === 'rip') { const nb = pv.spun ? st.run.combat.reels.filter(r => r.mid === 'blade').length : 0; big = 'Riposte'; danger = nb > 0;
+    sub = nb ? `Your ${nb} ⚔️ will cut you for ${nb * it.amt}` : pv.spun ? 'No ⚔️ on your line · safe' : `Each ⚔️ you strike with cuts you for ${it.amt}`; }
+  else if (kind === 'wind') { const left = Math.max(0, it.need - (st.run.combat.turnDealt || 0) - (pv.spun ? pv.dealt : 0));
+    big = left ? 'Winding up' : 'Broken'; sub = left ? `Deal ${left}${pv.spun ? ' more' : ''} dmg now, or it hits for ${rng(it.big.min, it.big.max)}` : 'Your strike staggers it'; }
+  else if (kind === 'stun') { big = 'Staggered'; sub = 'It loses this turn'; } else if (kind === 'def') { big = `+${it.amt} block`; sub = `Absorbs your next ${it.amt} dmg`; }
   else if (kind === 'buff') { big = `+${it.amt} dmg`; sub = `Its hits grow by ${it.amt}`; }
   else if (it.t === 'drain') { const lose = Math.min(2, st.run.combat.energy + (pv.nrg || 0)); big = `−${lose} ⚡`; sub = lose ? `You lose ${lose} energy` : 'Nothing to drain'; }
   else if (kind === 'hex') { big = 'Curse'; sub = 'A skull joins your reels'; }
@@ -5230,11 +5719,11 @@ function renderCombat() {
   let result = '';
   const bm = c.bonus ? BONUS_MODES.find(m => m.id === c.bonus.mode) : null;
   if (c.phase === 'bonus') result = `<div class="res-hint">${bm.text}</div>`;
-  else if (c.phase === 'ready') result = `<div class="res-hint">Only the middle line pays.</div>`;
+  else if (c.phase === 'ready') result = `<div class="res-hint">${useLever() ? 'Pull the lever — only the middle line pays.' : 'Ready on the payline.'}</div>`;
   else if (c.phase === 'spun') {
     const p = scoreLine(st);
     const pv0 = strikePreview(st);
-    result = `<div class="lockin">${pv0.dmg ? `<span class="li dmg ${pv0.dealt ? '' : 'zero'}">${glyph('blade')} <b>${pv0.dealt}</b> dmg${pv0.dmg > pv0.dealt ? `<i>${pv0.dmg - pv0.dealt} blocked</i>` : ''}</span>` : `<span class="li zero">${glyph('blade')} <b>0</b> dmg</span>`}${pv0.blk ? `<span class="li blk">${glyph('ward')} <b>+${pv0.blk}</b> block</span>` : ''}${pv0.heal ? `<span class="li heal ${pv0.healEff ? '' : 'wasted'}">${glyph('heart')} <b>+${pv0.healEff}</b>${pv0.heal > pv0.healEff ? `<i><s>${pv0.heal - pv0.healEff}</s> wasted</i>` : ''}</span>` : ''}${pv0.nrg ? `<span class="li nrg">${glyph('volt')} <b>+${pv0.nrg}</b></span>` : ''}${pv0.gold ? `<span class="li gold">🪙 <b>+${pv0.gold}</b></span>` : ''}${pv0.self ? `<span class="li self">${pv0.self === pv0.barbed ? '🌵' : glyph('void')} <b>−${pv0.self}</b><i>${pv0.barbed && pv0.self === pv0.barbed ? 'barbed' : pv0.barbed ? 'skulls + barbed' : 'skulls'}</i></span>` : ''}${pv0.crit && pv0.dmg ? `<span class="li crit">${pv0.crit}% crit</span>` : ''}</div><div class="parts" hidden>${partsHtml(p)}</div>${p.jackpot ? '<div class="tag jack">Jackpot line!</div>' : ''}
+    result = `<div class="lockin">${pv0.dmg ? `<span class="li dmg ${pv0.dealt ? '' : 'zero'}">${glyph('blade')} <b>${pv0.dealt}</b> dmg${pv0.dmg > pv0.dealt ? `<i>${pv0.dmg - pv0.dealt} blocked</i>` : ''}</span>` : `<span class="li zero">${glyph('blade')} <b>0</b> dmg</span>`}${pv0.blk ? `<span class="li blk">${glyph('ward')} <b>+${pv0.blk}</b> block</span>` : ''}${pv0.heal ? `<span class="li heal ${pv0.healEff ? '' : 'wasted'}">${glyph('heart')} <b>+${pv0.healEff}</b>${pv0.heal > pv0.healEff ? `<i><s>${pv0.heal - pv0.healEff}</s> wasted</i>` : ''}</span>` : ''}${pv0.nrg ? `<span class="li nrg">${glyph('volt')} <b>+${pv0.nrg}</b></span>` : ''}${pv0.gold ? `<span class="li gold">🪙 <b>+${pv0.gold}</b></span>` : ''}${pv0.self ? `<span class="li self">${pv0.self === pv0.barbed ? '🌵' : glyph('void')} <b>−${pv0.self}</b><i>${pv0.rip ? (pv0.self === pv0.rip ? 'riposte' : 'riposte + more') : pv0.barbed && pv0.self === pv0.barbed ? 'barbed' : pv0.barbed ? 'skulls + barbed' : 'skulls'}</i></span>` : ''}${pv0.crit && pv0.dmg ? `<span class="li crit">${pv0.crit}% crit</span>` : ''}</div><div class="parts" hidden>${partsHtml(p)}</div>${p.jackpot ? '<div class="tag jack">Jackpot line!</div>' : ''}
       <div class="res-hint">Tap reels to hold them, then respin or strike.</div>`;
   } else if (c.last) {
     result = `${c.last.jackpot ? '<div class="banner jack">JACKPOT</div>' : ''}${c.last.crit ? `<div class="banner crit">${ui.critPending ? 'Critical!' : c.last.critSpin.shattered ? 'Critical shattered' : `Critical +${c.last.critDmg}`}</div>` : ''}<div class="parts">${partsHtml(c.last)}${c.last.streakMult > 1 ? `<span class="part streak">🔥 ×${c.last.streakMult.toFixed(2)} streak</span>` : ''}</div>`;
@@ -5293,7 +5782,7 @@ function renderMerchant() {
   const run = st.run, m = run.merchant;
   const full = run.sigils.length >= maxRelics(st);
   $('#app').innerHTML = `<div class="screen merchant">${runTop()}
-    <div class="floor-head"><h2>The Rift Merchant</h2><p>“Charms to bend fortune, traveller. Fair prices, mostly.”</p></div>
+    <div class="floor-head"><h2>The Rift Broker</h2><p>“Charms, tonics, and quiet favors. Everything in Hikari-chō has a price.”</p></div>
     <div class="shop">${m.offers.map((o, i) => { const sg = SIGILS.find(x => x.id === o.id);
       return `<div class="offer r${sg.r} ${o.sold ? 'sold' : ''}"><span class="sigil big r${sg.r}">${sg.icon}</span>
         <div class="offer-txt"><b>${sg.name}</b><em class="tier" style="color:${RELIC_TIERS[sg.r].color}">${RELIC_TIERS[sg.r].name}</em><small>${rich(sg.text)}</small></div>
@@ -5323,7 +5812,7 @@ function relicCard(id, act, extra = '') {
 function renderRelics() {
   const run = st.run, full = run.sigils.length >= maxRelics(st);
   $('#app').innerHTML = `<div class="screen relics">${runTop()}
-    <div class="floor-head">${run.room === 0 && !run.kills ? `<h2>${run.floor > 1 ? 'The Waystone’s Gift' : 'Heirloom'}</h2><p>Something to carry with you. Choose one.</p>` : `<h2>A Guardian's Hoard</h2><p>Three relics hum in the ash. You may carry one.</p>`}</div>
+    <div class="floor-head">${run.room === 0 && !run.kills ? `<h2>${run.floor > 1 ? 'The Waystone’s Gift' : 'Heirloom'}</h2><p>One charm for the stair ahead. Choose carefully.</p>` : `<h2>Guardian's Spoils</h2><p>Three relics hum beside the fallen guardian. Take one.</p>`}</div>
     <div class="shop">${run.relicOffer.map(id => relicCard(id, 'pickRelic')).join('')}</div>
     ${full ? '<p class="hint center">Your relic slots are full: taking one means giving one up.</p>' : ''}${depthHint()}
     <div class="actions"><button class="btn ghost" data-act="skipRelic">Leave them</button></div></div>`;
@@ -5338,9 +5827,9 @@ function relicSwapModal(id) {
 function renderRest() {
   const s = calcStats(st);
   $('#app').innerHTML = `<div class="screen rest">${runTop()}
-    <div class="floor-head"><h2>Campfire</h2><p>Embers crackle. The Rift hums somewhere below.</p></div>
+    <div class="floor-head"><h2>Shrine Brazier</h2><p>Charcoal glows in an iron bowl. Neon rain hisses on the eaves above.</p></div>
     <div class="door-list deal">
-      <button class="door card red door-rest ${st.run.hp >= s.maxHp ? 'wasted' : ''}" data-act="rest" style="--i:0"><span class="pip tl">3<i>♥︎</i></span><span class="pip br">3<i>♥︎</i></span><span class="door-icon">🔥</span><span><b>Rest</b><small>${(() => { const h = Math.round(s.maxHp * 0.35), eff = Math.min(h, s.maxHp - st.run.hp); return eff >= h ? `Heal ${h} HP` : eff ? `Heal ${eff} HP<br><span class="waste"><s>${h - eff}</s> wasted</span>` : `Already at full HP<br><span class="waste"><s>${h}</s> wasted</span>`; })()}</small></span></button>
+      <button class="door card red door-rest ${st.run.hp >= s.maxHp ? 'wasted' : ''}" data-act="rest" style="--i:0"><span class="pip tl">3<i>♥︎</i></span><span class="pip br">3<i>♥︎</i></span><span class="door-icon">🔥</span><span><b>Rest</b><small>${(() => { const h = restHeal(st), eff = Math.min(h, s.maxHp - st.run.hp); return eff >= h ? `Heal ${h} HP` : eff ? `Heal ${eff} HP<br><span class="waste"><s>${h - eff}</s> wasted</span>` : `Already at full HP<br><span class="waste"><s>${h}</s> wasted</span>`; })()}</small></span></button>
       <button class="door card door-scavenge" data-act="scavenge" style="--i:1"><span class="pip tl">5<i>♣︎</i></span><span class="pip br">5<i>♣︎</i></span><span class="door-icon">🔦</span><span><b>Scavenge</b><small>65% find loot<br><span class="risk">35% ambush</span></small></span></button>
       ${st.run.strips ? `<button class="door card door-tune" data-act="restTune" style="--i:2"><span class="pip tl">7<i>♦︎</i></span><span class="pip br">7<i>♦︎</i></span><span class="door-icon">🔧</span><span><b>Retune</b><small>One stop pays +${STOP_UP_PAY * 100}%</small></span></button>` : ''}
     </div></div>`;
@@ -5349,7 +5838,7 @@ function renderRest() {
 function renderCleared() {
   const run = st.run;
   $('#app').innerHTML = `<div class="screen cleared">${runTop()}
-    <div class="floor-head"><h2>Floor ${run.floor} cleared</h2><p>A lift-stone glows: a way home. The stairs keep going down.</p></div>
+    <div class="floor-head"><h2>Floor ${run.floor} cleared</h2><p>A return gate hums with cyan light—your way back to Hikari-chō. Deeper stairs vanish into mist.</p></div>
     <section class="panel run-sum"><h3>This run</h3>
       <div class="sum-grid"><div><b>${run.floor - (run.startFloor || 1) + 1}</b><small>Floors</small></div><div><b>${run.kills || 0}</b><small>Foes down</small></div><div><b>${run.floor > st.best ? 'NEW' : st.best}</b><small>Record</small></div></div></section>
     <section class="panel"><h3>Carrying</h3>
@@ -5658,6 +6147,8 @@ async function strikeEffects(res) {
   if (res.chalice) floatText(playerEl, `🍷 +${res.chalice} 🛡️`, 'blk');
   if (res.starforge) toast('💫 Starforge: the jackpot tears the Rift open', 'good');
   if (res.barbed) floatText(playerEl, `-${res.barbed} 🌵`, 'dmg');
+  if (res.riposte) { Sfx.hurt(); floatText(playerEl, `-${res.riposte} riposte`, 'dmg'); playerEl && playerEl.classList.add('hurt'); }
+  if (tier.n === 3 || tier.n === 4) { shake(); if (tier.n === 4) flash('#ffffff'); }
   if (res.phoenix) phoenixFx();
   await wait(res.showCrit ? 550 : res.jackpot ? 1400 : tier.n >= 2 || res.scatters >= 3 ? 1050 : 850);
   if (res.showCrit) await critSpin(res);
@@ -5670,6 +6161,7 @@ async function doStrike() {
   { const sc = document.querySelector('.screen.combat'); if (sc) sc.classList.add('resolving'); }
   const res = resolveSpin(st); save();
   await strikeEffects(res);
+  if (c.kind === 'boss' && !c.taunted && c.enemy.hp > 0 && c.enemy.hp <= c.enemy.maxHp / 2 && BOSS_TAUNTS[c.enemy.id]) { c.taunted = true; save(); foeSay(BOSS_TAUNTS[c.enemy.id]); await wait(1500); }
   if (c.enemy.hp <= 0) return victory();
   if (run.hp <= 0) return defeat();
   if (res.bonusTrigger) return openBonus(res.bonusTrigger);
@@ -5769,8 +6261,8 @@ async function enemyPhase() {
     if (ev.phoenix) { phoenixFx(); await wait(500); }
     if (ev.thorns) floatText($('#enemyFig') || $('#enemy'), `-${ev.thorns} thorns`, 'dmg');
   } else {
-    const txt = { frozen: '≋ Held in Stillwater', block: '🛡️ Guards', buff: '💪 Grows stronger', curse: '💀 Curses your reels', drain: '🔻 Drains energy', heal: '💚 Mends' }[ev.t];
-    if (ev.t === 'curse') Sfx.fail(); else if (ev.t === 'heal') Sfx.heal(); else Sfx.block();
+    const txt = { frozen: '≋ Held in Stillwater', block: '🛡️ Guards', buff: '💪 Grows stronger', curse: '💀 Curses your reels', drain: '🔻 Drains energy', heal: '💚 Mends', riposte: '🤺 Lowers its guard', charge: '💢 The blow is coming', broken: '😵 Staggered! You broke its wind-up', stun: '😵 Reeling' }[ev.t];
+    if (ev.t === 'curse' || ev.t === 'charge') Sfx.fail(); else if (ev.t === 'heal') Sfx.heal(); else if (ev.t === 'broken') Sfx.win(2); else Sfx.block();
     floatText($('#enemyFig') || $('#enemy'), txt, 'info');
     // Animate on the pre-action numbers, then reveal the result.
     await FX.enemyAction(ev.t);
@@ -5785,10 +6277,18 @@ async function enemyPhase() {
 }
 function phoenixFx() {
   Sfx.awaken ? Sfx.awaken() : Sfx.heal(); flash('#ffb46b');
-  const p = $('#player'); if (p) { floatText(p, '🪶 Phoenix Plume burns', 'heal'); FX.playerHeal(p); }
-  toast('The Phoenix Plume burns away. You rise again.', 'good');
+  const p = $('#player'); if (p) { floatText(p, '🪶 Paper Crane burns', 'heal'); FX.playerHeal(p); }
+  toast('The Paper Crane catches fire—and holds you upright.', 'good');
+}
+// A line of speech over the foe.
+function foeSay(text, ms = 2600) {
+  const host = document.querySelector('.arena') || document.querySelector('.screen.combat'); if (!host || !text) return;
+  document.querySelectorAll('.foe-say').forEach(x => x.remove());
+  const b = document.createElement('div'); b.className = 'foe-say'; b.textContent = `“${text}”`;
+  host.appendChild(b); setTimeout(() => b.classList.add('out'), ms - 350); setTimeout(() => b.remove(), ms);
 }
 async function victory() {
+  if (st.run.combat.kind === 'boss' && BOSS_FALLS[st.run.combat.enemy.id] && $('#enemyFig')) { foeSay(BOSS_FALLS[st.run.combat.enemy.id], 1700); await wait(1250); }
   if ($('#enemyFig')) { Sfx.win(2); await FX.death(); }
   const run = st.run, kind = run.combat.kind;
   if (storeBonus(st)) setTimeout(() => toast('The Rift stays open. Your bonus carries to the next fight.', 'good'), 400);
@@ -5822,15 +6322,15 @@ function lostChips(sum) {
 }
 function defeat(quit) {
   Sfx.death();
-  const sum = die(st);
+  const sum = die(st, quit);
   ui.busy = false; ui.view = 'town'; save(); render();
   openModal(`<h2>${quit ? `You left the Rift on floor ${sum.floor}` : `You fell on floor ${sum.floor}`}</h2>
     <p>${sum.gold - sum.goldKept || sum.scrap || sum.items.length ? 'The Rift keeps what you carried.' : 'You carried nothing the Rift could keep.'}</p>
     ${lostChips(sum)}
     ${sum.items.length ? `<div class="equip-list lost">${sum.items.map(i => itemRow(i, 'noop')).join('')}</div>` : ''}
-    ${sum.essenceKept || sum.goldKept || sum.saved ? `<p>But some of it found its way home:</p><div class="chips">${sum.essenceKept ? `<span class="chip">💠 +${sum.essenceKept}</span>` : ''}${sum.goldKept ? `<span class="chip">🪙 +${sum.goldKept}</span>` : ''}</div>${sum.saved ? `<p class="hint">🧷 Sewn into your pockets:</p><div class="equip-list">${itemRow(sum.saved, 'noop')}</div>` : ''}` : ''}
-    <p class="hint">Your equipped gear came home with you.</p>
-    ${scoreHtml(sum.score)}
+    ${sum.essenceKept || sum.goldKept || sum.saved ? `<p>Not everything stayed down there:</p><div class="chips">${sum.essenceKept ? `<span class="chip">💠 +${sum.essenceKept}</span>` : ''}${sum.goldKept ? `<span class="chip">🪙 +${sum.goldKept}</span>` : ''}</div>${sum.saved ? `<p class="hint">🧷 Sewn into your lining:</p><div class="equip-list">${itemRow(sum.saved, 'noop')}</div>` : ''}` : ''}
+    <p class="hint">Your equipped gear always comes back upstairs.</p>
+    ${dailyNote(sum)}${scoreHtml(sum.score)}
     <button class="btn primary" data-act="closeModal">Back to town</button>`, 'summary');
 }
 
@@ -5880,26 +6380,25 @@ function spinBtnFire() {
 function settingsModal() {
   openModal(`<h2>Settings</h2><div class="menu pause-menu">
     <div class="set-row"><span><b>Spin control</b><small>${useLever() ? 'Pull the lever down to spin.' : 'Tap a button to spin.'}</small></span>
-      <div class="seg"><button class="${useLever() ? '' : 'on'}" data-act="setSpin" data-v="button">Button</button><button class="${useLever() ? 'on' : ''}" data-act="setSpin" data-v="lever">Lever β</button></div></div>
-    <div class="set-row"><span><b>Reels</b><small>${prefs.reelMode === 'build' ? 'Build your reels during a run: add, retune and cut stops. Starts with your next run.' : 'Classic odds on every reel.'}</small></span>
-      <div class="seg"><button class="${prefs.reelMode === 'build' ? '' : 'on'}" data-act="setReels" data-v="classic">Classic</button><button class="${prefs.reelMode === 'build' ? 'on' : ''}" data-act="setReels" data-v="build">Build β</button></div></div>
-    <div class="set-row"><span><b>Sound</b><small>Music and effects.</small></span>
+      <div class="seg"><button class="${useLever() ? '' : 'on'}" data-act="setSpin" data-v="button">Button</button><button class="${useLever() ? 'on' : ''}" data-act="setSpin" data-v="lever">Lever</button></div></div>
+    <div class="set-row"><span><b>Reels</b><small>${prefs.reelMode === 'build' ? 'Reel Builder: add, tune, and cut physical stops during each run. Applies to your next run.' : 'Classic weighted odds on every reel.'}</small></span>
+      <div class="seg"><button class="${prefs.reelMode === 'build' ? '' : 'on'}" data-act="setReels" data-v="classic">Classic</button><button class="${prefs.reelMode === 'build' ? 'on' : ''}" data-act="setReels" data-v="build">Builder</button></div></div>
+    <div class="set-row"><span><b>Sound</b><small>Synth effects and ambient parlor drone.</small></span>
       <div class="seg"><button class="${st.muted ? '' : 'on'}" data-act="setSound" data-v="on">On</button><button class="${st.muted ? 'on' : ''}" data-act="setSound" data-v="off">Off</button></div></div>
     <button class="btn primary" data-act="closeModal">Done</button></div>`, 'menu-modal');
 }
 
 // ---------- Tutorial coach marks ----------
-// A new hero learns by doing: one bubble at a time points at the next thing to try. Each tip shows once,
-// and clears itself the moment you take any action.
+// A new ronin learns by doing: one bubble at a time points at the next thing to try.
 const COACH = [
   { id: 'door', when: () => st.run && st.run.screen === 'doors' && st.best < 2 && st.run.floor === 1 && st.run.room === 0, target: '.door-list', text: 'Pick a door. <b>Battles</b> drop chips and gear.' },
   { id: 'spin', when: c => c && c.phase === 'ready' && !c.bonus, target: '.spin-btn', text: 'Tap to <b>spin the reels</b>!' },
-  { id: 'skull', when: c => c && c.phase === 'spun' && c.reels.some(r => r.mid === 'void'), target: '.reels', text: '💀 <b>Skulls</b> on the middle row hurt <b>you</b>.' },
-  { id: 'strike', when: c => c && c.phase === 'spun', target: '[data-act=strike]', text: 'Only the <b>middle row</b> counts: ⚔ hits, 🛡 blocks, ❤ heals. Tap <b>Strike</b>!' },
-  { id: 'intent', when: c => c && c.phase === 'ready' && c.turn >= 2 && !c.bonus, target: '.intent-pod', below: true, text: 'Your foe shows its <b>next move</b>. 🛡 on your line blocks it.' },
-  { id: 'rift', when: c => c && (c.phase === 'spun' || c.phase === 'ready') && c.reels.some(r => [r.above, r.mid, r.below].includes('rift')), target: '.reels', text: '🌀 <b>Three portals</b> anywhere opens a free-spin bonus.' },
+  { id: 'skull', when: c => c && c.phase === 'spun' && c.reels.some(r => r.mid === 'void'), target: '.reels', text: '💀 <b>Skulls</b> on the middle row cut <b>you</b>.' },
+  { id: 'strike', when: c => c && c.phase === 'spun', target: '[data-act=strike]', text: 'Only the <b>middle row</b> pays: ⚔️ hits, 🛡️ blocks, ❤️ heals. Tap <b>Strike</b>!' },
+  { id: 'intent', when: c => c && c.phase === 'ready' && c.turn >= 2 && !c.bonus, target: '.intent-pod', below: true, text: 'Your foe shows its <b>next move</b>. 🛡️ on your line blocks it.' },
+  { id: 'rift', when: c => c && (c.phase === 'spun' || c.phase === 'ready') && c.reels.some(r => [r.above, r.mid, r.below].includes('rift')), target: '.reels', text: '🌀 <b>Three portals</b> anywhere open a free-spin bonus.' },
   { id: 'hold', when: c => c && c.phase === 'spun' && st.run.kills >= 1 && c.energy >= 1, target: '.reels', text: 'Tap a reel to <b>hold</b> it, then <b>Respin</b> (⚡1) to reroll the rest.' },
-  { id: 'home', when: () => st.run && st.run.screen === 'cleared', target: '[data-act=extract]', text: '<b>Go home</b> to keep your loot, or keep going. Fall, and the bag is lost.' },
+  { id: 'home', when: () => st.run && st.run.screen === 'cleared', target: '[data-act=extract]', text: '<b>Return to town</b> to bank your haul, or descend deeper. Fall, and your bag stays behind.' },
 ];
 function coach() {
   document.querySelectorAll('.coach').forEach(x => x.remove());
@@ -5911,11 +6410,15 @@ function coach() {
   if (!tip) { if (COACH.every(t => st.tut[t.id])) { st.tut.done = true; save(); } return; }
   const el = document.querySelector(tip.target), r = el.getBoundingClientRect();
   el.classList.add('coach-target');
-  const b = document.createElement('div'); b.className = 'coach' + (tip.below ? ' below' : ''); b.innerHTML = `<span>${tip.text}</span>`;
+  const b = document.createElement('div'); b.className = 'coach' + (tip.below ? ' below' : ''); b.innerHTML = `<span>${glyphs(tip.text)}</span>`;
   b.addEventListener('click', e => { e.stopPropagation(); st.tut[tip.id] = true; save(); coach(); });
   document.body.appendChild(b);
-  const w = b.offsetWidth, cx = Math.max(w / 2 + 10, Math.min(innerWidth - w / 2 - 10, r.left + r.width / 2));
-  b.style.left = cx + 'px'; b.style.setProperty('--ax', (r.left + r.width / 2 - (cx - w / 2)) + 'px');
+  const w = Math.min(b.offsetWidth, Math.min(300, innerWidth - 20));
+  const left = Math.max(10, Math.min(innerWidth - w - 10, Math.round(r.left + r.width / 2 - w / 2)));
+  b.style.width = w + 'px';
+  b.style.left = left + 'px';
+  const ax = Math.max(22, Math.min(w - 22, Math.round(r.left + r.width / 2 - left)));
+  b.style.setProperty('--ax', ax + 'px');
   if (tip.below) b.style.top = (r.bottom + 12) + 'px'; else b.style.bottom = (innerHeight - r.top + 12) + 'px';
   ui.coachShown = tip.id;
 }
@@ -5939,7 +6442,7 @@ function renderTitle() {
   let body;
   if (!mode) {
     body = `<div class="title-menu">
-      ${canContinue ? `<button class="btn primary big" data-act="titleContinue">Continue<small>Hero ${cur} · ${slotLine(curInfo)}</small></button>` : ''}
+      ${canContinue ? `<button class="btn primary big" data-act="titleContinue">Continue<small>Ronin ${cur} · ${slotLine(curInfo)}</small></button>` : ''}
       <button class="btn ${canContinue ? '' : 'primary big'}" data-act="titleNew">New game</button>
       ${any ? '<button class="btn" data-act="titleMode" data-m="load">Load game</button>' : ''}
       <div class="row2"><button class="btn" data-act="saves">💾 Save codes</button><button class="btn" data-act="help">📖 How to play</button></div>
@@ -5952,16 +6455,16 @@ function renderTitle() {
       const btn = isNew
         ? `<button class="btn small ${used ? (confirm ? 'danger' : 'ghost') : 'primary'}" data-act="titlePick" data-n="${n}">${used ? (confirm ? 'Erase and start?' : 'Overwrite') : 'Start here'}</button>`
         : `<button class="btn small primary" data-act="titlePick" data-n="${n}" ${used ? '' : 'disabled'}>${sm && sm.floor ? 'Resume' : 'Load'}</button>`;
-      return `<div class="slot-card ${used ? '' : 'empty'}"><div class="slot-txt"><b>Hero ${n}</b><small>${slotLine(sm)}</small></div><div class="slot-btns">${btn}</div></div>`;
+      return `<div class="slot-card ${used ? '' : 'empty'}"><div class="slot-txt"><b>Ronin ${n}</b><small>${slotLine(sm)}</small></div><div class="slot-btns">${btn}</div></div>`;
     }).join('');
-    body = `<div class="title-menu"><h2 class="title-h">${isNew ? 'Choose a slot for your new hero' : 'Load a hero'}</h2>
+    body = `<div class="title-menu"><h2 class="title-h">${isNew ? 'Choose a slot for your new ronin' : 'Load a save'}</h2>
       <div class="slot-list">${cards}</div>
-      ${isNew && infos.some(x => slotUsed(x)) ? '<p class="hint center">Overwriting erases that hero for good. Copy a save code first if you want a backup.</p>' : ''}
+      ${isNew && infos.some(x => slotUsed(x)) ? '<p class="hint center">Overwriting erases that file for good. Copy a save code first if you want a backup.</p>' : ''}
       <button class="btn ghost" data-act="titleMode" data-m="">‹ Back</button></div>`;
   }
   $('#app').innerHTML = `<div class="screen title-screen">
     <div class="logo"><div class="logo-reels">${['blade', 'wild', 'gem'].map(k => `<span class="sym logo-badge">${symArt(k)}</span>`).join('')}</div>
-      <h1 class="neon-sign">Reel<span>forge</span></h1><p class="title-tag">Spin. Strike. Pay off the family debt.</p></div>
+      <h1 class="neon-sign">Reel<span>forge</span></h1><p class="title-tag">Spin. Strike. Win back your name.</p></div>
     ${body}
     <p class="hint center title-build">${window.BUILD ? `Build ${window.BUILD}` : ''}</p></div>`;
 }
@@ -5970,11 +6473,12 @@ function leaveTitle() { ui.title = false; ui.titleMode = null; ui.confirm = null
 function menuModal() {
   const run = st.run, confirmQuit = ui.confirm === 'abandon';
   openModal(`<h2>${run ? 'Paused' : 'Menu'}</h2>
-    ${run ? `<p class="hint center">Floor ${run.floor} · ❤️ ${Math.max(0, run.hp)} · 🪙 ${run.gold} carried${run.bag.length ? ` · ${run.bag.length} in bag` : ''}</p>` : ''}
+    ${run ? `<p class="hint center">Floor ${run.floor} · ❤️ ${Math.max(0, run.hp)} · 🪙 ${run.gold} carried${run.bag.length ? ` · ${run.bag.length} in bag` : ''}<br>${runTagsText(run)}</p>` : ''}
     <div class="menu pause-menu">
       <button class="btn primary" data-act="closeModal">Resume</button>
       <button class="btn" data-act="help">📖 How to play</button>
       ${run ? '' : '<button class="btn" data-act="chronicle">📜 The Chronicle</button>'}
+      ${(st.history || []).length ? '<button class="btn" data-act="history">📊 Run history</button>' : ''}
       <button class="btn" data-act="saves">💾 Saves and save codes</button>
       <button class="btn" data-act="settings">⚙️ Settings</button>
       <button class="btn" data-act="toTitle">🏠 ${run ? 'Save and quit to main menu' : 'Main menu'}</button>
@@ -5984,7 +6488,7 @@ function menuModal() {
 }
 
 // ---------- story: prologue, chapter cards, zone titles, guardian intros ----------
-const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 function storyShow(panels) {
   return new Promise(res => {
     const o = document.createElement('div'); o.className = 'story'; document.body.appendChild(o);
@@ -6059,7 +6563,10 @@ async function arrive(prevBand, opts = {}) {
 }
 function bossIntro(e) {
   return new Promise(res => {
-    const lines = BOSS_LINES[e.id] || [''], line = lines[Math.floor(Math.random() * lines.length)];
+    const lines = BOSS_LINES[e.id] || [''];
+    const line = e.floor === 20 ? BOSS_LINE_FLOOR20
+      : (e.floor >= 10 && BOSS_LINES_DEEP[e.id]) ? BOSS_LINES_DEEP[e.id]
+      : lines[Math.floor(Math.random() * lines.length)];
     const src = typeof SPRITE_SRC !== 'undefined' && SPRITE_SRC[e.id];
     const o = document.createElement('div'); o.className = 'boss-intro';
     o.innerHTML = `<div class="bi-band"></div>${src ? `<img class="bi-art" src="${src}" alt="">` : ''}
@@ -6143,10 +6650,10 @@ function rackModal(mode = 'view', x = null) {
     const inner = `<div class="rr-head"><b>Reel ${i + 1}</b><small>${L} stops</small><span class="rr-sum">${sum(e.stops)}</span>${add}</div><div class="rr-stops">${own}${gear}</div>`;
     return mode === 'add' ? `<button class="rack-reel pickable" data-act="stopAdd" data-i="${i}" data-x="${x}">${inner}</button>` : `<div class="rack-reel">${inner}</div>`;
   }).join('');
-  const head = { view: ['Your reels', 'Each spin lands every reel on one of its stops; its neighbours show above and below.'],
+  const head = { view: ['Your reels', 'Each spin lands every reel on one of its stops; its neighbors show above and below.'],
     add: [`Add ${x ? stopName(x) : 'a stop'} to which reel?`, 'Matches count across reels, so a symbol is strongest when every reel has plenty of it.'],
     tune: ['Retune a stop', `Tap a stop. A tuned stop pays +${STOP_UP_PAY * 100}% whenever it lands on the line.`],
-    cut: [`Cut a stop · 🪙${st.run ? cutPrice(st) : 0}`, `Tap a stop to remove it for good. A reel keeps at least ${STRIP_MIN}.`] }[mode];
+    cut: [st.run && st.run.screen === 'event' ? 'Cut a stop · free' : `Cut a stop · 🪙${st.run ? cutPrice(st) : 0}`, `Tap a stop to remove it for good. A reel keeps at least ${STRIP_MIN}.`] }[mode];
   openModal(`<h2>${head[0]}</h2><p class="hint">${head[1]}</p><div class="rack">${rows}</div>
     <p class="hint rack-key">${stopChip({ sym: 'blade', up: true })} tuned · ${stopChip({ sym: 'void', tag: 'c' })} jammed by a foe · ${stopChip({ sym: 'blade', tag: 'g' })} from gear and relics${rows.includes('sealed') ? ` · ${stopChip({ sym: 'void', sealed: true })} sealed by luck` : ''}</p>
     ${mode === 'view' ? '<div class="row2"><button class="btn" data-act="odds">Odds table</button><button class="btn" data-act="closeModal">Close</button></div>' : '<button class="btn" data-act="closeModal">Cancel</button>'}`, 'rack-modal');
@@ -6187,12 +6694,12 @@ function helpModal() {
       ${sec(glyph('blade'), 'Spin and strike', 'Only the middle line counts, and matches multiply. Tap reels to <b>hold</b> them, spend ⚡ to <b>respin</b> the rest, then <b>Strike</b>.')}
       ${sec(iconHtml('crit'), 'Read the foe', 'The sign above its head is its next move and what it will do to you after your strike. Your health bar shows where you would end up.')}
       ${sec(glyph('rift'), 'Rift and crits', 'Strike with 3+ rift portals in view for free bonus spins. A crit spins the reels again for bonus damage, unless that spin shatters.')}
-      ${sec(iconHtml('purse'), 'Relics', 'Buy them from merchants and claim them from guardians. A relic flashes when it does something. They last one run; rarer ones surface deeper.')}
+      ${sec(iconHtml('purse'), 'Relics', 'Buy them from brokers and claim them from guardians. A relic flashes when it fires. They last one run; rarer tiers surface deeper.')}
       ${sec(iconHtml('star'), 'Plan your route', 'The floor map shows every room ahead and the paths between them. Tap a glowing room or a card to go there.')}
       ${sec(iconHtml('bag'), 'Loot and home', 'Your bag is lost if you fall; equipped gear is safe. ▲ marks gear that beats what you wear. Underlined words explain themselves when tapped.')}
       ${sec(iconHtml('horns'), 'Corruption', 'From floor 4, foes carry corruptions. Tap one to see it. They hit harder and drop richer loot and 💠 essence.')}
       ${sec(iconHtml('vortex'), 'The Abyss', 'From floor 10, foes climb steeply and need your best gear and relics. They pay for it: more chips, rarer loot and the only Mythic drops. Tap the line under the floor name for the odds.')}
-      ${sec(iconHtml('forge'), 'The Lab and Starchart', 'Upgrade gear and level up the Lab for more reels. Spend 💠 essence on permanent boons.')}
+      ${sec(iconHtml('forge'), 'The Forge and Starchart', 'Temper gear and upgrade Kesh\'s Forge for extra reels. Bring 💠 essence to Hoshi for permanent star boons.')}
     </div>
     <div class="sheet-foot"><button class="btn primary" data-act="closeModal">Got it</button></div>`, 'help-modal');
 }
@@ -6209,9 +6716,9 @@ function keshQuote() {
   const left = unknownEchoes(st);
   if (st.smith >= 4 && left.length && knownEchoes(st).length < ECHOES.length) {
     const e = left[(st.runs + st.smith) % left.length];
-    return `“Old engineers whispered of Echoes, powers the Rift teaches the worthy. One rumour goes: <b>${e.riddle}</b>”`;
+    return `“Old smiths spoke of Echoes—tricks the Rift burns straight into your hands. One rumor goes: <b>${e.riddle}</b>”`;
   }
-  return '“Bring me scrap from the deep and I\'ll teach these old machines new tricks.”';
+  return '“Coals are white-hot. Bring me Rift scrap and I\'ll beat a real edge into that steel.”';
 }
 function echoBar() {
   const known = knownEchoes(st);
@@ -6255,7 +6762,7 @@ function codexHtml() {
 function renderShrine() {
   const offers = shrineOfferings(st);
   $('#app').innerHTML = `<div class="screen shrine">${runTop()}
-    <div class="floor-head"><h2>A Whispering Stair</h2><p>Steps lead down into still air. Three altars wait. A voice you almost remember asks for something.</p></div>
+    <div class="floor-head"><h2>The Whispering Stair</h2><p>Steps drop away where the map showed solid stone. Three offering bowls wait beside a blank placard; a voice like an old cabinet speaker asks what you will stake.</p></div>
     <div class="door-list">${offers.map(o => `<button class="door altar" data-act="offer" data-k="${o.id}" ${o.ok ? '' : 'disabled'}>
       <span class="door-icon">${{ blood: '🩸', gold: '🪙', gear: '⚔️' }[o.id]}</span><span><b>Offer ${o.name}</b><small>${o.text}</small></span></button>`).join('')}
       <button class="btn" data-act="leave">Walk away</button></div></div>`;
@@ -6309,7 +6816,8 @@ const actions = {
   menu() { ui.confirm = null; menuModal(); },
   settings() { settingsModal(); },
   setSpin(d) { prefs.spinCtl = d.v === 'button' ? 'button' : 'lever'; savePrefs(); settingsModal(); render(); },
-  setReels(d) { prefs.reelMode = d.v === 'build' ? 'build' : 'classic'; savePrefs(); settingsModal(); },
+  setReels(d) { prefs.reelMode = d.v === 'build' ? 'build' : 'classic'; savePrefs(); settingsModal(); render(); },
+  toggleBuild() { prefs.reelMode = prefs.reelMode === 'build' ? 'classic' : 'build'; savePrefs(); Sfx.click(); toast(prefs.reelMode === 'build' ? '🎰 Reel Builder on: add, tune, and cut physical stops next run' : 'Classic weighted reels selected', 'good'); render(); },
   setSound(d) { st.muted = d.v === 'off'; Sfx.setMuted(st.muted); save(); settingsModal(); render(); },
   toTitle() { showTitle(); },
   abandon() {
@@ -6334,13 +6842,13 @@ const actions = {
   slot(d) {
     const n = +d.n, had = !!readSlot(n);
     switchSlot(n);
-    toast(had ? `Hero ${n} returns${st.run ? ` to floor ${st.run.floor}` : ''}` : `Hero ${n} begins anew`, 'good');
+    toast(had ? `Ronin ${n} returns${st.run ? ` to floor ${st.run.floor}` : ''}` : `Ronin ${n} steps to cabinet nine`, 'good');
   },
   delSlot(d) {
     const n = +d.n;
     if (n === currentSlot()) return;
     if (ui.confirm !== 'del' + n) { ui.confirm = 'del' + n; savesModal(); return; }
-    deleteSlot(n); ui.confirm = null; savesModal(); toast(`Hero ${n} erased`);
+    deleteSlot(n); ui.confirm = null; savesModal(); toast(`Ronin ${n} erased`);
   },
   async copyCode() {
     save();
@@ -6363,7 +6871,7 @@ const actions = {
     if (!s2) { ui.confirm = null; toast('That save code is not valid', 'warn'); return; }
     if (ui.confirm !== 'imp') { ui.confirm = 'imp'; savesModal(); return; }
     switchSlot(currentSlot(), s2);
-    toast(`Save loaded into Hero ${currentSlot()}`, 'good');
+    toast(`Save loaded into Ronin ${currentSlot()}`, 'good');
   },
   odds() { closeModal(); oddsModal(); },
   rack() { closeModal(); rackModal('view'); },
@@ -6375,14 +6883,45 @@ const actions = {
   },
   stopSkip() { if (!st.run) return; st.run.stopOffer = null; actions.afterStops(); },
   afterStops() { if (!st.run.pendingLoot.length) { actions.lootDone(); return; } save(); render(); },
+  eventPick(d) {
+    const out = chooseEvent(st, +d.i); if (!out) return;
+    if (out.eff.gold > 0) Sfx.coin(); else if (out.eff.hpPct < 0) Sfx.hurt(); else if (out.eff.hpPct > 0) Sfx.heal(); else Sfx.click();
+    if (out.jam != null) setTimeout(() => toast(`💀 A skull is jammed into reel ${out.jam + 1}`, 'bad'), 300);
+    save(); render();
+  },
+  eventDone() {
+    const run = st.run; if (!run || !run.event) return;
+    if (run.event.pick) { rackModal(run.event.pick); return; }
+    run.event = null;
+    if (run.relicOffer && run.relicOffer.length) run.screen = 'relics'; else { run.relicOffer = null; finishRoom(st); }
+    save(); render(); window.scrollTo(0, 0);
+  },
+  schools() { schoolsModal(); },
+  pickSchool(d) { const sc = SCHOOLS.find(x => x.id === d.id); if (!sc || !schoolOpen(st, sc)) return; st.school = sc.id; Sfx.click(); save(); closeModal(); render(); },
+  vows() { vowsModal(); },
+  toggleVow(d) { if (!vowsOpen(st) || !VOWS.some(v => v.id === d.id)) return; st.vows = st.vows.includes(d.id) ? st.vows.filter(x => x !== d.id) : [...st.vows, d.id]; Sfx.click(); save(); vowsModal(); renderScreen(); },
+  daily() { dailyModal(); },
+  dailyGo() {
+    closeModal();
+    startRun(st, 1, { daily: dailyKey() }); if (prefs.reelMode === 'build') initStrips(st); save(); render();
+    arrive(-1);
+  },
+  history() { historyModal(); },
   restTune() { rackModal('tune'); },
   stopTune(d) {
-    if (!st.run || st.run.screen !== 'rest' || !tuneStop(st, +d.i, +d.j)) return;
+    const evPick = st.run && st.run.screen === 'event' && st.run.event && st.run.event.pick === 'tune';
+    if (!st.run || (st.run.screen !== 'rest' && !evPick) || !tuneStop(st, +d.i, +d.j)) return;
+    st.run.event = null;
     closeModal(); Sfx.forge ? Sfx.forge(true) : Sfx.coin(); toast(`Reel ${+d.i + 1}: ${stopName(playerStrip(st, +d.i)[+d.j])} tuned`, 'good');
     finishRoom(st); save(); render();
   },
   shopCut() { rackModal('cut'); },
   stopCut(d) {
+    if (st.run && st.run.screen === 'event' && st.run.event && st.run.event.pick === 'cut') {
+      const x = cutStop(st, +d.i, +d.j); if (!x) return;
+      st.run.cuts = Math.max(0, (st.run.cuts || 0) - 1); st.run.event = null;   // the Tinker's cut is free and doesn't raise the merchant's price
+      closeModal(); Sfx.coin(); toast(`Cut ${stopName(x)} from reel ${+d.i + 1}`, 'good'); finishRoom(st); save(); render(); return;
+    }
     const run = st.run, m = run && run.merchant; if (!m || m.cut) return;
     const price = cutPrice(st); if (run.gold < price) return;
     const x = cutStop(st, +d.i, +d.j); if (!x) return;
@@ -6448,6 +6987,7 @@ const actions = {
     } else if (t === 'merchant') { genMerchant(st); run.screen = 'merchant'; }
     else if (t === 'rest') run.screen = 'rest';
     else if (t === 'shrine') run.screen = 'shrine';
+    else if (t === 'event') { rollEvent(st); run.screen = 'event'; }
     save(); render(); window.scrollTo(0, 0);
   },
   hold(d) {
@@ -6519,22 +7059,22 @@ const actions = {
   },
   leave() { finishRoom(st); save(); render(); },
   rest() {
-    const s = calcStats(st); st.run.hp = Math.min(s.maxHp, st.run.hp + Math.round(s.maxHp * 0.35));
+    const s = calcStats(st); st.run.hp = Math.min(s.maxHp, st.run.hp + restHeal(st));
     Sfx.heal(); finishRoom(st); save(); render();
   },
   scavenge() {
     const run = st.run;
-    if (Math.random() < 0.65) { dropLoot(st, 'scavenge'); run.lootTitle = 'You found something'; run.lootGold = 0; run.lootNone = false; run.screen = 'loot'; }
+    if (rnd() < 0.65) { dropLoot(st, 'scavenge'); run.lootTitle = 'Salvaged from the dark'; run.lootGold = 0; run.lootNone = false; run.screen = 'loot'; }
     else { toast('Ambush!', 'bad'); startCombat(st, 'fight'); }
     save(); render();
   },
   extract() {
     const sum = extract(st); ui.view = 'town'; Sfx.win(4); save(); render();
-    openModal(`<h2>Home with the haul</h2><p>You made it back from floor ${sum.floor}.</p>
-      <div class="chips"><span class="chip">🪙 +${sum.gold}</span><span class="chip">🔩 +${sum.scrap}</span>${sum.essence ? `<span class="chip">💠 +${sum.essence}</span>` : ''}<span class="chip">🎒 +${sum.items.length} items</span></div>
-      ${sum.essence ? '<p class="hint">Spend 💠 essence at the Starchart for permanent boons.</p>' : ''}
+    openModal(`<h2>Back in Hikari-chō</h2><p>You made it up from floor ${sum.floor} with your haul intact.</p>
+      <div class="chips"><span class="chip">🪙 +${sum.gold}</span><span class="chip">🔩 +${sum.scrap}</span>${sum.essence ? `<span class="chip">💠 +${sum.essence}</span>` : ''}<span class="chip">🎒 +${sum.items.length} item${sum.items.length === 1 ? '' : 's'}</span></div>
+      ${sum.essence ? `<p class="hint">${hasNpc(st, 'hoshi') ? 'Bring 💠 essence to Hoshi\'s Starchart for permanent boons.' : '💠 Rift Essence—hold onto it until you free Hoshi on floor 5.'}</p>` : ''}
       ${sum.items.length ? `<div class="equip-list">${sum.items.map(i => itemRow(i, 'noop')).join('')}</div>` : ''}
-      ${scoreHtml(sum.score)}
+      ${dailyNote(sum)}${scoreHtml(sum.score)}
       <button class="btn primary" data-act="closeModal">To town</button>`, 'summary');
   },
   descend() {
@@ -6600,11 +7140,11 @@ const actions = {
   forgeReforge() {
     const it = findItem(st, ui.forgeSel).item;
     const r = forgeReforge(st, it); if (!r) return;
-    if (r.ok) { Sfx.rarity(it.r); flash(RARITIES[it.r].color); toast(`Refined: ${RARITIES[it.r].name}!`, 'good'); }
-    else { Sfx.fail(); toast('The refine failed. Materials lost.', 'bad'); }
+    if (r.ok) { Sfx.rarity(it.r); flash(RARITIES[it.r].color); toast(`Reforged: ${RARITIES[it.r].name}!`, 'good'); }
+    else { Sfx.fail(); toast('Reforge failed — materials lost.', 'bad'); }
     save(); render();
   },
-  smithUp() { if (upgradeSmith(st)) { Sfx.win(4); flash('#ffb070'); toast(`The Lab reached level ${st.smith}`, 'good'); save(); render(); } },
+  smithUp() { if (upgradeSmith(st)) { Sfx.win(4); flash('#ffb070'); toast(`The Forge reached level ${st.smith}`, 'good'); save(); render(); } },
 };
 
 function bindEvents() {
@@ -6637,7 +7177,7 @@ function bindEvents() {
     if (ui.spinning) { e.preventDefault(); slamStop(); return; }
     if (e.code === 'Space') { e.preventDefault(); if (c.phase === 'bonus') actions.freeSpin(); else if (c.phase === 'ready') actions.spin(); else if (c.phase === 'spun') actions.strike(); }
     else if (e.key === 'r') actions.respin();
-    else if (/^[1-5]$/.test(e.key)) actions.hold({ i: +e.key - 1 });
+    else if (/^[1-8]$/.test(e.key)) actions.hold({ i: +e.key - 1 });
   });
   // Swipe down on the machine to pull the lever
   let sy = null;
@@ -6901,6 +7441,9 @@ const FX = (() => {
       case 'drain': await Promise.all([0, 1, 2].map(i => sleep(i * 90).then(() => projectile(document.querySelector('.pill.energy') || p, e, '⚡', 'spark-proj', 420)))); break;
       case 'heal': motes(e, 'heal', 14); await move([{ filter: 'none' }, { filter: 'brightness(1.4) hue-rotate(40deg)' }, { filter: 'none' }], 800); break;
       case 'frozen': await Promise.all([bubble(e, '#c9f6ff', 900), ring(e, '#c9f6ff', 1)]); break;
+      case 'riposte': await bubble(e, '#ffd36b', 900); break;
+      case 'charge': pulse(e && e.parentElement, 'fx-rage', 900); await Promise.all([ring(e, '#ff9a2e', 1.3), move([{ transform: 'none' }, { transform: 'scale(1.16) translateY(-4px)' }, { transform: 'scale(1.08)' }, { transform: 'none' }], 800)]); break;
+      case 'broken': case 'stun': await move([{ transform: 'none' }, { transform: 'translateX(-9px) rotate(-4deg)' }, { transform: 'translateX(8px) rotate(4deg)' }, { transform: 'translateX(-5px) rotate(-2deg)' }, { transform: 'none' }], 650); break;
     }
   }
   async function playerGuard(el) { await bubble(el, '#a8d4ff', 650); }
@@ -6934,7 +7477,7 @@ const FX = (() => {
 <script>
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 // A home-screen app resumes from memory instead of reloading, so check for a newer build on every return.
-window.BUILD = 'ac7c4c14a5';
+window.BUILD = '70527d39b3';
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(v => { v = v.trim(); if (v && v !== window.BUILD) location.reload(); }).catch(() => {});

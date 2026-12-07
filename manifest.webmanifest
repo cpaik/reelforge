@@ -1,7 +1,7 @@
 {
   "name": "Reelforge",
   "short_name": "Reelforge",
-  "description": "Spin the reels. Plunder the Rift. Forge a legend.",
+  "description": "Spin. Strike. Win back your name.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
