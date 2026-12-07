@@ -1,4 +1,4 @@
-const CACHE = 'reelforge-70527d39b3';
+const CACHE = 'reelforge-7d5ae9ba85';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

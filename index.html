@@ -1603,6 +1603,58 @@ button.offer.stop-offer:active { transform: scale(.98); }
 .foe-say.out { transition: opacity .3s; opacity: 0; }
 @keyframes foeSayIn { from { opacity: 0; transform: translate(-50%, 8px) scale(.96); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
 
+/* ---------- Art & Animation Pass: spin motion blur, elastic reel lock, neon beams, holo sheen ---------- */
+.reel.fast-blur .strip { filter: url(#vblur); }
+.cell.landed svg { animation: landElastic .34s cubic-bezier(.22, 1.35, .42, 1); }
+@keyframes landElastic {
+  0% { transform: translateY(-14%) scale(.95, 1.09); }
+  52% { transform: translateY(5.5%) scale(1.05, .94); }
+  80% { transform: translateY(-1.8%) scale(.99, 1.01); }
+  100% { transform: none; }
+}
+.cell:nth-child(2).combo svg, .cell.match svg { animation: comboPop .44s cubic-bezier(.22, 1.45, .4, 1); filter: drop-shadow(0 0 6px rgba(246, 225, 74, .85)); }
+@keyframes comboPop {
+  0% { transform: scale(.9); }
+  45% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+.reel.held .window { animation: holdClamp .22s cubic-bezier(.2, 1.5, .4, 1); }
+@keyframes holdClamp { 0% { transform: scale(.95); } 55% { transform: scale(1.03); } 100% { transform: scale(1); } }
+.machine.in-tension::before, .machine.in-tension::after { animation-duration: .26s; }
+.machine.in-tension { box-shadow: 0 0 0 2px #05061a, 0 0 0 4px var(--yellow), 0 0 34px rgba(246, 225, 74, .65), inset 0 0 34px rgba(46, 242, 255, .18); }
+
+/* Payline energy sweep & hurt screen-edge vignette */
+.fx-paybeam { position: fixed; height: 5px; transform-origin: 0 50%; pointer-events: none; z-index: 65; border-radius: 99px;
+  background: linear-gradient(90deg, transparent, var(--pbc, #2ef2ff) 14%, #ffffff 50%, var(--pbc, #2ef2ff) 86%, transparent);
+  box-shadow: 0 0 14px 3px var(--pbc, #2ef2ff), 0 0 28px 4px var(--pbc, #2ef2ff); }
+.fx-hurt-vig { position: fixed; inset: 0; pointer-events: none; z-index: 62;
+  background: radial-gradient(circle at 50% 50%, transparent 48%, rgba(255, 32, 96, .55) 100%); }
+.fx-hurt-vig.strong { background: radial-gradient(circle at 50% 50%, transparent 38%, rgba(255, 24, 88, .8) 100%); }
+
+/* Holographic sheen on Legendary/Mythic gear & high-tier relics */
+.item.rr4, .item.rr5, .offer.r3, .offer.r4 { position: relative; overflow: hidden; }
+.item.rr4::after, .item.rr5::after, .offer.r3::after, .offer.r4::after {
+  content: ""; position: absolute; inset: -40% -60%; pointer-events: none; z-index: 1;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .14) 48%, rgba(46, 242, 255, .14) 52%, transparent 62%);
+  animation: holoSweep 4.2s ease-in-out infinite;
+}
+@keyframes holoSweep {
+  0%, 15% { transform: translateX(-65%); opacity: 0; }
+  35% { opacity: 1; }
+  65%, 100% { transform: translateX(65%); opacity: 0; }
+}
+
+/* Tactile playing-card hover & subtle boss arena atmosphere */
+.door.card { transition: transform .18s cubic-bezier(.2, 1.4, .4, 1), box-shadow .18s ease; }
+@media (hover: hover) { .door.card:hover:not(:disabled) { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 24px rgba(0, 0, 0, .55), 0 0 18px rgba(46, 242, 255, .35); } }
+.arena.boss .arena-bg { filter: saturate(1.18) contrast(1.06); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reel.fast-blur .strip { filter: none; }
+  .cell.landed svg, .cell:nth-child(2).combo svg, .cell.match svg, .reel.held .window,
+  .item.rr4::after, .item.rr5::after, .offer.r3::after, .offer.r4::after { animation: none; }
+}
+
 </style>
 <div id="app"></div>
 <div id="modal-root"></div>
@@ -2193,94 +2245,124 @@ const TOWN_TALK = {
 };
 
 'use strict';
-// ---------- Reelforge: hand-drawn SVG art (storybook dusk style) ----------
+// ---------- Reelforge: neon-shrine arcade SVG symbols & icons ----------
 
-// Reel symbol illustrations. Each is a 64x64 SVG with soft painted shading.
+// Reel symbol illustrations: bold #0a0b1e ink, vivid neon highlights, high contrast on bright drums & dark UI.
 const SYMBOL_ART = {
   blade: `<svg viewBox="0 0 64 64"><defs>
-    <linearGradient id="gBl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6e6"/><stop offset=".55" stop-color="#c9c4d8"/><stop offset="1" stop-color="#6d6685"/></linearGradient>
-    <linearGradient id="gHi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c66b"/><stop offset="1" stop-color="#a4602a"/></linearGradient></defs>
-    <path d="M47 6 L57 7 L56 17 L27 44 L20 37 Z" fill="url(#gBl)" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M50 10 L26 34" stroke="#fffaf0" stroke-width="1.6" opacity=".8" stroke-linecap="round"/>
-    <path d="M15 33 L31 49" stroke="url(#gHi)" stroke-width="6" stroke-linecap="round"/>
-    <path d="M15 33 L31 49" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round" opacity=".25"/>
-    <path d="M22 42 L11 53" stroke="#6b3d2a" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="9" cy="55" r="4" fill="#f6c66b" stroke="#3b2f4a" stroke-width="1.5"/></svg>`,
+    <linearGradient id="gBl" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1494d8"/><stop offset=".45" stop-color="#2ef2ff"/><stop offset="1" stop-color="#ecffff"/></linearGradient>
+    <linearGradient id="gBlG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff099"/><stop offset="1" stop-color="#d68618"/></linearGradient>
+    <radialGradient id="gBlAura"><stop offset="0" stop-color="#2ef2ff" stop-opacity=".42"/><stop offset="1" stop-color="#2ef2ff" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="36" cy="28" r="24" fill="url(#gBlAura)"/>
+    <path d="M55 6 C57 8 56 15 50 22 L28 43 L21 36 L43 14 C48 9 52 5 55 6 Z" fill="url(#gBl)" stroke="#0a0b1e" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M53 9 L26 36" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity=".95"/>
+    <path d="M16 32 L32 48" stroke="#0a0b1e" stroke-width="9.5" stroke-linecap="round"/>
+    <path d="M16 32 L32 48" stroke="url(#gBlG)" stroke-width="5.2" stroke-linecap="round"/>
+    <path d="M22 42 L10 54" stroke="#0a0b1e" stroke-width="8.5" stroke-linecap="round"/>
+    <path d="M22 42 L10 54" stroke="#d82862" stroke-width="4.8" stroke-linecap="round"/>
+    <path d="M19 45 L17 47 M15 49 L13 51" stroke="#0a0b1e" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="9.5" cy="54.5" r="4" fill="url(#gBlG)" stroke="#0a0b1e" stroke-width="2"/></svg>`,
+
   ward: `<svg viewBox="0 0 64 64"><defs>
-    <linearGradient id="gW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb3d9"/><stop offset="1" stop-color="#3d4f86"/></linearGradient>
-    <linearGradient id="gWr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#b9772f"/></linearGradient></defs>
-    <path d="M32 5 C40 10 48 11 55 11 C55 34 47 50 32 59 C17 50 9 34 9 11 C16 11 24 10 32 5 Z" fill="url(#gWr)" stroke="#3b2f4a" stroke-width="2"/>
-    <path d="M32 11 C38 15 44 16 49 16 C49 33 43 45 32 52 C21 45 15 33 15 16 C20 16 26 15 32 11 Z" fill="url(#gW)"/>
-    <path d="M32 20 L36 30 L32 42 L28 30 Z" fill="#ffe9b8" opacity=".9"/>
-    <path d="M20 18 C24 18 28 16 31 14" stroke="#fff" stroke-width="2" opacity=".55" fill="none" stroke-linecap="round"/></svg>`,
+    <linearGradient id="gW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ef2ff"/><stop offset=".5" stop-color="#2558d6"/><stop offset="1" stop-color="#14194a"/></linearGradient>
+    <linearGradient id="gWr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff099"/><stop offset=".55" stop-color="#f6c43a"/><stop offset="1" stop-color="#a85a14"/></linearGradient>
+    <radialGradient id="gWAura"><stop offset="0" stop-color="#2ef2ff" stop-opacity=".35"/><stop offset="1" stop-color="#2ef2ff" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="32" cy="32" r="28" fill="url(#gWAura)"/>
+    <path d="M32 4 L55 12 L52 38 C50 48 42 55 32 60 C22 55 14 48 12 38 L9 12 Z" fill="url(#gWr)" stroke="#0a0b1e" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M32 10 L49 16 L46.5 36.5 C45 44 39 49.5 32 53.5 C25 49.5 19 44 17.5 36.5 L15 16 Z" fill="url(#gW)" stroke="#0a0b1e" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M32 17 L40 31 L32 45 L24 31 Z" fill="#c8ffff" stroke="#0a0b1e" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M32 22 L36 31 L32 40 L28 31 Z" fill="#ffffff" opacity=".9"/>
+    <path d="M19 19 L28 15.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity=".75"/></svg>`,
+
   heart: `<svg viewBox="0 0 64 64"><defs>
-    <radialGradient id="gH" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffc0b0"/><stop offset=".45" stop-color="#e2576a"/><stop offset="1" stop-color="#7a1f43"/></radialGradient></defs>
-    <path d="M32 56 C14 43 6 33 6 22 C6 13 13 7 21 7 C26 7 30 10 32 14 C34 10 38 7 43 7 C51 7 58 13 58 22 C58 33 50 43 32 56 Z" fill="url(#gH)" stroke="#3b2f4a" stroke-width="2"/>
-    <ellipse cx="20" cy="19" rx="6" ry="4" fill="#fff" opacity=".55" transform="rotate(-30 20 19)"/></svg>`,
+    <radialGradient id="gH" cx=".34" cy=".28" r=".78"><stop offset="0" stop-color="#ff9ad0"/><stop offset=".35" stop-color="#ff2f7a"/><stop offset=".8" stop-color="#c4124a"/><stop offset="1" stop-color="#5c082c"/></radialGradient>
+    <radialGradient id="gHAura"><stop offset="0" stop-color="#ff2fa8" stop-opacity=".4"/><stop offset="1" stop-color="#ff2fa8" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="32" cy="32" r="28" fill="url(#gHAura)"/>
+    <path d="M32 57 C14 44 6 33 6 22 C6 12.5 13.5 6.5 21.5 6.5 C26.5 6.5 30 9.8 32 14 C34 9.8 37.5 6.5 42.5 6.5 C50.5 6.5 58 12.5 58 22 C58 33 50 44 32 57 Z" fill="url(#gH)" stroke="#0a0b1e" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M13 22 C13 15.5 17 12 22 12" fill="none" stroke="#ffd8ee" stroke-width="3.2" stroke-linecap="round" opacity=".85"/>
+    <circle cx="25.5" cy="14.5" r="2" fill="#ffffff" opacity=".9"/>
+    <path d="M47 36 C43 42 38 47 33 51" fill="none" stroke="#ff7ac4" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg>`,
+
   volt: `<svg viewBox="0 0 64 64"><defs>
-    <linearGradient id="gV" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7c2"/><stop offset=".5" stop-color="#ffcf4a"/><stop offset="1" stop-color="#e0742a"/></linearGradient>
-    <radialGradient id="gVg"><stop offset="0" stop-color="#ffe680" stop-opacity=".7"/><stop offset="1" stop-color="#ffe680" stop-opacity="0"/></radialGradient></defs>
-    <circle cx="32" cy="32" r="28" fill="url(#gVg)"/>
-    <path d="M37 4 L14 36 L29 36 L24 60 L50 25 L34 25 Z" fill="url(#gV)" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M34 12 L22 31" stroke="#fff" stroke-width="2" opacity=".6" stroke-linecap="round"/></svg>`,
+    <linearGradient id="gV" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#fff066"/><stop offset=".7" stop-color="#ffba1a"/><stop offset="1" stop-color="#ff621a"/></linearGradient>
+    <radialGradient id="gVg"><stop offset="0" stop-color="#f6e14a" stop-opacity=".55"/><stop offset=".6" stop-color="#2ef2ff" stop-opacity=".2"/><stop offset="1" stop-color="#f6e14a" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="32" cy="32" r="29" fill="url(#gVg)"/>
+    <path d="M39 4 L13 36 L29 36 L22 60 L52 24 L35 24 Z" fill="url(#gV)" stroke="#0a0b1e" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M35 12 L22 30 L32 30" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+    <path d="M14 17 L18 20 M50 43 L54 46 M48 12 L52 9" stroke="#2ef2ff" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+
   gem: `<svg viewBox="0 0 64 64"><defs>
-    <linearGradient id="gG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8fff6"/><stop offset="1" stop-color="#3aa6b9"/></linearGradient>
-    <linearGradient id="gG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd8d0"/><stop offset="1" stop-color="#235a87"/></linearGradient></defs>
-    <path d="M18 10 L46 10 L58 26 L32 58 L6 26 Z" fill="url(#gG2)" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M18 10 L26 26 L6 26 Z M46 10 L38 26 L58 26 Z" fill="url(#gG1)" opacity=".85"/>
-    <path d="M26 26 L38 26 L32 58 Z" fill="#bff3ec" opacity=".55"/>
-    <path d="M18 10 L46 10 L38 26 L26 26 Z" fill="#effffb" opacity=".8"/>
-    <circle cx="44" cy="16" r="2" fill="#fff"/></svg>`,
+    <linearGradient id="gG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8ffff"/><stop offset="1" stop-color="#2ef2ff"/></linearGradient>
+    <linearGradient id="gG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25b8ff"/><stop offset="1" stop-color="#2c2498"/></linearGradient>
+    <radialGradient id="gGAura"><stop offset="0" stop-color="#2ef2ff" stop-opacity=".42"/><stop offset="1" stop-color="#2ef2ff" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="32" cy="32" r="28" fill="url(#gGAura)"/>
+    <path d="M17 9 L47 9 L59 25 L32 58 L5 25 Z" fill="url(#gG2)" stroke="#0a0b1e" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M17 9 L25 25 L5 25 Z M47 9 L39 25 L59 25 Z" fill="url(#gG1)" opacity=".92"/>
+    <path d="M17 9 L47 9 L39 25 L25 25 Z" fill="#ffffff" opacity=".88"/>
+    <path d="M25 25 L39 25 L32 58 Z" fill="#70f8ff" opacity=".68"/>
+    <path d="M5 25 L59 25 M25 25 L32 58 L39 25 M17 9 L25 25 M47 9 L39 25" fill="none" stroke="#0a0b1e" stroke-width="1.3" opacity=".55"/>
+    <path d="M46 14 L48 18 L52 20 L48 22 L46 26 L44 22 L40 20 L44 18 Z" fill="#ffffff"/></svg>`,
+
   void: `<svg viewBox="0 0 64 64"><defs>
-    <radialGradient id="gX" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#e8dcf5"/><stop offset=".6" stop-color="#9b8bb5"/><stop offset="1" stop-color="#4b3b66"/></radialGradient>
-    <radialGradient id="gXg"><stop offset="0" stop-color="#a35cff" stop-opacity=".55"/><stop offset="1" stop-color="#a35cff" stop-opacity="0"/></radialGradient></defs>
+    <radialGradient id="gX" cx=".5" cy=".35" r=".72"><stop offset="0" stop-color="#f5ecff"/><stop offset=".55" stop-color="#b49ad6"/><stop offset="1" stop-color="#3c2666"/></radialGradient>
+    <radialGradient id="gXg"><stop offset="0" stop-color="#b46bff" stop-opacity=".55"/><stop offset=".55" stop-color="#ff2fa8" stop-opacity=".22"/><stop offset="1" stop-color="#b46bff" stop-opacity="0"/></radialGradient></defs>
     <circle cx="32" cy="32" r="30" fill="url(#gXg)"/>
-    <path d="M32 7 C46 7 54 17 54 29 C54 37 50 41 46 43 L46 52 L18 52 L18 43 C14 41 10 37 10 29 C10 17 18 7 32 7 Z" fill="url(#gX)" stroke="#2a1f3d" stroke-width="2"/>
-    <ellipse cx="23" cy="30" rx="6" ry="7" fill="#2a1f3d"/><ellipse cx="41" cy="30" rx="6" ry="7" fill="#2a1f3d"/>
-    <circle cx="23" cy="31" r="2" fill="#c58bff"/><circle cx="41" cy="31" r="2" fill="#c58bff"/>
-    <path d="M29 41 L32 37 L35 41 Z" fill="#2a1f3d"/>
-    <path d="M24 46 L24 52 M30 46 L30 52 M36 46 L36 52 M42 46 L42 52" stroke="#2a1f3d" stroke-width="1.6"/></svg>`,
+    <path d="M18 14 L12 5 L24 10 Z M46 14 L52 5 L40 10 Z" fill="#ff2fa8" stroke="#0a0b1e" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M32 7 C46 7 54 17 54 29 C54 37 50 42 45.5 44 L45.5 54 L18.5 54 L18.5 44 C14 42 10 37 10 29 C10 17 18 7 32 7 Z" fill="url(#gX)" stroke="#0a0b1e" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M17 26 L28 29 L26 36 L17 34 Z M47 26 L36 29 L38 36 L47 34 Z" fill="#0a0b1e"/>
+    <circle cx="22.5" cy="31.5" r="2.7" fill="#ff2fa8"/><circle cx="22.5" cy="31.5" r="1.1" fill="#ffffff"/>
+    <circle cx="41.5" cy="31.5" r="2.7" fill="#ff2fa8"/><circle cx="41.5" cy="31.5" r="1.1" fill="#ffffff"/>
+    <path d="M29 42 L32 37.5 L35 42 Z" fill="#0a0b1e"/>
+    <path d="M24 47 L24 54 M29.3 47 L29.3 54 M34.7 47 L34.7 54 M40 47 L40 54" stroke="#0a0b1e" stroke-width="2.1"/></svg>`,
+
   wild: `<svg viewBox="0 0 64 64"><defs>
-    <radialGradient id="gS" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#fffbe8"/><stop offset=".5" stop-color="#ffd36b"/><stop offset="1" stop-color="#f07a5a"/></radialGradient>
-    <radialGradient id="gSg"><stop offset="0" stop-color="#ffd36b" stop-opacity=".8"/><stop offset="1" stop-color="#ff8fb1" stop-opacity="0"/></radialGradient></defs>
+    <radialGradient id="gS" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#fff07a"/><stop offset=".7" stop-color="#ffaa22"/><stop offset="1" stop-color="#ff2fa8"/></radialGradient>
+    <radialGradient id="gSg"><stop offset="0" stop-color="#f6e14a" stop-opacity=".75"/><stop offset=".6" stop-color="#ff2fa8" stop-opacity=".28"/><stop offset="1" stop-color="#ff2fa8" stop-opacity="0"/></radialGradient></defs>
     <circle cx="32" cy="32" r="31" fill="url(#gSg)"/>
-    <path d="M32 4 L39 24 L60 25 L43 38 L49 59 L32 47 L15 59 L21 38 L4 25 L25 24 Z" fill="url(#gS)" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
-    <circle cx="27" cy="25" r="3" fill="#fff" opacity=".8"/></svg>`,
+    <path d="M32 3 L38 22 L56 12 L44 28 L61 32 L44 36 L56 52 L38 42 L32 61 L26 42 L8 52 L20 36 L3 32 L20 28 L8 12 L26 22 Z" fill="url(#gS)" stroke="#0a0b1e" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="32" cy="32" r="8.5" fill="#ffffff" stroke="#ff2fa8" stroke-width="1.8"/>
+    <circle cx="32" cy="32" r="4" fill="#f6e14a"/></svg>`,
+
   rift: `<svg viewBox="0 0 64 64"><defs>
-    <radialGradient id="gR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffaf0"/><stop offset=".25" stop-color="#b9f3ff"/><stop offset=".6" stop-color="#7a5cff"/><stop offset="1" stop-color="#2a1f5d"/></radialGradient>
-    <radialGradient id="gRg"><stop offset="0" stop-color="#9a7bff" stop-opacity=".6"/><stop offset="1" stop-color="#9a7bff" stop-opacity="0"/></radialGradient></defs>
+    <radialGradient id="gR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff"/><stop offset=".24" stop-color="#2ef2ff"/><stop offset=".58" stop-color="#a83bff"/><stop offset="1" stop-color="#140836"/></radialGradient>
+    <radialGradient id="gRg"><stop offset="0" stop-color="#ff2fa8" stop-opacity=".55"/><stop offset=".6" stop-color="#2ef2ff" stop-opacity=".25"/><stop offset="1" stop-color="#9a7bff" stop-opacity="0"/></radialGradient></defs>
     <circle cx="32" cy="32" r="31" fill="url(#gRg)"/>
-    <circle cx="32" cy="32" r="22" fill="url(#gR)" stroke="#2a1f3d" stroke-width="2"/>
-    <path d="M32 14 C44 14 50 24 46 32 C43 38 34 38 32 32 C30 27 36 24 39 28" fill="none" stroke="#fffaf0" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
-    <path d="M32 50 C20 50 14 40 18 32 C21 26 30 26 32 32 C34 37 28 40 25 36" fill="none" stroke="#c9f6ff" stroke-width="2.6" stroke-linecap="round" opacity=".85"/></svg>`,
-  x2: `<svg viewBox="0 0 64 64"><defs><radialGradient id="gX2" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffe9d6"/><stop offset=".5" stop-color="#ff8a6a"/><stop offset="1" stop-color="#a3283c"/></radialGradient></defs>
-    <circle cx="32" cy="32" r="26" fill="url(#gX2)" stroke="#3b1420" stroke-width="2.5"/><circle cx="32" cy="32" r="20" fill="none" stroke="#fff3e0" stroke-width="1.2" opacity=".6" stroke-dasharray="3 4"/>
-    <text x="32" y="41" text-anchor="middle" font-family="Palatino, Georgia, serif" font-weight="700" font-size="25" fill="#fff8ee" stroke="#3b1420" stroke-width="1.2" paint-order="stroke">×2</text></svg>`,
-  x3: `<svg viewBox="0 0 64 64"><defs><radialGradient id="gX3" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffe9d6"/><stop offset=".5" stop-color="#ff6a5a"/><stop offset="1" stop-color="#7a1430"/></radialGradient></defs>
-    <circle cx="32" cy="32" r="26" fill="url(#gX3)" stroke="#3b1420" stroke-width="2.5"/><circle cx="32" cy="32" r="20" fill="none" stroke="#fff3e0" stroke-width="1.2" opacity=".6" stroke-dasharray="3 4"/>
-    <text x="32" y="41" text-anchor="middle" font-family="Palatino, Georgia, serif" font-weight="700" font-size="25" fill="#fff8ee" stroke="#3b1420" stroke-width="1.2" paint-order="stroke">×3</text></svg>`,
-  x5: `<svg viewBox="0 0 64 64"><defs><radialGradient id="gX5" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffe9d6"/><stop offset=".5" stop-color="#ffb347"/><stop offset="1" stop-color="#8a1a1a"/></radialGradient></defs>
-    <circle cx="32" cy="32" r="26" fill="url(#gX5)" stroke="#3b1420" stroke-width="2.5"/><circle cx="32" cy="32" r="20" fill="none" stroke="#fff3e0" stroke-width="1.2" opacity=".6" stroke-dasharray="3 4"/>
-    <text x="32" y="41" text-anchor="middle" font-family="Palatino, Georgia, serif" font-weight="700" font-size="25" fill="#fff8ee" stroke="#3b1420" stroke-width="1.2" paint-order="stroke">×5</text></svg>`,
-  ash: `<svg viewBox="0 0 64 64"><g opacity=".55"><ellipse cx="32" cy="36" rx="14" ry="6" fill="#9a8fa8"/><circle cx="26" cy="30" r="5" fill="#b3a8c0"/><circle cx="36" cy="28" r="6" fill="#a89cb8"/><circle cx="31" cy="23" r="4" fill="#c2b8cc"/></g></svg>`,
-  shatter: `<svg viewBox="0 0 64 64"><defs><linearGradient id="gSh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8e2f0"/><stop offset="1" stop-color="#6d6685"/></linearGradient></defs>
-    <path d="M46 8 L56 8 L56 18 L40 34 L34 30 Z" fill="url(#gSh)" stroke="#2a1f3d" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M30 34 L24 40 L18 46" stroke="#7a4a32" stroke-width="5" stroke-linecap="round"/><path d="M28 30 L36 38" stroke="#e7a84f" stroke-width="5" stroke-linecap="round"/>
-    <path d="M36 28 L31 33 L37 35 L33 40" fill="none" stroke="#ff5a6a" stroke-width="2.5" stroke-linejoin="round"/>
-    <circle cx="32" cy="32" r="27" fill="none" stroke="#ff5a6a" stroke-width="3" opacity=".8"/><path d="M13 51 L51 13" stroke="#ff5a6a" stroke-width="3" opacity=".8"/></svg>`,
+    <circle cx="32" cy="32" r="23" fill="url(#gR)" stroke="#0a0b1e" stroke-width="2.6"/>
+    <path d="M32 11 C46 11 53 23 48 33 C44 41 33 41 31 33 C29 27 36 23 40 28" fill="none" stroke="#ff5ac8" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M32 53 C18 53 11 41 16 31 C20 23 31 23 33 31 C35 37 28 41 24 36" fill="none" stroke="#70fbff" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="32" cy="32" r="4.5" fill="#ffffff"/></svg>`,
+
+  x2: `<svg viewBox="0 0 64 64"><defs><radialGradient id="gX2" cx=".38" cy=".32" r=".72"><stop offset="0" stop-color="#a6ffff"/><stop offset=".45" stop-color="#1cb8e8"/><stop offset="1" stop-color="#1a1c64"/></radialGradient></defs>
+    <circle cx="32" cy="32" r="26" fill="url(#gX2)" stroke="#0a0b1e" stroke-width="2.8"/><circle cx="32" cy="32" r="21" fill="none" stroke="#2ef2ff" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="32" y="41" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-style="italic" font-size="25" fill="#ffffff" stroke="#0a0b1e" stroke-width="3.2" paint-order="stroke">×2</text></svg>`,
+
+  x3: `<svg viewBox="0 0 64 64"><defs><radialGradient id="gX3" cx=".38" cy=".32" r=".72"><stop offset="0" stop-color="#ffb8e6"/><stop offset=".45" stop-color="#ff2fa8"/><stop offset="1" stop-color="#5a0838"/></radialGradient></defs>
+    <circle cx="32" cy="32" r="26" fill="url(#gX3)" stroke="#0a0b1e" stroke-width="2.8"/><circle cx="32" cy="32" r="21" fill="none" stroke="#ffd8f2" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="32" y="41" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-style="italic" font-size="25" fill="#ffffff" stroke="#0a0b1e" stroke-width="3.2" paint-order="stroke">×3</text></svg>`,
+
+  x5: `<svg viewBox="0 0 64 64"><defs><radialGradient id="gX5" cx=".38" cy=".32" r=".72"><stop offset="0" stop-color="#ffffff"/><stop offset=".38" stop-color="#f6e14a"/><stop offset=".75" stop-color="#ff6a1a"/><stop offset="1" stop-color="#8a0a38"/></radialGradient></defs>
+    <circle cx="32" cy="32" r="27" fill="url(#gX5)" stroke="#0a0b1e" stroke-width="2.8"/><circle cx="32" cy="32" r="21" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="5 3"/>
+    <text x="32" y="41" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-style="italic" font-size="26" fill="#ffffff" stroke="#0a0b1e" stroke-width="3.4" paint-order="stroke">×5</text></svg>`,
+
+  ash: `<svg viewBox="0 0 64 64"><g opacity=".65"><ellipse cx="32" cy="39" rx="16" ry="6.5" fill="#5e587a" stroke="#0a0b1e" stroke-width="1.6"/><circle cx="25" cy="32" r="5.5" fill="#7c759a"/><circle cx="37" cy="30" r="6.5" fill="#6d668c"/><circle cx="31" cy="25" r="4.2" fill="#9a93b8"/><circle cx="24" cy="21" r="1.4" fill="#ff5a9a"/><circle cx="42" cy="23" r="1.2" fill="#f6e14a"/></g></svg>`,
+
+  shatter: `<svg viewBox="0 0 64 64"><defs><linearGradient id="gSh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8f8ff"/><stop offset="1" stop-color="#4e5478"/></linearGradient></defs>
+    <path d="M47 7 L57 8 L56 18 L40 34 L34 29 Z" fill="url(#gSh)" stroke="#0a0b1e" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M29 35 L22 42 L15 49" stroke="#d82862" stroke-width="5.5" stroke-linecap="round"/><path d="M27 30 L36 39" stroke="#f6c43a" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M36 26 L30 32 L37 35 L31 42" fill="none" stroke="#ff2fa8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="32" cy="32" r="27" fill="none" stroke="#ff2fa8" stroke-width="3.4"/><path d="M13 51 L51 13" stroke="#ff2fa8" stroke-width="3.4" stroke-linecap="round"/></svg>`,
 };
 
-// Painted dusk backdrop: layered mountains, lake, pines, and the glowing Rift.
+// Painted dusk backdrop fallback (hidden when painted stage art is loaded)
 const BACKDROP_SVG = `<svg class="backdrop-svg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#2b2347"/><stop offset=".28" stop-color="#5d4a7a"/><stop offset=".48" stop-color="#b9789a"/>
-    <stop offset=".6" stop-color="#f0a47e"/><stop offset=".68" stop-color="#ffd59a"/><stop offset="1" stop-color="#ffd59a"/></linearGradient>
+    <stop offset="0" stop-color="#140d34"/><stop offset=".35" stop-color="#3c1b60"/><stop offset=".62" stop-color="#a8286c"/><stop offset=".85" stop-color="#ff7a5a"/><stop offset="1" stop-color="#f6e14a"/></linearGradient>
   <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff4d0"/><stop offset=".3" stop-color="#ffd28a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb070" stop-opacity="0"/></radialGradient>
   <radialGradient id="rift" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f3e6ff"/><stop offset=".25" stop-color="#b98cff" stop-opacity=".9"/><stop offset="1" stop-color="#6a4bd6" stop-opacity="0"/></radialGradient>
   <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b7fa8"/><stop offset="1" stop-color="#c99aa5"/></linearGradient>
   <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c5684"/><stop offset="1" stop-color="#8f6f92"/></linearGradient>
-  <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f3359"/><stop offset="1" stop-color="#4c3d62"/></linearGradient>
+  <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1436"/><stop offset="1" stop-color="#0a0b1e"/></linearGradient>
   <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b38c"/><stop offset=".5" stop-color="#9d7295"/><stop offset="1" stop-color="#3a2f52"/></linearGradient>
   <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
   <filter id="paint" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
@@ -2288,58 +2370,21 @@ const BACKDROP_SVG = `<svg class="backdrop-svg" viewBox="0 0 400 800" preserveAs
   <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
 </defs>
 <rect width="400" height="800" fill="url(#sky)"/>
-<rect y="560" width="400" height="260" fill="#2a2240"/>
-<g filter="url(#paint)">
-<g class="clouds" opacity=".55" filter="url(#blur6)">
-  <ellipse cx="80" cy="170" rx="90" ry="10" fill="#f6c0a8"/><ellipse cx="300" cy="230" rx="110" ry="9" fill="#ffd0a8"/>
-  <ellipse cx="220" cy="120" rx="80" ry="7" fill="#c995b8"/></g>
-<circle cx="250" cy="360" r="120" fill="url(#sun)"/>
-<g class="rift-glow"><ellipse cx="128" cy="250" rx="34" ry="58" fill="url(#rift)"/>
-  <path d="M128 205 C122 230 136 250 126 296" stroke="#fff" stroke-width="2.4" fill="none" opacity=".9" filter="url(#soft)"/></g>
-<path d="M0 380 L40 330 L70 345 L110 290 L150 335 L190 300 L230 340 L280 305 L320 340 L360 315 L400 345 L400 420 L0 420 Z" fill="url(#m1)" filter="url(#soft)"/>
-<path d="M110 290 L120 302 L104 312 Z M280 305 L292 318 L270 322 Z" fill="#f4d6d0" opacity=".75"/>
-<path d="M0 420 L50 370 L90 395 L140 350 L190 400 L240 365 L300 405 L350 372 L400 398 L400 470 L0 470 Z" fill="url(#m2)" filter="url(#soft)"/>
-<rect x="0" y="455" width="400" height="110" fill="url(#lake)"/>
-<g opacity=".5"><rect x="170" y="470" width="160" height="2" fill="#ffe2b0"/><rect x="200" y="485" width="110" height="2" fill="#ffd2a0"/><rect x="215" y="500" width="70" height="2" fill="#f7c09a"/></g>
-<path d="M0 470 L0 450 L20 452 L40 445 L60 456 L90 450 L110 462 L0 470 Z M260 466 L300 448 L340 452 L380 444 L400 450 L400 470 Z" fill="#3f3359"/>
-<path d="M0 560 C60 530 120 548 180 535 C250 520 320 545 400 530 L400 800 L0 800 Z" fill="url(#m3)"/>
-<g fill="#2a2240">
-  <path d="M20 560 L32 505 L44 560 Z M44 556 L54 515 L64 556 Z M330 548 L344 490 L358 548 Z M356 552 L366 512 L376 552 Z M375 550 L388 500 L400 550 Z"/>
-  <path d="M0 600 C80 580 140 595 200 588 C280 578 340 596 400 584 L400 800 L0 800 Z"/></g>
-<g class="lantern"><circle cx="350" cy="527" r="26" fill="url(#halo)"/><path d="M364 566 L364 510 M364 512 L348 512 L350 516" stroke="#2a2240" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M345 519 L355 519 L357 523 L356 535 L344 535 L343 523 Z" fill="#2a2240"/><path d="M345.6 523.5 L354.4 523.5 L353.8 533 L346.2 533 Z" fill="#ffe3a0"/><circle cx="350" cy="528" r="2.2" fill="#fff6d0"/><path d="M343 519 L357 519 L350 515 Z" fill="#2a2240"/></g>
-</g></svg>`;
-
-
-// Depth set-dressing laid over the dusk scene: ruined colonnades, then hanging stone, then the torn Abyss.
-const DEPTH_LAYERS = `<svg class="depth-layer d1" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="col" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1c1530"/><stop offset=".7" stop-color="#2e2448"/><stop offset="1" stop-color="#4a3a68"/></linearGradient></defs>
-<g fill="url(#col)"><path d="M-4 800 L-4 360 L6 352 L14 360 L22 346 L30 356 L40 350 L40 800 Z"/><rect x="-8" y="372" width="56" height="12" rx="2"/><rect x="-8" y="760" width="58" height="40"/>
-<path d="M362 800 L362 470 L372 462 L384 474 L396 458 L408 466 L408 800 Z"/><rect x="354" y="480" width="60" height="11" rx="2"/>
-<path d="M-10 250 C30 150 120 110 200 104 C280 110 370 150 410 250 L410 236 C370 140 280 96 200 90 C120 96 30 140 -10 236 Z" opacity=".55"/></g>
-<g stroke="#8a74b0" stroke-width="1.2" opacity=".45" fill="none"><path d="M40 400 L40 800 M406 490 L406 800"/></g>
-</svg>
-<svg class="depth-layer d2" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<g fill="#130d22"><path d="M-10 -10 L410 -10 L410 46 L398 70 L388 44 L372 118 L356 48 L336 82 L318 40 L296 140 L276 46 L250 72 L232 34 L210 96 L190 40 L168 64 L150 30 L128 128 L110 44 L90 76 L70 36 L52 104 L36 42 L18 66 L4 38 L-10 54 Z"/></g>
-<g stroke="#5a4a8a" stroke-width="1" opacity=".5" fill="none"><path d="M128 128 L128 132 M296 140 L296 144 M372 118 L372 121"/></g>
-<g stroke="#2a2140" stroke-width="3" fill="none" opacity=".9"><path d="M60 0 C62 60 58 120 64 190 M346 0 C344 50 350 100 344 160" stroke-dasharray="7 4"/></g>
-<g fill="#7f9cff" opacity=".7"><circle cx="128" cy="134" r="1.6"/><circle cx="296" cy="146" r="1.6"/><circle cx="372" cy="123" r="1.3"/></g>
-</svg>
-<svg class="depth-layer d3" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<g class="shard s1"><path d="M30 300 L74 284 L88 316 L60 344 L26 330 Z" fill="#1a0f2c"/><path d="M44 300 L58 318 L52 334" stroke="#ff5ab4" stroke-width="1.6" fill="none" filter="url(#soft)"/></g>
-<g class="shard s2"><path d="M318 220 L360 208 L376 236 L346 262 L314 248 Z" fill="#1a0f2c"/><path d="M332 226 L348 240 L342 254" stroke="#ff5ab4" stroke-width="1.6" fill="none" filter="url(#soft)"/></g>
-<g class="shard s3"><path d="M300 560 L330 548 L342 572 L318 590 L296 580 Z" fill="#1a0f2c"/><path d="M312 562 L322 576" stroke="#ff7ac8" stroke-width="1.4" fill="none"/></g>
-<path class="tear" d="M128 150 C120 200 140 240 126 300 C114 350 136 380 128 430" stroke="#ff8ad8" stroke-width="2.4" fill="none" opacity=".6" filter="url(#blur6)"/>
+<rect y="560" width="400" height="260" fill="#0a0b1e"/>
 </svg>`;
 
-// Gradient defs are hoisted into one always-rendered <svg> so repeated symbols share them
-// (gradients inside hidden or duplicated SVGs can fail to paint).
+const DEPTH_LAYERS = `<svg class="depth-layer d1" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<svg class="depth-layer d2" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<svg class="depth-layer d3" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>`;
+
+// Gradient defs are hoisted into one always-rendered <svg> so repeated symbols share them.
 const SYMBOL_DEFS = [];
 for (const k in SYMBOL_ART) {
   SYMBOL_ART[k] = SYMBOL_ART[k].replace(/<defs>([\s\S]*?)<\/defs>/, (_, d) => { SYMBOL_DEFS.push(d); return ''; });
 }
 function installArt() {
   const d = document.createElement('div');
-  d.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="vblur" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="0 3.2"/></filter>${SYMBOL_DEFS.join('')}${typeof ENEMY_DEFS === 'string' ? ENEMY_DEFS : ''}</defs></svg>`;
+  d.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="vblur" x="-5%" y="-25%" width="110%" height="150%"><feGaussianBlur stdDeviation="0 2.6"/></filter>${SYMBOL_DEFS.join('')}${typeof ENEMY_DEFS === 'string' ? ENEMY_DEFS : ''}</defs></svg>`;
   document.body.prepend(d.firstChild);
   const bg = document.createElement('div');
   bg.className = 'backdrop';
@@ -2349,13 +2394,13 @@ function installArt() {
 }
 function symbolSvg(sym) { return SYMBOL_ART[sym] || ''; }
 
-// Item slot and smith illustrations (same palette as the reel symbols)
+// Gear-slot & Forge illustrations in matching neon-shrine arcade style
 const ICON_ART = {
-  weapon: `<svg viewBox="0 0 64 64"><path d="M50 6 L58 6 L58 14 L28 44 L20 36 Z" fill="#d9d3e6" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/><path d="M53 10 L27 36" stroke="#fffaf0" stroke-width="2" opacity=".8"/><path d="M14 32 L32 50" stroke="#e7a84f" stroke-width="7" stroke-linecap="round"/><path d="M23 41 L10 54" stroke="#7a4a32" stroke-width="6" stroke-linecap="round"/><circle cx="9" cy="55" r="4.5" fill="#ffd36b" stroke="#3b2f4a" stroke-width="2"/></svg>`,
-  armor: `<svg viewBox="0 0 64 64"><path d="M20 8 L28 12 L36 12 L44 8 L56 16 L52 30 L48 28 L48 56 L16 56 L16 28 L12 30 L8 16 Z" fill="#6f86b8" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 12 C30 18 34 18 36 12" fill="none" stroke="#3b2f4a" stroke-width="2"/><path d="M32 20 L32 54 M20 34 L44 34 M20 44 L44 44" stroke="#ffd36b" stroke-width="2.5" opacity=".9"/><path d="M18 26 L18 50" stroke="#fff" stroke-width="2" opacity=".35"/></svg>`,
-  amulet: `<svg viewBox="0 0 64 64"><path d="M14 6 C14 26 24 32 32 32 C40 32 50 26 50 6" fill="none" stroke="#e7a84f" stroke-width="3"/><circle cx="32" cy="42" r="16" fill="#9a6fd6" stroke="#3b2f4a" stroke-width="2.5"/><circle cx="32" cy="42" r="9" fill="#e9dcff" opacity=".9"/><path d="M32 35 C29 39 29 45 32 49 C35 45 35 39 32 35 Z" fill="#9a6fd6"/><circle cx="26" cy="36" r="3" fill="#fff" opacity=".7"/></svg>`,
-  core: `<svg viewBox="0 0 64 64"><rect x="18" y="10" width="28" height="46" rx="6" fill="#3e5f63" stroke="#3b2f4a" stroke-width="2.5"/><rect x="26" y="5" width="12" height="6" rx="2" fill="#e7a84f" stroke="#3b2f4a" stroke-width="2"/><rect x="23" y="16" width="18" height="34" rx="4" fill="#8ff0d8"/><path d="M34 19 L26 34 L32 34 L29 47 L38 30 L32 30 Z" fill="#fffbe0"/><path d="M22 14 L22 52" stroke="#fff" stroke-width="2" opacity=".3"/></svg>`,
-  smith: `<svg viewBox="0 0 64 64"><path d="M8 30 L50 30 C50 36 44 38 40 38 L40 46 L46 54 L18 54 L24 46 L24 38 C16 38 10 36 8 30 Z" fill="#4a3f5c" stroke="#2a1f3d" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 31 L48 31" stroke="#a89cc0" stroke-width="2"/><path d="M38 6 L52 20" stroke="#7a4a32" stroke-width="5" stroke-linecap="round"/><rect x="30" y="4" width="16" height="10" rx="2" transform="rotate(45 38 9)" fill="#cfc8dc" stroke="#2a1f3d" stroke-width="2"/><circle cx="20" cy="24" r="2" fill="#ffd36b"/><circle cx="14" cy="20" r="1.5" fill="#ffb070"/><circle cx="26" cy="18" r="1.5" fill="#ffe3a0"/></svg>`,
+  weapon: `<svg viewBox="0 0 64 64"><path d="M54 6 C56 8 55 15 49 22 L28 43 L21 36 L42 15 C47 10 51 5 54 6 Z" fill="#2ef2ff" stroke="#0a0b1e" stroke-width="2.6" stroke-linejoin="round"/><path d="M52 9 L26 35" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/><path d="M15 31 L33 49" stroke="#f6c43a" stroke-width="6" stroke-linecap="round"/><path d="M22 42 L10 54" stroke="#d82862" stroke-width="5.5" stroke-linecap="round"/><circle cx="9.5" cy="54.5" r="4.2" fill="#f6e14a" stroke="#0a0b1e" stroke-width="2"/></svg>`,
+  armor: `<svg viewBox="0 0 64 64"><path d="M20 8 L28 13 L36 13 L44 8 L57 17 L52 31 L47 28 L47 56 L17 56 L17 28 L12 31 L7 17 Z" fill="#1e2458" stroke="#0a0b1e" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 8 L32 25 L44 8" fill="none" stroke="#ff2fa8" stroke-width="3.2" stroke-linejoin="round"/><path d="M12 20 L18 24 M52 20 L46 24" stroke="#d82862" stroke-width="3.5" stroke-linecap="round"/><rect x="17" y="34" width="30" height="7" fill="#d82862" stroke="#0a0b1e" stroke-width="1.6"/><path d="M23 47 L41 47 M25 27 L25 32 M39 27 L39 32" stroke="#2ef2ff" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+  amulet: `<svg viewBox="0 0 64 64"><path d="M22 6 C22 15 26 20 32 20 C38 20 42 15 42 6" fill="none" stroke="#f6e14a" stroke-width="3.2" stroke-linecap="round"/><path d="M21 20 L43 20 L47 28 L45 55 C45 57 43 58 41 58 L23 58 C21 58 19 57 19 55 L17 28 Z" fill="#b46bff" stroke="#0a0b1e" stroke-width="2.6" stroke-linejoin="round"/><path d="M23 26 L41 26 L40 52 L24 52 Z" fill="#1a1242"/><path d="M32 30 L37 39 L32 48 L27 39 Z" fill="#2ef2ff"/><circle cx="32" cy="39" r="2.5" fill="#ffffff"/><path d="M27 20 L37 20" stroke="#ff2fa8" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+  core: `<svg viewBox="0 0 64 64"><rect x="17" y="10" width="30" height="46" rx="5" fill="#161b48" stroke="#0a0b1e" stroke-width="2.6"/><rect x="25" y="4" width="14" height="7" rx="2" fill="#f6c43a" stroke="#0a0b1e" stroke-width="2.2"/><rect x="22" y="16" width="20" height="34" rx="3" fill="#2ef2ff" stroke="#0a0b1e" stroke-width="1.6"/><path d="M35 19 L25 34 L32 34 L29 47 L39 30 L32 30 Z" fill="#ffffff"/><path d="M13 24 L17 24 M13 42 L17 42 M47 24 L51 24 M47 42 L51 42" stroke="#ff2fa8" stroke-width="3" stroke-linecap="round"/></svg>`,
+  smith: `<svg viewBox="0 0 64 64"><path d="M8 31 L50 31 C50 37 44 39 40 39 L40 47 L46 55 L18 55 L24 47 L24 39 C16 39 10 37 8 31 Z" fill="#2a2d5c" stroke="#0a0b1e" stroke-width="2.6" stroke-linejoin="round"/><path d="M10 32 L48 32" stroke="#2ef2ff" stroke-width="2.2" stroke-linecap="round"/><path d="M38 7 L52 21" stroke="#d82862" stroke-width="5.2" stroke-linecap="round"/><rect x="30" y="5" width="16" height="10" rx="2" transform="rotate(45 38 10)" fill="#f6c43a" stroke="#0a0b1e" stroke-width="2.2"/><circle cx="20" cy="24" r="2.4" fill="#f6e14a"/><circle cx="13" cy="19" r="1.8" fill="#2ef2ff"/><circle cx="27" cy="18" r="1.8" fill="#ff2fa8"/></svg>`,
 };
 
 'use strict';
@@ -2502,27 +2547,49 @@ function installIcons() {
 }
 
 'use strict';
-// ---------- Reelforge: ambient life in the backdrop ----------
-// A light particle layer between the painted scene and the UI: falling blossom on the Torii Stair, gold glints in the
-// Pachinko Halls, drifting motes in the Shrine Vaults, rising rift embers in the Abyss. Throttled to
-// ~30fps, paused while the page is hidden, sparse when the player prefers reduced motion.
+// ---------- Reelforge: depth-specific atmospheric particle canvas ----------
+// Band 0 (Torii Stair / Town): tumbling sakura petals + warm lantern motes
+// Band 1 (Pachinko Halls): twinkling 4-point gold & cyan pachinko glints
+// Band 2 (Shrine Vaults): drifting cyan ofuda slips + cold vapor motes
+// Band 3 (Rift Abyss): streaked rising magenta/gold rift embers
 const Ambient = (() => {
   const MODES = [
-    { n: 26, c: [255, 160, 205], r: [1.2, 2.6], vy: [8, 18], vx: 14, halo: 4, blink: .15 },
-    { n: 30, c: [255, 214, 120], r: [.8, 1.9], vy: [-3, -9], vx: 5, halo: 6, blink: .8 },
-    { n: 36, c: [180, 170, 255], r: [.8, 2.0], vy: [7, 15], vx: 9, halo: 4, blink: .2 },
-    { n: 46, c: [255, 120, 190], r: [1, 2.6], vy: [-20, -42], vx: 12, halo: 8, blink: .7 },
+    { kind: 'sakura', n: 28, vy: [12, 26], vx: 18 },
+    { kind: 'glint',  n: 34, vy: [-4, -12], vx: 6 },
+    { kind: 'vault',  n: 32, vy: [-6, -16], vx: 10 },
+    { kind: 'abyss',  n: 48, vy: [-28, -58], vx: 16 },
   ];
   let cv, x, W = 0, H = 0, dpr = 1, ps = [], band = -1, last = 0;
   const reduce = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rr = (a, b) => a + Math.random() * (b - a);
+
   function spawn(m, anywhere) {
-    return { x: Math.random() * W, y: anywhere ? Math.random() * H : (m.vy[0] < 0 ? H + 10 : -10), r: rr(m.r[0], m.r[1]),
-      vx: rr(-m.vx, m.vx), vy: rr(m.vy[0], m.vy[1]), ph: Math.random() * 6.3, sp: rr(.6, 1.6) };
+    const up = m.vy[0] < 0;
+    return {
+      x: Math.random() * W,
+      y: anywhere ? Math.random() * H : (up ? H + 16 : -16),
+      sz: rr(2.2, 5.2),
+      vx: rr(-m.vx, m.vx),
+      vy: rr(m.vy[0], m.vy[1]),
+      ph: Math.random() * 6.283,
+      sp: rr(.7, 1.8),
+      rot: Math.random() * 6.283,
+      vr: rr(-1.6, 1.6),
+      alt: Math.random() < .35,
+    };
   }
   function resize() {
     dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  }
+  function drawStar(cx, cy, r, a, col) {
+    x.save(); x.translate(cx, cy); x.fillStyle = col; x.globalAlpha = a;
+    x.beginPath();
+    x.moveTo(0, -r * 1.9); x.quadraticCurveTo(r * .25, -r * .25, r * 1.9, 0);
+    x.quadraticCurveTo(r * .25, r * .25, 0, r * 1.9);
+    x.quadraticCurveTo(-r * .25, r * .25, -r * 1.9, 0);
+    x.quadraticCurveTo(-r * .25, -r * .25, 0, -r * 1.9);
+    x.fill(); x.restore();
   }
   function frame(now) {
     requestAnimationFrame(frame);
@@ -2532,18 +2599,76 @@ const Ambient = (() => {
     const m = MODES[b];
     if (b !== band) { band = b; ps = Array.from({ length: reduce() ? Math.ceil(m.n / 4) : m.n }, () => spawn(m, true)); }
     x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
-    x.globalCompositeOperation = 'lighter';
-    const t = now / 1000, [cr, cg, cb] = m.c;
+    const t = now / 1000;
     for (let i = 0; i < ps.length; i++) {
       const p = ps[i];
-      if (!reduce()) { p.x += (p.vx + Math.sin(t * p.sp + p.ph) * m.vx * .6) * dt; p.y += p.vy * dt; }
-      if (p.y < -20 || p.y > H + 20 || p.x < -20 || p.x > W + 20) { ps[i] = spawn(m, false); continue; }
-      const a = (1 - m.blink) * .7 + m.blink * Math.max(0, Math.sin(t * p.sp * 1.7 + p.ph)) * .9;
-      if (a < .02) continue;
-      const g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * m.halo);
-      g.addColorStop(0, `rgba(${cr},${cg},${cb},${(a * .35).toFixed(3)})`); g.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
-      x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, p.r * m.halo, 0, 6.283); x.fill();
-      x.fillStyle = `rgba(255,248,230,${a.toFixed(3)})`; x.beginPath(); x.arc(p.x, p.y, p.r * .6, 0, 6.283); x.fill();
+      if (!reduce()) {
+        p.x += (p.vx + Math.sin(t * p.sp + p.ph) * m.vx * .65) * dt;
+        p.y += p.vy * dt;
+        p.rot += p.vr * dt;
+      }
+      if (p.y < -28 || p.y > H + 28 || p.x < -28 || p.x > W + 28) { ps[i] = spawn(m, false); continue; }
+
+      if (m.kind === 'sakura') {
+        if (p.alt) {
+          // Warm lantern firefly mote
+          const a = .28 + .42 * Math.max(0, Math.sin(t * p.sp * 1.4 + p.ph));
+          x.globalCompositeOperation = 'lighter';
+          const g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.sz * 2.4);
+          g.addColorStop(0, `rgba(255,214,120,${(a * .55).toFixed(3)})`); g.addColorStop(1, 'rgba(255,180,90,0)');
+          x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, p.sz * 2.4, 0, 6.283); x.fill();
+          x.fillStyle = `rgba(255,248,215,${a.toFixed(3)})`; x.beginPath(); x.arc(p.x, p.y, p.sz * .32, 0, 6.283); x.fill();
+          x.globalCompositeOperation = 'source-over';
+        } else {
+          // 3D-tumbling sakura petal
+          const tilt = .35 + .65 * Math.abs(Math.cos(t * p.sp * 1.6 + p.ph));
+          x.save(); x.translate(p.x, p.y); x.rotate(p.rot); x.scale(1, tilt);
+          x.fillStyle = 'rgba(255,168,216,.72)';
+          x.beginPath(); x.ellipse(0, 0, p.sz * 1.15, p.sz * .58, 0, 0, 6.283); x.fill();
+          x.fillStyle = 'rgba(255,235,246,.7)';
+          x.beginPath(); x.ellipse(-p.sz * .25, -p.sz * .1, p.sz * .5, p.sz * .24, 0, 0, 6.283); x.fill();
+          x.restore();
+        }
+      } else if (m.kind === 'glint') {
+        // Twinkling neon pachinko 4-point glints
+        const tw = Math.pow(Math.max(0, Math.sin(t * p.sp * 2.1 + p.ph)), 2);
+        if (tw < .04) continue;
+        x.globalCompositeOperation = 'lighter';
+        const col = p.alt ? '#2ef2ff' : '#f6e14a';
+        drawStar(p.x, p.y, p.sz * (.5 + tw * .55), tw * .78, col);
+        drawStar(p.x, p.y, p.sz * .32, tw * .95, '#ffffff');
+        x.globalCompositeOperation = 'source-over';
+      } else if (m.kind === 'vault') {
+        if (p.alt) {
+          // Floating glowing cyan prayer slip (ofuda)
+          const a = .22 + .22 * Math.sin(t * p.sp + p.ph);
+          x.save(); x.translate(p.x, p.y); x.rotate(Math.sin(t * p.sp + p.ph) * .35);
+          x.fillStyle = `rgba(46,242,255,${a.toFixed(3)})`;
+          x.fillRect(-p.sz * .5, -p.sz * 1.1, p.sz, p.sz * 2.2);
+          x.fillStyle = `rgba(255,255,255,${(a * .9).toFixed(3)})`;
+          x.fillRect(-p.sz * .12, -p.sz * .65, p.sz * .24, p.sz * 1.3);
+          x.restore();
+        } else {
+          // Cold blue vapor wisp
+          const a = .16 + .16 * Math.sin(t * p.sp + p.ph);
+          x.globalCompositeOperation = 'lighter';
+          const g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.sz * 4.5);
+          g.addColorStop(0, `rgba(96,216,255,${a.toFixed(3)})`); g.addColorStop(1, 'rgba(96,216,255,0)');
+          x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, p.sz * 4.5, 0, 6.283); x.fill();
+          x.globalCompositeOperation = 'source-over';
+        }
+      } else {
+        // Rift Abyss: velocity-streaked rising crimson-magenta & gold embers
+        const a = .35 + .55 * Math.max(0, Math.sin(t * p.sp * 2.2 + p.ph));
+        x.globalCompositeOperation = 'lighter';
+        const rgb = p.alt ? '246,225,74' : '255,47,168';
+        x.strokeStyle = `rgba(${rgb},${(a * .7).toFixed(3)})`;
+        x.lineWidth = Math.max(1, p.sz * .42); x.lineCap = 'round';
+        x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(p.x - p.vx * .14, p.y - p.vy * .16); x.stroke();
+        x.fillStyle = `rgba(255,244,235,${a.toFixed(3)})`;
+        x.beginPath(); x.arc(p.x, p.y, p.sz * .32, 0, 6.283); x.fill();
+        x.globalCompositeOperation = 'source-over';
+      }
     }
     x.globalCompositeOperation = 'source-over';
   }
@@ -3283,11 +3408,18 @@ const Painter = (() => {
     return SPRITE_IMG[id];
   }
   const SPRITE_ACT = { // keyframes: lean (radians of shear toward the target), dy, squash
-    attack: [[0, {}], [.38, { lean: -.16, dy: -3, sq: .97 }], [.56, { lean: .26, dx: 10, sq: 1.04 }], [1, {}]],
-    hit: [[0, {}], [.18, { lean: -.2, dx: -8, sq: 1.03 }], [1, {}]],
-    cast: [[0, {}], [.3, { dy: -6, sq: 1.04 }], [.72, { dy: -6, sq: 1.04 }], [1, {}]],
-    guard: [[0, {}], [.3, { dy: 3, sq: .95, lean: -.05 }], [.75, { dy: 3, sq: .95 }], [1, {}]],
+    attack: [[0, {}], [.34, { lean: -.2, dx: -5, dy: -3, sq: .95 }], [.54, { lean: .32, dx: 16, dy: -2, sq: 1.07 }], [.74, { lean: .08, dx: 4, sq: .99 }], [1, {}]],
+    hit: [[0, {}], [.15, { lean: -.26, dx: -11, dy: -2, sq: 1.05 }], [.42, { lean: .06, dx: 2, sq: .98 }], [1, {}]],
+    cast: [[0, {}], [.28, { dy: -8, sq: 1.06 }], [.72, { dy: -8, sq: 1.05 }], [1, {}]],
+    guard: [[0, {}], [.25, { dy: 4, sq: .93, lean: -.07 }], [.75, { dy: 4, sq: .94 }], [1, {}]],
   };
+  const SPRITE_UNDER = [
+    'rgba(255,180,100,.16)', // Torii Stair: warm lantern underlight
+    'rgba(255,47,168,.20)',  // Pachinko Halls: neon magenta bounce
+    'rgba(46,242,255,.22)',  // Shrine Vaults: frosty cyan mist glow
+    'rgba(255,47,130,.28)',  // Rift Abyss: crimson-magenta blood-moon underlight
+  ];
+  const BOSS_IDS = new Set(['hydra', 'nullmother', 'lich']);
   function sampleS(track, p) {
     for (let i = 1; i < track.length; i++) if (p <= track[i][0]) {
       const [t0, a] = track[i - 1], [t1, b] = track[i], u = ease((p - t0) / ((t1 - t0) || 1)), g = (o, k, d) => o[k] != null ? o[k] : d;
@@ -3305,15 +3437,25 @@ const Painter = (() => {
       this.ctx = this.canvas.getContext('2d');
       this.layer = document.createElement('canvas'); this.layer.width = this.layer.height = this.px; this.lctx = this.layer.getContext('2d');
       this.img = spriteImage(id); this.action = null; this.running = false; this.spring = { x: 0, v: 0 }; this.last = 0; this.dead = null;
+      this.spawnAt = id === 'hero' ? 0 : performance.now();
+      this.hitAt = 0; this.flashAt = 0;
       this.seed = (id.length * 7.3) % 6.28;
     }
-    play(name, ms) { if (SPRITE_ACT[name]) this.action = { name, t0: performance.now(), ms }; if (name === 'hit') { this.flashAt = performance.now(); this.kick(-9); } if (name === 'attack') setTimeout(() => this.kick(10), ms * .5); }
-    kick(v) { this.spring.v += v * .9; }
+    play(name, ms) {
+      if (SPRITE_ACT[name]) this.action = { name, t0: performance.now(), ms };
+      if (name === 'hit') { this.flashAt = this.hitAt = performance.now(); this.kick(-11); }
+      if (name === 'attack') setTimeout(() => this.kick(11), ms * .48);
+    }
+    kick(v) { this.spring.v += v * .95; }
     shatter() {
       if (this.dead) return;
-      const shards = [], cols = 6, rows = 9;
-      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) shards.push({ c, r, vx: (c - cols / 2 + Math.random() - .5) * 60, vy: -80 - Math.random() * 120 + r * 6, vr: (Math.random() - .5) * 8 });
-      this.dead = { t0: performance.now(), shards, cols, rows }; this.flashAt = performance.now();
+      const shards = [], sparks = [], cols = 7, rows = 9;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const dx = c - (cols - 1) / 2, dy = r - (rows - 1) / 2;
+        shards.push({ c, r, vx: dx * 32 + (Math.random() - .5) * 65, vy: -95 - Math.random() * 130 + dy * 14, vr: (Math.random() - .5) * 11, col: (c + r) % 2 ? '#2ef2ff' : '#ff2fa8' });
+      }
+      for (let i = 0; i < 22; i++) sparks.push({ x: .25 + Math.random() * .5, y: .2 + Math.random() * .65, vx: (Math.random() - .5) * 120, vy: -80 - Math.random() * 140, r: 1.5 + Math.random() * 2.5, c: i % 3 === 0 ? '#f6e14a' : i % 2 ? '#2ef2ff' : '#ff2fa8' });
+      this.dead = { t0: performance.now(), shards, sparks, cols, rows }; this.flashAt = performance.now();
     }
     mount(el) { el.appendChild(this.canvas); if (!this.running) { this.running = true; requestAnimationFrame(() => this.frame()); } }
     frame() {
@@ -3323,46 +3465,102 @@ const Painter = (() => {
       x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, P, P); L.setTransform(1, 0, 0, 1, 0, 0); L.clearRect(0, 0, P, P);
       if (!im.complete || !im.naturalWidth) { requestAnimationFrame(() => this.frame()); return; }
       const d = this.def, iw = im.naturalWidth, ih = im.naturalHeight;
-      // fit: the figure fills the frame height, feet on the ground line
       const k = Math.min(P * (d.fit || .94) / ih, P * .98 / iw), W = iw * k, H = ih * k;
       const ground = P * .985, cx = P / 2;
+      // Smooth enemy entrance: materialize/drop onto the stage
+      const spT = this.spawnAt ? Math.min(1, (now - this.spawnAt) / 360) : 1;
+      const spEase = 1 - Math.pow(1 - spT, 3);
       let pose = { lean: 0, dx: 0, dy: 0, sq: 1 };
-      if (this.action) { const pr = (now - this.action.t0) / this.action.ms; if (pr >= 1) this.action = null; else pose = sampleS(SPRITE_ACT[this.action.name], pr); }
-      const sp = this.spring; sp.v += (-sp.x * 60 - sp.v * 6.5) * dt; sp.x += sp.v * dt;
-      const breathe = Math.sin(t * 6.283 / (d.hover ? 2.8 : 3.4) + this.seed);
-      const hoverY = d.hover ? breathe * P * .018 : 0;
-      const sy = pose.sq * (1 + (d.hover ? 0 : breathe * .012)), sx = 1 / Math.sqrt(sy);
-      // ground shadow
-      const sh = (d.shadow || .32) * P * (this.dead ? Math.max(0, 1 - (now - this.dead.t0) / 700) : 1);
-      const g = x.createRadialGradient(cx, ground, 0, cx, ground, sh);
-      g.addColorStop(0, 'rgba(0,0,0,.6)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-      x.setTransform(1, 0, 0, .18, 0, ground * .82); x.fillStyle = g; x.beginPath(); x.arc(cx, ground, sh, 0, 6.283); x.fill(); x.setTransform(1, 0, 0, 1, 0, 0);
-      const top = ground - H * sy + hoverY + pose.dy * P / 120, left = cx - W * sx / 2 + pose.dx * P / 120;
+      let actName = null, actPr = 0;
+      if (this.action) { actPr = (now - this.action.t0) / this.action.ms; if (actPr >= 1) this.action = null; else { actName = this.action.name; pose = sampleS(SPRITE_ACT[actName], actPr); } }
+      const sp = this.spring; sp.v += (-sp.x * 64 - sp.v * 6.8) * dt; sp.x += sp.v * dt;
+      const breathe = Math.sin(t * 6.283 / (d.hover ? 2.6 : 3.2) + this.seed);
+      const hoverY = d.hover ? breathe * P * .02 : 0;
+      const sy = pose.sq * (1 + (d.hover ? 0 : breathe * .014)), sx = 1 / Math.sqrt(sy);
+      // Boss energy halo behind the figure
+      if (BOSS_IDS.has(this.id) && !this.dead) {
+        const pulse = .55 + .45 * Math.sin(t * 2.8 + this.seed);
+        const aura = x.createRadialGradient(cx, ground - H * .48, H * .08, cx, ground - H * .48, H * .56);
+        const ac = this.id === 'hydra' ? '255,80,60' : this.id === 'lich' ? '46,242,255' : '255,47,168';
+        aura.addColorStop(0, `rgba(${ac},${(.22 * pulse * spEase).toFixed(3)})`);
+        aura.addColorStop(.65, `rgba(${ac},${(.07 * pulse * spEase).toFixed(3)})`);
+        aura.addColorStop(1, `rgba(${ac},0)`);
+        x.fillStyle = aura; x.beginPath(); x.arc(cx, ground - H * .48, H * .56, 0, 6.283); x.fill();
+      }
+      // Ground shadow (pulses softly with hover / shrinks on shatter)
+      const sh = (d.shadow || .32) * P * (1 - hoverY / P * 2.4) * spEase * (this.dead ? Math.max(0, 1 - (now - this.dead.t0) / 700) : 1);
+      const g = x.createRadialGradient(cx, ground, 0, cx, ground, Math.max(1, sh));
+      g.addColorStop(0, 'rgba(0,0,0,.65)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      x.setTransform(1, 0, 0, .18, 0, ground * .82); x.fillStyle = g; x.beginPath(); x.arc(cx, ground, Math.max(1, sh), 0, 6.283); x.fill(); x.setTransform(1, 0, 0, 1, 0, 0);
+      const enterY = (1 - spEase) * -P * .12;
+      const top = ground - H * sy + hoverY + enterY + pose.dy * P / 120, left = cx - W * sx / 2 + pose.dx * P / 120;
       if (this.dead) {
-        const dp = (now - this.dead.t0) / 1000, { cols, rows, shards } = this.dead, cw = iw / cols, rh = ih / rows;
-        L.globalAlpha = Math.max(0, 1 - dp / 1.1);
+        const dp = (now - this.dead.t0) / 1000, { cols, rows, shards, sparks } = this.dead, cw = iw / cols, rh = ih / rows;
+        const al = Math.max(0, 1 - dp / 1.05);
         for (const s of shards) {
-          const tt = Math.min(dp, 1.3), ox = left + (s.c + .5) * cw * k * sx + s.vx * tt * P / 300, oy = top + (s.r + .5) * rh * k * sy + (s.vy * tt + 340 * tt * tt) * P / 300;
-          L.setTransform(1, 0, 0, 1, ox, oy); L.rotate(s.vr * tt);
-          L.drawImage(im, s.c * cw, s.r * rh, cw, rh, -cw * k * sx / 2, -rh * k * sy / 2, cw * k * sx + 1, rh * k * sy + 1);
+          const tt = Math.min(dp, 1.3), ox = left + (s.c + .5) * cw * k * sx + s.vx * tt * P / 260, oy = top + (s.r + .5) * rh * k * sy + (s.vy * tt + 360 * tt * tt) * P / 260;
+          L.save(); L.globalAlpha = al; L.setTransform(1, 0, 0, 1, ox, oy); L.rotate(s.vr * tt);
+          const sw = cw * k * sx + 1, shh = rh * k * sy + 1;
+          L.drawImage(im, s.c * cw, s.r * rh, cw, rh, -sw / 2, -shh / 2, sw, shh);
+          if (dp < .45) { L.strokeStyle = s.col; L.globalAlpha = (1 - dp / .45) * .65; L.lineWidth = Math.max(1, P * .005); L.strokeRect(-sw / 2, -shh / 2, sw, shh); }
+          L.restore();
         }
-        L.globalAlpha = 1; L.setTransform(1, 0, 0, 1, 0, 0);
-        if (dp > 1.3) { this.running = false; x.drawImage(this.layer, 0, 0); return; }
+        L.setTransform(1, 0, 0, 1, 0, 0);
+        // Rising neon embers from the shattered foe
+        for (const spk of sparks) {
+          const sal = Math.max(0, 1 - dp / .95);
+          if (sal <= 0) continue;
+          const sxp = left + spk.x * W + spk.vx * dp * P / 260, syp = top + spk.y * H + (spk.vy * dp + 120 * dp * dp) * P / 260;
+          L.globalAlpha = sal; L.fillStyle = spk.c; L.beginPath(); L.arc(sxp, syp, spk.r * P / 260, 0, 6.283); L.fill();
+        }
+        L.globalAlpha = 1;
+        if (dp > 1.25) { this.running = false; x.drawImage(this.layer, 0, 0); return; }
       } else {
-        // strip rig: each strip shears toward the target (lean grows with height) and sways with the cloth
-        const N = 48, sway = d.sway || 'hem', amp = (d.amp || 1) * P * .012;
+        // Strip rig: each horizontal strip shears toward the target and sways organically
+        const N = 48, sway = d.sway || 'hem', amp = (d.amp || 1) * P * .013;
         for (let i = 0; i < N; i++) {
-          const v0 = i / N, srcY = v0 * ih, srcH = ih / N + 1, h = 1 - v0; // h: 1 at the head, 0 at the feet
+          const v0 = i / N, srcY = v0 * ih, srcH = ih / N + 1, h = 1 - v0;
           const swayW = sway === 'hem' ? (1 - h) * (1 - h) : sway === 'top' ? h * h : .5 + .5 * h;
-          const off = Math.sin(t * 2.1 + this.seed + v0 * 3.2) * amp * swayW * (d.hover ? 1.3 : 1)
-            + (pose.lean + sp.x * .012) * h * H * .9;
+          const off = Math.sin(t * 2.2 + this.seed + v0 * 3.4) * amp * swayW * (d.hover ? 1.3 : 1)
+            + (pose.lean + sp.x * .013) * h * H * .92;
           L.drawImage(im, 0, srcY, iw, srcH, left + off, top + v0 * H * sy, W * sx, (H / N) * sy + 1);
         }
+        // Depth-matched neon floor underlight + cast/guard rim tint
+        L.globalCompositeOperation = 'source-atop';
+        const depth = Math.max(0, Math.min(3, +(document.body.dataset.depth || 0)));
+        const ul = SPRITE_UNDER[depth];
+        if (ul) {
+          const ug = L.createLinearGradient(0, ground, 0, top + H * .32);
+          ug.addColorStop(0, ul); ug.addColorStop(1, 'rgba(0,0,0,0)');
+          L.fillStyle = ug; L.fillRect(0, 0, P, P);
+        }
+        if (actName === 'cast' || actName === 'guard') {
+          const tint = actName === 'guard' ? 'rgba(46,242,255,.26)' : 'rgba(255,47,168,.28)';
+          L.fillStyle = tint; L.fillRect(0, 0, P, P);
+        }
+        if (spT < 1) {
+          L.fillStyle = `rgba(46,242,255,${((1 - spT) * .55).toFixed(3)})`; L.fillRect(0, 0, P, P);
+        }
+        L.globalCompositeOperation = 'source-over';
       }
-      // hit flash
-      const fa = this.flashAt ? 1 - (now - this.flashAt) / 240 : 0;
-      if (fa > 0) { L.globalCompositeOperation = 'source-atop'; L.fillStyle = `rgba(255,236,214,${(fa * .8).toFixed(3)})`; L.fillRect(0, 0, P, P); L.globalCompositeOperation = 'source-over'; }
-      x.drawImage(this.layer, 0, 0);
+      // Hit flash
+      const fa = this.flashAt ? 1 - (now - this.flashAt) / 220 : 0;
+      if (fa > 0) { L.globalCompositeOperation = 'source-atop'; L.fillStyle = `rgba(255,250,242,${(fa * .88).toFixed(3)})`; L.fillRect(0, 0, P, P); L.globalCompositeOperation = 'source-over'; }
+      // Hero attack cyan afterimage trails
+      if (this.id === 'hero' && actName === 'attack' && actPr > .34 && actPr < .76) {
+        const ga = Math.sin(((actPr - .34) / .42) * Math.PI);
+        x.save(); x.globalAlpha = ga * .32; x.filter = 'hue-rotate(15deg) brightness(1.5)';
+        x.drawImage(this.layer, -P * .055, 0); x.globalAlpha = ga * .16; x.drawImage(this.layer, -P * .11, 0);
+        x.restore();
+      }
+      // Chromatic cyan/magenta split on hit recoil
+      const ha = this.hitAt ? 1 - (now - this.hitAt) / 210 : 0;
+      if (ha > 0 && !this.dead) {
+        const shift = ha * P * .032;
+        x.save(); x.globalAlpha = ha * .45; x.filter = 'drop-shadow(0 0 4px #2ef2ff)'; x.drawImage(this.layer, -shift, 0);
+        x.filter = 'drop-shadow(0 0 4px #ff2fa8)'; x.drawImage(this.layer, shift, 0); x.restore();
+      }
+      x.save(); x.globalAlpha = spEase; x.drawImage(this.layer, 0, 0); x.restore();
       requestAnimationFrame(() => this.frame());
     }
   }
@@ -5982,7 +6180,11 @@ function animateReels(changed, opt = {}) {
     const h = strip.children[1].offsetTop - strip.children[0].offsetTop;
     const dist = (N + 3) * h;
     reelEls[i].classList.add('spinning');
-    if (tense) ui.spinTimers.push(setTimeout(() => { reelEls[i].classList.add('tension'); Sfx.tension(); buzz(15); }, startTense));
+    if (!calmReels() && dur > 280) {
+      reelEls[i].classList.add('fast-blur');
+      ui.spinTimers.push(setTimeout(() => reelEls[i] && reelEls[i].classList.remove('fast-blur'), Math.max(120, dur - 240)));
+    }
+    if (tense) ui.spinTimers.push(setTimeout(() => { reelEls[i].classList.add('tension'); if (mach) mach.classList.add('in-tension'); Sfx.tension(); buzz(15); }, startTense));
     const anim = strip.animate(calmReels() ? [{ transform: `translateY(${-dist}px)`, opacity: .15 }, { transform: `translateY(${-dist}px)`, opacity: .15, offset: .5 }, { transform: 'translateY(0)', opacity: 1, offset: .51 }, { transform: 'translateY(0)', opacity: 1 }] : [{ transform: `translateY(${-dist}px)` }, { transform: 'translateY(0)' }],
       calmReels() ? { duration: Math.min(260, dur * .4), easing: 'ease-out', fill: 'forwards' } : { duration: dur, easing: tense ? 'cubic-bezier(.25,.6,.3,1)' : 'cubic-bezier(.22,.7,.35,1)', fill: 'forwards' });
     ui.spinAnims.push(anim);
@@ -5993,13 +6195,13 @@ function animateReels(changed, opt = {}) {
       if (n >= 2 && matchCompat(all) && r.mid !== 'rift') { Sfx.stopNote(n); buzz(n >= 3 ? 30 : 12); } else if (hasRift) Sfx.riftLand(); else Sfx.stop();
       strip.innerHTML = reelCells(r);
       anim.cancel();
-      reelEls[i].classList.remove('spinning', 'tension');
+      reelEls[i].classList.remove('spinning', 'tension', 'fast-blur');
       const cell = strip.children[1]; cell.classList.add('landed');
       if (n >= 2 && matchCompat(all) && r.mid !== 'rift') cell.classList.add('match');
       [...strip.children].forEach(x => { if (x.classList.contains('s-rift')) x.classList.add('rift-glint'); });
     });
   });
-  return Promise.all(proms).finally(() => { clearInterval(ticker); ui.spinTimers.forEach(clearTimeout); ui.spinning = false; ui.spinAnims = []; if (mach) mach.classList.remove('running'); });
+  return Promise.all(proms).finally(() => { clearInterval(ticker); ui.spinTimers.forEach(clearTimeout); ui.spinning = false; ui.spinAnims = []; if (mach) mach.classList.remove('running', 'in-tension'); });
 }
 function slamStop() {
   if (!ui.spinning) return;
@@ -7261,15 +7463,33 @@ const FX = (() => {
         .then(() => { d.remove(); if (to) { to.classList.remove('fx-ping'); void to.offsetWidth; to.classList.add('fx-ping'); } });
     }));
   }
-  async function crescent(el, color = '#fff4d0', { flip = false, width = 7 } = {}) {
+  async function crescent(el, color = '#2ef2ff', { flip = false, width = 7 } = {}) {
     const r = rectOf(el); if (!r) return;
-    const svg = layerSvg(r, 10), w = r.width + 20, h = r.height + 20;
-    // A thin swept arc across the middle of the target, tapering via a second, shorter highlight.
-    const d = flip ? `M ${w * .2} ${h * .3} Q ${w * .58} ${h * .38} ${w * .8} ${h * .78}` : `M ${w * .8} ${h * .22} Q ${w * .42} ${h * .34} ${w * .22} ${h * .74}`;
-    const glow = path(svg, d, { fill: 'none', stroke: color, 'stroke-width': width * 1.8, 'stroke-linecap': 'round', opacity: .3 });
-    const core = path(svg, d, { fill: 'none', stroke: '#fffaf0', 'stroke-width': width * .5, 'stroke-linecap': 'round' });
-    await Promise.all([drawStroke(glow), drawStroke(core)]);
+    const svg = layerSvg(r, 14), w = r.width + 28, h = r.height + 28;
+    const d = flip ? `M ${w * .14} ${h * .24} Q ${w * .56} ${h * .34} ${w * .86} ${h * .82}` : `M ${w * .86} ${h * .18} Q ${w * .44} ${h * .32} ${w * .14} ${h * .78}`;
+    const halo = path(svg, d, { fill: 'none', stroke: color, 'stroke-width': width * 2.8, 'stroke-linecap': 'round', opacity: .24 });
+    const glow = path(svg, d, { fill: 'none', stroke: color, 'stroke-width': width * 1.35, 'stroke-linecap': 'round', opacity: .82 });
+    const core = path(svg, d, { fill: 'none', stroke: '#ffffff', 'stroke-width': width * .45, 'stroke-linecap': 'round' });
+    await Promise.all([drawStroke(halo, 180, 110), drawStroke(glow, 180, 110), drawStroke(core, 170, 90)]);
     svg.remove();
+  }
+  // Neon beam sweeping across the winning middle payline on strike
+  function paylineBeam(color = '#2ef2ff') {
+    const reels = document.querySelector('.reels'); if (!reels || reduce()) return;
+    const r = rectOf(reels); if (!r) return;
+    const d = document.createElement('div'); d.className = 'fx-paybeam';
+    d.style.left = (r.left - 8) + 'px'; d.style.top = (r.top + r.height * .5) + 'px';
+    d.style.width = (r.width + 16) + 'px'; d.style.setProperty('--pbc', color);
+    fxLayer().appendChild(d);
+    d.animate([{ transform: 'translateY(-50%) scaleX(0)', opacity: 1 }, { transform: 'translateY(-50%) scaleX(1)', opacity: 1, offset: .35 }, { transform: 'translateY(-50%) scaleX(1.06)', opacity: 0 }],
+      { duration: 480, easing: 'cubic-bezier(.15,.85,.3,1)' }).finished.then(() => d.remove());
+  }
+  // Crimson screen-edge pulse when the player takes unblocked HP damage
+  function hurtVignette(strong = false) {
+    if (reduce()) return;
+    const d = document.createElement('div'); d.className = 'fx-hurt-vig' + (strong ? ' strong' : '');
+    fxLayer().appendChild(d);
+    d.animate([{ opacity: strong ? .95 : .65 }, { opacity: 0 }], { duration: strong ? 520 : 380, easing: 'ease-out' }).finished.then(() => d.remove());
   }
   async function streaks(el, color = '#ff8a8a', n = 3, width = 5) {
     const r = rectOf(el); if (!r) return;
@@ -7394,16 +7614,23 @@ const FX = (() => {
   }
   async function playerStrike(res, tier) {
     if (res.jackpot) chipRain();
-    { const h = hero(); if (h) { h.play('attack', 520); setTimeout(() => h.kick(6), 250); } }
+    { const h = hero(); if (h) { h.play('attack', 500); setTimeout(() => h.kick(7), 220); } }
     if (reduce()) return;
     const target = fig() || document.getElementById('enemy');
     const voltHit = res.parts.some(p => p.sym === 'volt' && p.out.some(o => /dmg/.test(o)));
     const tasks = [];
     const slashes = res.jackpot ? 3 : tier >= 2 ? 2 : 1;
-    const color = res.jackpot ? '#ffd36b' : res.crit ? '#ff9a8a' : '#ffe9c8';
-    for (let i = 0; i < slashes; i++) tasks.push(sleep(i * 120).then(() => crescent(target, color, { flip: i % 2 === 1, width: 4 + tier * 0.6 })));
-    if (voltHit) tasks.push(bolt(document.querySelector('.machine'), target, '#ffe27a'));
-    tasks.push(sleep(120).then(() => { const p = pup(); if (p) p.play('hit', 480); sparks(target, color, 10 + tier * 4, 1 + tier * .25); return recoil(tier >= 2 || res.jackpot); }));
+    const color = res.jackpot ? '#f6e14a' : res.crit ? '#ff2fa8' : '#2ef2ff';
+    if (tier >= 1 || res.crit || res.jackpot) paylineBeam(color);
+    for (let i = 0; i < slashes; i++) tasks.push(sleep(i * 110).then(() => crescent(target, color, { flip: i % 2 === 1, width: 4.5 + tier * 0.7 })));
+    if (voltHit) tasks.push(bolt(document.querySelector('.machine'), target, '#f6e14a'));
+    const big = tier >= 2 || res.jackpot || res.crit;
+    tasks.push(sleep(115).then(async () => {
+      const p = pup(); if (p) p.play('hit', big ? 520 : 440);
+      sparks(target, color, 12 + tier * 5, 1 + tier * .28);
+      if (big) { ring(target, color, res.jackpot ? 1.35 : 1.05); await sleep(42); } // crisp arcade hitstop on big blows
+      return recoil(big);
+    }));
     await Promise.all(tasks);
   }
   // ---- public: enemy actions ----
@@ -7427,7 +7654,8 @@ const FX = (() => {
       default: run.push(streaks(p, '#ff8a8a', 2));
     }
     run.push(settle());
-    if (taken === 0) run.push(bubble(p, '#a8d4ff', 500));
+    if (taken === 0) run.push(bubble(p, '#2ef2ff', 520));
+    else { hurtVignette(taken >= 8); sparks(p, '#ff2fa8', taken >= 8 ? 14 : 8, taken >= 8 ? 1.2 : .85); }
     await Promise.all(run);
   }
   async function enemyAction(t) {
@@ -7456,7 +7684,7 @@ const FX = (() => {
     await f.animate([{ transform: 'none', filter: 'none', opacity: 1 }, { transform: 'translateY(-4px) scale(1.05)', filter: 'brightness(2.6) saturate(0)', opacity: 1, offset: .25 },
       { transform: 'translateY(14px) scale(.85)', filter: 'brightness(3) saturate(0) blur(2px)', opacity: 0 }], { duration: 750, easing: 'ease-in', fill: 'forwards' }).finished;
   }
-  return { sparks, coins, chipRain, playerStrike, enemyHitWindup, enemyImpact, enemyAction, playerGuard, playerHeal, death, ring, bubble };
+  return { sparks, coins, chipRain, paylineBeam, hurtVignette, playerStrike, enemyHitWindup, enemyImpact, enemyAction, playerGuard, playerHeal, death, ring, bubble };
 })();
 
 'use strict';
@@ -7477,7 +7705,7 @@ const FX = (() => {
 <script>
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 // A home-screen app resumes from memory instead of reloading, so check for a newer build on every return.
-window.BUILD = '70527d39b3';
+window.BUILD = '7d5ae9ba85';
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(v => { v = v.trim(); if (v && v !== window.BUILD) location.reload(); }).catch(() => {});
